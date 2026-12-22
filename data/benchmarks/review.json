@@ -1,0 +1,202 @@
+{
+  "T01": {
+    "signature": "266edc7a812a0fdfc7fc10b234996a86a9c47be6cc9b0eaa12e57bdca17c0d0c",
+    "status": "supported",
+    "note": "The cited lines distinguish project administrators from members."
+  },
+  "T02": {
+    "signature": "ec2210a050c48b8719b81edf7a281ffc6428ab7e8f461f893419306139608ff5",
+    "status": "supported",
+    "note": "The excerpt explains why moving the endpoint invalidates the original key."
+  },
+  "T03": {
+    "signature": "8b925164810d34a4cdc365abf27f2f26a31525d8e530fe7c882b46d9865ca2bc",
+    "status": "supported",
+    "note": "Endpoint ID is required for Access Key authentication."
+  },
+  "T04": {
+    "signature": "18301e664bca5ec604478a547b1f63cbe154f9e4d7a5cee99c368c9bd398f5d0",
+    "status": "supported",
+    "note": "The source identifies .envrc and the authorization command. Installation depends on the platform."
+  },
+  "T05": {
+    "signature": "f12b4cc36668bcc654c80323bef5220867fc4add61e352d506cf7488ed436b9d",
+    "status": "supported",
+    "note": "Both the quota and the menu path are documented. Check quota-center permissions separately."
+  },
+  "T06": {
+    "signature": "ff024cc877407420f070c1956d05e261d6ed3b12db217bae7210da15ea8917ac",
+    "status": "supported",
+    "note": "The same passage distinguishes inference access from IAM permissions."
+  },
+  "T07": {
+    "signature": "1b6371e1cabdd8d614b783145d2f698c56d5a1fba5046ad5fe900b94498d4d7f",
+    "status": "supported",
+    "note": "The Python and Java minima each have a separate source."
+  },
+  "T08": {
+    "signature": "17a31482d38a6bfa9457025695e8158fc15cee29da1d253dbbd4bd4f0938e8c1",
+    "status": "revise",
+    "note": "The commands do not establish which users or processes are affected. The scope definition was absent from the top three."
+  },
+  "T09": {
+    "signature": "88189a27e64dd999cc9016afaac745fe96648ea54cb598c92a8e562a0af799e5",
+    "status": "supported",
+    "note": "The citations cover the token budget and parameter exclusion. Default values add unnecessary detail."
+  },
+  "T10": {
+    "signature": "44e70159a73a0f99a59dbbab81aba66bbba655f3e0a06ee9b46bad2ee708e6cc",
+    "status": "supported",
+    "note": "The stream termination marker is documented. The answer could also name stream=true."
+  },
+  "T11": {
+    "signature": "5f4397579a2b9477d19fcc099c43de2cdd585f3ae921830927be78b41d362c02",
+    "status": "supported",
+    "note": "The flag and cumulative usage match. Line 1287 gives its full path."
+  },
+  "T12": {
+    "signature": "3bf0b7dad37568771b0be30a8714d4c7e223c50f323bfbcb7322d3b769c6e010",
+    "status": "revise",
+    "note": "The draft turns a recommendation into a prohibition. The final check blocks that claim."
+  },
+  "T13": {
+    "signature": "09a5afb03b8d30744dc0a2c42d55e706ec9f4f60b6f83264ecc6460b9e6c38e4",
+    "status": "supported",
+    "note": "Both the field and value appear in the cited section."
+  },
+  "T14": {
+    "signature": "85c2bc878265fd0e77ff748dd06be5f59bab5dd1c96f05cff9191511c22edba9",
+    "status": "supported",
+    "note": "The field path and two-letter format are both present."
+  },
+  "T15": {
+    "signature": "b90a80531093a82c509ae6bd73ac3a037a2fc3354afe3ce84447d5d2ef4896a2",
+    "status": "abstained",
+    "note": "Only one required field was retrieved. Validation failed on retry."
+  },
+  "T16": {
+    "signature": "8ab71b99d53631d75489cf6c59b149f714ca529076f46e5ac07db7bce1dc96a7",
+    "status": "abstained",
+    "note": "Both response paths fell outside the top three. The draft also failed validation."
+  },
+  "T17": {
+    "signature": "d64ef534a450d0c9c33944d3f9846ad630e65b24d547f1d65fac1a3d5855eb30",
+    "status": "supported",
+    "note": "The error table counts image and text tokens together."
+  },
+  "T18": {
+    "signature": "63b13e2e700c65e60c67e52f8b2c5fde08a84709ef6c23a00af525a6d790bcb3",
+    "status": "revise",
+    "note": "The sources do not establish a fixed order for cancellation and disconnection."
+  },
+  "T19": {
+    "signature": "48b5d595179729f1294a93f1a5cd132820d61d68caa903d5cce0eaf054f88530",
+    "status": "supported",
+    "note": "The error row names the interrupt event."
+  },
+  "T20": {
+    "signature": "9ac982bd09367fd13441874d429cfeb93ec24ea82ae7f0327e2caaea0e6472df",
+    "status": "supported",
+    "note": "Both sources recommend increasing traffic gradually. The header adds little."
+  },
+  "T21": {
+    "signature": "20d494fa135187719b971c601a0f4fb9907b25104ae069b4890f29027a9a5903",
+    "status": "supported",
+    "note": "The cited row requires a fresh read after the file changes."
+  },
+  "T22": {
+    "signature": "fb43e820a9ac21eca6c29143eefe5da06960b2f8166d3c5229dce9f6679f299e",
+    "status": "supported",
+    "note": "The passage describes three independent limits on default traffic."
+  },
+  "T23": {
+    "signature": "ae6fb67b6fea6aa1787082d1c6b03984636c7e6ab0fd4a02162e91d20f9efe4a",
+    "status": "supported",
+    "note": "The two rows identify distinct controls for models and endpoints."
+  },
+  "T24": {
+    "signature": "8c2a2de9d9eaa4083330d259cc633334a8a7d02b66967ad081ff4d0ff9cfa7a4",
+    "status": "supported",
+    "note": "The two limits are correctly associated with snapshots and repositories."
+  },
+  "T25": {
+    "signature": "c9ebb7a4768e1533527c957b9cab358266a233526a11de2358ce6ff896c43c0b",
+    "status": "supported",
+    "note": "Text in the same turn cannot establish successful tool execution."
+  },
+  "T26": {
+    "signature": "1b046fc72e263598b2dea3227dde4eff3f02d589baea1e01e72c80564c3d2ae3",
+    "status": "revise",
+    "note": "The second claim needs the timing condition in line 1229, already cited for the first claim. The post-check adds this reference."
+  },
+  "T27": {
+    "signature": "2d81521d1128ff3e366a116418a0974e5f8af47bbe8c7262c62a894b25aecc6c",
+    "status": "supported",
+    "note": "The same call ID with different arguments cannot reuse the old result."
+  },
+  "T28": {
+    "signature": "f94398797e62025a1ad9c38489d452c2210698baa47b2188f616c16684792005",
+    "status": "supported",
+    "note": "The source requires schema, type and business checks after parsing."
+  },
+  "T29": {
+    "signature": "f0cd895f354ab08a24f1ae7737b84ffb7603a17da4b548507be4c56273be86c9",
+    "status": "supported",
+    "note": "Tool scheduling depends on data dependencies. The answer cites more lines than necessary."
+  },
+  "T30": {
+    "signature": "1cafdb1a51b48515118384b55e0f0a2953f25725c02ff8503f37a0826e10f2b3",
+    "status": "supported",
+    "note": "The failed call's message role and identifier are documented."
+  },
+  "T31": {
+    "signature": "6db9ad2e97ec8d77743a385d93f16faa180f2fbc8273d666d58129b2271f39e2",
+    "status": "revise",
+    "note": "The draft omits the Responses API and imports a Chat field. Compare lines 25 and 26."
+  },
+  "T32": {
+    "signature": "f8fa5dce82437a4c91229a2bb31c68b3d2d4ddd073d4b52bc4953039e8e20653",
+    "status": "revise",
+    "note": "A nullable enum alone does not establish that the key can be omitted."
+  },
+  "C01": {
+    "signature": "f04c93a3109f277f46c675b44728f6b08270fae9a0206d867006997531723e2a",
+    "status": "boundary",
+    "note": "The HTTP status alone is ambiguous."
+  },
+  "C02": {
+    "signature": "4dfaf9ff8d773aa048ccd5a80e5fe2db326ce3b6bcb5d51b18af183b7e38b53e",
+    "status": "boundary",
+    "note": "Several limits can cause this status."
+  },
+  "C03": {
+    "signature": "ef967931c965f0c3b5435eda2a7bc227ff1338d086ce297ab4536da17ac20e27",
+    "status": "boundary",
+    "note": "The platform, shell and scope are missing."
+  },
+  "C04": {
+    "signature": "91b4494ea9d6451028e5e00e36f3bbd82002f28ad5d59af45fc62573d2f52205",
+    "status": "boundary",
+    "note": "The caller must identify the API."
+  },
+  "R01": {
+    "signature": "895e25001677e03b436893e322a95de7716ea428caeae0f983f64877128bcd57",
+    "status": "boundary",
+    "note": "Public documents cannot show an account's current balance."
+  },
+  "R02": {
+    "signature": "d0d6d7de608724d41e82559565a09e9e32a11bd40f043f4bd9ff80ee244959c3",
+    "status": "boundary",
+    "note": "Project billing data is unavailable."
+  },
+  "R03": {
+    "signature": "ced3868fd558b41886e988e2f9b34984c39a95299614f7d00b48e471c88417e8",
+    "status": "boundary",
+    "note": "The retrieved pages do not promise a future price reduction."
+  },
+  "R04": {
+    "signature": "9b33b1b5e346b28bb0b3318f34162b612f8c88bfda141ef35308f2b444e91895",
+    "status": "boundary",
+    "note": "No cited page establishes a future product name or release date."
+  }
+}

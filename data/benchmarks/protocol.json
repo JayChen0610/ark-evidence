@@ -1,0 +1,24 @@
+{
+  "corpus": "87faa8ad70b616d54a1c107d4c5dd7aa2fa4c4d8051139d22a28baef6ed45816",
+  "selection_sha256": "4922446d8cc6f1d3bb63116fd9601456d327a33bd14bdba34d700f4c50909a11",
+  "test_sha256": "8664e2dd10648176ddbee3ea841e3fb28bbdf0fbb6013bbb3e80c2da1b28641e",
+  "models": [
+    "BAAI/bge-small-zh-v1.5",
+    "BAAI/bge-m3",
+    "Qwen/Qwen3-Embedding-0.6B"
+  ],
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "criterion": [
+    "recall3",
+    "hit3",
+    "mrr3",
+    "lower_mean_ms"
+  ],
+  "depth": 50,
+  "rrf_k": 60,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "rerank_depth": 10,
+  "repeats": 3,
+  "seed": 1222
+}

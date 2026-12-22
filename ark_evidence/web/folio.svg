@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" fill="none">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#101c36" opacity=".19"/></pattern>
+    <g id="sheet" stroke="currentColor" stroke-linejoin="round">
+      <path d="m0 40 123-40 98 33-124 43Z" stroke-width="1.4" fill="#f8f7f2"/>
+      <path d="m0 40 97 36 124-43v3L97 79 0 43Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect x="4" y="0" width="352" height="168" fill="url(#dots)"/>
+  <g stroke="#101c36" stroke-width="1.1" stroke-dasharray="2 4" opacity=".55">
+    <path d="M51 27v94m123-118v89m98-69v101M148 71v97"/>
+  </g>
+  <use href="#sheet" x="51" y="77" color="#101c36"/>
+  <use href="#sheet" x="51" y="61" color="#101c36"/>
+  <use href="#sheet" x="51" y="45" color="#101c36"/>
+  <path fill="#db5e30" stroke="#ba4920" d="m51 67 123-40 98 33-124 43z"/>
+  <use href="#sheet" x="51" y="8" color="#101c36"/>
+  <path d="m96 46 74-25m-61 30 74-25m-62 30 37-13" stroke="#101c36" stroke-linecap="round" stroke-width="2.3"/>
+  <path d="m135 61 74-26 11 4-74 26z" fill="#db5e30"/>
+  <path d="m50 101-34 12v18m256-64 51-17V29m-51 73 49 18" stroke="#c6532a" stroke-width="1.4"/>
+  <g fill="#c6532a"><circle cx="323" cy="29" r="3.3"/><circle cx="321" cy="120" r="3.3"/><circle cx="16" cy="131" r="3.3"/></g>
+</svg>

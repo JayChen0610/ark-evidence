@@ -1,0 +1,472 @@
+[
+  {
+    "id": "T01",
+    "topic": "接入鉴权",
+    "question": "一个资源项目里，如何限制成员只能管理自己创建的 API Key？子账号为什么看不见这个开关？",
+    "expected": [
+      {
+        "point": "项目管理员与成员权限开关",
+        "any_of": [
+          "manage-api-keys-6c471ecbf85b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "topic": "接入鉴权",
+    "question": "我把推理接入点迁到另一个项目以后，老的 API Key 为什么不能继续用了？",
+    "expected": [
+      {
+        "point": "跨项目迁移导致鉴权失效",
+        "any_of": [
+          "api-key-5eb793723b5c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "topic": "接入鉴权",
+    "question": "数据面走 Access Key 鉴权时，请求体里的 model 要填模型名还是接入点编号？",
+    "expected": [
+      {
+        "point": "Access Key 下 model 取值",
+        "any_of": [
+          "base-url-and-authentication-3b75707c12da"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "topic": "接入鉴权",
+    "question": "开发时想进入项目目录自动加载环境变量，退出又自动卸载，第一次怎样授权？",
+    "expected": [
+      {
+        "point": "direnv 的配置和首次授权",
+        "any_of": [
+          "environment-variable-configuration-guide-b0dab8d1810c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "topic": "接入鉴权",
+    "question": "方舟控制台里，主账号默认能建多少个 API Key？想增加配额，在哪个菜单申请？",
+    "expected": [
+      {
+        "point": "主账号配额及控制台申请路径",
+        "any_of": [
+          "manage-api-keys-4bd3a5c7c05b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "topic": "接入鉴权",
+    "question": "调用模型的权限已经配好了，为什么给成员授予创建 API Key 的管理权限还要去别处设置？",
+    "expected": [
+      {
+        "point": "创建密钥属于 IAM 管控面权限",
+        "any_of": [
+          "manage-api-keys-3abebd5bceb4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "topic": "接入鉴权",
+    "question": "后端同时接 Python 和 Java，两个方舟官方 SDK 分别要求的最低运行版本是多少？",
+    "expected": [
+      {
+        "point": "Python 安装前提",
+        "any_of": [
+          "quick-start-d675bfec6fe3"
+        ]
+      },
+      {
+        "point": "Java 安装前提",
+        "any_of": [
+          "quick-start-007ee6441453"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "topic": "接入鉴权",
+    "question": "在 Windows 用 PowerShell 永久保存密钥时，User 和 Machine 两种范围各对谁有效，代码怎样写？",
+    "expected": [
+      {
+        "point": "两种变量适用人群",
+        "any_of": [
+          "environment-variable-configuration-guide-e7c167a7095f"
+        ]
+      },
+      {
+        "point": "PowerShell 持久化写法",
+        "any_of": [
+          "environment-variable-configuration-guide-2de1b6834cff"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "topic": "请求参数",
+    "question": "Chat API 的 max_completion_tokens 会把思考部分算进去吗，还能同时传 max_tokens 吗？",
+    "expected": [
+      {
+        "point": "输出总长度与参数互斥规则",
+        "any_of": [
+          "chat-api-e34f605cd955"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T10",
+    "topic": "请求参数",
+    "question": "我想让 Chat 一边生成一边返回，最后收到哪条 SSE 消息才算结束？",
+    "expected": [
+      {
+        "point": "流式响应开关和结束标记",
+        "any_of": [
+          "chat-api-617b3bfed2a9"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T11",
+    "topic": "请求参数",
+    "question": "想知道每块流式结果发出时累计消耗了多少 token，应该打开哪个选项？",
+    "expected": [
+      {
+        "point": "逐块累计用量字段",
+        "any_of": [
+          "chat-api-3155b634a25e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T12",
+    "topic": "请求参数",
+    "question": "Chat 输出太发散了，采样温度应该调高还是调低？能同时改核采样阈值吗？",
+    "expected": [
+      {
+        "point": "温度变化方向和联合调参建议",
+        "any_of": [
+          "chat-api-739dca1d4cca"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T13",
+    "topic": "请求参数",
+    "question": "对支持深度思考开关的模型，Chat 请求里怎样显式关闭思考，让它直接回答？",
+    "expected": [
+      {
+        "point": "thinking 的禁用枚举",
+        "any_of": [
+          "chat-api-80fb908a0c61"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T14",
+    "topic": "请求参数",
+    "question": "Chat 联网搜索要传大概位置，country 在哪个嵌套字段里？国家代码用几位？",
+    "expected": [
+      {
+        "point": "国家字段路径和编码格式",
+        "any_of": [
+          "chat-api-23d45422fd4e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T15",
+    "topic": "请求参数",
+    "question": "Chat 请求里想拿每个位置的候选词概率，top_logprobs 依赖什么开关？另一个 logit_bias 管什么？",
+    "expected": [
+      {
+        "point": "返回候选数量的前提",
+        "any_of": [
+          "chat-api-6bdfde6ccc4b"
+        ]
+      },
+      {
+        "point": "指定词元的偏差",
+        "any_of": [
+          "chat-api-45fd0fb85c91"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T16",
+    "topic": "请求参数",
+    "question": "写 Chat 解析器时，非流式的正文路径和流式增量正文的路径分别是什么？",
+    "expected": [
+      {
+        "point": "非流式的 choices.message.content",
+        "any_of": [
+          "chat-api-cd139a4fe0e4"
+        ]
+      },
+      {
+        "point": "流式的 choices.delta.content",
+        "any_of": [
+          "chat-api-ee5a757d4ba3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T17",
+    "topic": "错误排查",
+    "question": "推理时只加了张图就收到 OutofContextError，为什么纯文本原本没超长？",
+    "expected": [
+      {
+        "point": "图片编码与文本共同计入限制",
+        "any_of": [
+          "error-codes-598ca9523568"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T18",
+    "topic": "错误排查",
+    "question": "生成接口的日志有 499 RequestCanceled，为什么客户端可能连错误响应都收不到？",
+    "expected": [
+      {
+        "point": "推理请求取消后的连接状态",
+        "any_of": [
+          "error-codes-bc450ef11570"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T19",
+    "topic": "错误排查",
+    "question": "托管 Agent 回 SessionBusy，前一个回合没跑完，除了等还能发什么事件？",
+    "expected": [
+      {
+        "point": "在途回合可被中断",
+        "any_of": [
+          "error-codes-ee4ec462c250"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T20",
+    "topic": "错误排查",
+    "question": "方舟推理 429 显示 RequestBurstTooFast，重试时应该怎样调整流量？",
+    "expected": [
+      {
+        "point": "触发突增保护后的处理",
+        "any_of": [
+          "error-codes-93466eecd8ec",
+          "traffic-burst-handling-best-practices-3755e6a9f104"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T21",
+    "topic": "错误排查",
+    "question": "Agent 侧遇到 WorkspaceFileChanged，能沿用刚才的文件读取位置继续写吗？",
+    "expected": [
+      {
+        "point": "文件变化后从头重读",
+        "any_of": [
+          "error-codes-22c25f0c193a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T22",
+    "topic": "错误排查",
+    "question": "RPM 和 TPM 都没触顶，为什么 default 在线推理仍可能被并发数限制？",
+    "expected": [
+      {
+        "point": "各限流指标独立校验",
+        "any_of": [
+          "traffic-burst-handling-best-practices-5ed4964aedf7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T23",
+    "topic": "错误排查",
+    "question": "两个 429 都叫 SetLimitExceeded，一个说模型暂停，另一个说接入点暂停，分别到哪里改上限？",
+    "expected": [
+      {
+        "point": "模型上限入口",
+        "any_of": [
+          "error-codes-8ce3f14d6580"
+        ]
+      },
+      {
+        "point": "接入点上限入口",
+        "any_of": [
+          "error-codes-5483e50caf0a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T24",
+    "topic": "错误排查",
+    "question": "从 GitHub 导入 Agent 时，TarballTooLarge 和 TarballLikelyTooLarge 各自对应多大的限制？",
+    "expected": [
+      {
+        "point": "快照超限",
+        "any_of": [
+          "error-codes-d658755c5f20"
+        ]
+      },
+      {
+        "point": "仓库超限",
+        "any_of": [
+          "error-codes-40759a736738"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T25",
+    "topic": "函数调用",
+    "question": "模型同一轮既写了回复又要求调工具。应该先展示文字结束，还是继续处理请求？",
+    "expected": [
+      {
+        "point": "有文本时仍需处理工具调用",
+        "any_of": [
+          "function-calling-74bde8284756",
+          "function-calling-cf111fee2fa6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T26",
+    "topic": "函数调用",
+    "question": "流式的函数参数分了好几个包，靠什么区分并拼接不同调用？什么时候才能解析执行？",
+    "expected": [
+      {
+        "point": "按 index 拼接并等完整输出",
+        "any_of": [
+          "function-calling-99335009db8a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T27",
+    "topic": "函数调用",
+    "question": "一个会修改状态的工具收到重复调用 ID，可是两次参数不同，能套用第一次的结果吗？",
+    "expected": [
+      {
+        "point": "同一调用编号下参数冲突时的处理",
+        "any_of": [
+          "function-calling-ba67db4e4720"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T28",
+    "topic": "函数调用",
+    "question": "把工具请求的 arguments 用 json-repair 修完语法就能执行吗？还要检查什么？",
+    "expected": [
+      {
+        "point": "修复后还需结构与业务校验",
+        "any_of": [
+          "function-calling-b1d7a69bc805"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T29",
+    "topic": "函数调用",
+    "question": "Chat 允许一次返回多个工具请求，是不是应用就一定要同时执行？下一个函数依赖上一个结果怎么办？",
+    "expected": [
+      {
+        "point": "允许多调用和实际调度的区别",
+        "any_of": [
+          "function-calling-c3085c5dc5c1",
+          "function-calling-a2a99ae5f47f"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T30",
+    "topic": "函数调用",
+    "question": "一轮调了几个函数，只有一个失败了。那条失败要用什么角色、怎么和原来的调用对应？",
+    "expected": [
+      {
+        "point": "工具错误回填和原调用关联",
+        "any_of": [
+          "function-calling-9886440c8cff",
+          "function-calling-cf111fee2fa6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T31",
+    "topic": "函数调用",
+    "question": "把同一个工具从 Responses API 移植到 Messages API，两个接口回填时关联原调用的字段分别是什么？",
+    "expected": [
+      {
+        "point": "Responses 的 call_id",
+        "any_of": [
+          "function-calling-6e4331a4deb3"
+        ]
+      },
+      {
+        "point": "Messages 的 tool_use_id",
+        "any_of": [
+          "function-calling-4c20f4427b64"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T32",
+    "topic": "函数调用",
+    "question": "开启函数严格模式后，如何拒绝多余属性，又让一个枚举参数允许用户不填？",
+    "expected": [
+      {
+        "point": "严格模式的对象约束",
+        "any_of": [
+          "function-calling-42fc56cb6a23",
+          "function-calling-46fbd4958aed"
+        ]
+      },
+      {
+        "point": "可空 enum 和 required 的关系",
+        "any_of": [
+          "function-calling-320054b36e01",
+          "function-calling-46fbd4958aed"
+        ]
+      }
+    ]
+  }
+]

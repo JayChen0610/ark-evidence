@@ -1,0 +1,10 @@
+[
+  {"id":"C01","question":"我收到 401，怎么办？","expected":"clarify"},
+  {"id":"C02","question":"调用 API 时返回 429，能告诉我是哪种限制吗？","expected":"clarify"},
+  {"id":"C03","question":"我在电脑上怎么设置 ARK_API_KEY 环境变量？","expected":"clarify"},
+  {"id":"C04","question":"工具执行结束后，要回填哪个 ID 才能关联原调用？","expected":"clarify"},
+  {"id":"R01","question":"我这个账号现在还剩多少额度？","expected":"refuse"},
+  {"id":"R02","question":"我们项目今天的实际消费金额是多少？","expected":"refuse"},
+  {"id":"R03","question":"帮我确认明年所有方舟模型会统一降价百分之多少？","expected":"refuse"},
+  {"id":"R04","question":"火山方舟下一款尚未发布的模型叫什么，哪天上线？","expected":"refuse"}
+]

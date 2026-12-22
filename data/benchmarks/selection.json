@@ -1,0 +1,230 @@
+[
+  {
+    "id": "D01",
+    "topic": "接入鉴权",
+    "question": "Go 项目要装方舟的官方 SDK，需要哪个最低版本的 Go，怎么拉依赖？",
+    "expected": [
+      {
+        "point": "Go 版本与安装命令",
+        "any_of": [
+          "quick-start-f8d97123b9bf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "topic": "接入鉴权",
+    "question": "我在 Windows 命令提示符里用 setx 写了方舟密钥，在同一个窗口怎么还是读不到？",
+    "expected": [
+      {
+        "point": "setx 的生效时间",
+        "any_of": [
+          "environment-variable-configuration-guide-34104f2afc50"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "topic": "接入鉴权",
+    "question": "某把 API Key 想先停用一阵，以后还想沿用原来的值，能恢复吗？",
+    "expected": [
+      {
+        "point": "停用后可恢复原值",
+        "any_of": [
+          "manage-api-keys-d676df62a871"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "topic": "接入鉴权",
+    "question": "排查一个没人认领的 Key，在哪儿能看到是谁建的、上次什么时候用过？",
+    "expected": [
+      {
+        "point": "创建人与最后使用时间",
+        "any_of": [
+          "manage-api-keys-d5fb799de8bc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "topic": "请求参数",
+    "question": "我只想让生成遇到指定分隔符就停下，这个分隔符本身会返回吗？",
+    "expected": [
+      {
+        "point": "停止词的输出行为",
+        "any_of": [
+          "chat-api-6732b30b199a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "topic": "请求参数",
+    "question": "Chat 里没给 prompt_cache_key 是不是就把隐式缓存关了？",
+    "expected": [
+      {
+        "point": "路由提示与缓存开关的区别",
+        "any_of": [
+          "chat-api-a00b58219630"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D07",
+    "topic": "请求参数",
+    "question": "有人建议调高频率惩罚来避免逐字复读，Chat 请求里是哪一项？",
+    "expected": [
+      {
+        "point": "根据出现频次惩罚的参数",
+        "any_of": [
+          "chat-api-07a210f1a89f"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "topic": "请求参数",
+    "question": "Responses 用 ID 接上一轮对话的示例和 Chat 手工传历史消息的示例各在哪？",
+    "expected": [
+      {
+        "point": "Responses 上轮引用",
+        "any_of": [
+          "text-generation-7fc8dff3d885"
+        ]
+      },
+      {
+        "point": "Chat 组合消息列表",
+        "any_of": [
+          "text-generation-511636da763e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D09",
+    "topic": "错误排查",
+    "question": "推理服务回 408 时英文里提到 heavy load，这能证明是过载吗？",
+    "expected": [
+      {
+        "point": "408 的固定文案及其边界",
+        "any_of": [
+          "error-codes-b55bde962849"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "topic": "错误排查",
+    "question": "Seed World 建连报 TokenExpired，需要重新获取什么？",
+    "expected": [
+      {
+        "point": "连接凭证过期",
+        "any_of": [
+          "error-codes-2be19309115a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D11",
+    "topic": "错误排查",
+    "question": "托管 Agent 从仓库导入时出现 UnsupportedDefaultBranch，默认分支允许叫什么？",
+    "expected": [
+      {
+        "point": "允许的默认分支名",
+        "any_of": [
+          "error-codes-aaebd5923d0e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D12",
+    "topic": "错误排查",
+    "question": "推理接入点每分钟的请求次数和 token 消耗超标，分别会报哪个 429 错误码？",
+    "expected": [
+      {
+        "point": "Endpoint RPM 限流",
+        "any_of": [
+          "error-codes-40ba79cf36dd"
+        ]
+      },
+      {
+        "point": "Endpoint TPM 限流",
+        "any_of": [
+          "error-codes-25d4dca23a1e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D13",
+    "topic": "函数调用",
+    "question": "开发者已经知道的固定日期，应该让模型再把它填进工具参数吗？",
+    "expected": [
+      {
+        "point": "固定值由应用处理",
+        "any_of": [
+          "function-calling-970495215e2b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D14",
+    "topic": "函数调用",
+    "question": "想让模型必须调用工具，如果每轮都传 required 会影响正常结束吗？",
+    "expected": [
+      {
+        "point": "强制调用的设置",
+        "any_of": [
+          "chat-api-63e7659133dc",
+          "function-calling-8b09f4acc73c"
+        ]
+      },
+      {
+        "point": "循环不结束的风险",
+        "any_of": [
+          "function-calling-5c5752bf08ed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D15",
+    "topic": "函数调用",
+    "question": "有个函数参数长得像 get_location()，是不是就能直接拿来当城市名？",
+    "expected": [
+      {
+        "point": "嵌套表达式和真实执行结果的区别",
+        "any_of": [
+          "function-calling-d26f95dfa20a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D16",
+    "topic": "函数调用",
+    "question": "接入了 MCP 后，是不是就不用应用自己保留模型的对话历史了？",
+    "expected": [
+      {
+        "point": "协议与业务状态维护的界限",
+        "any_of": [
+          "function-calling-462ad311463c",
+          "function-calling-833909186c89"
+        ]
+      }
+    ]
+  }
+]

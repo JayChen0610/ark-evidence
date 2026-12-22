@@ -1,0 +1,978 @@
+{
+  "time": "2026-12-22T14:44:07+08:00",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "device": "mps",
+  "median_retry_ms": 2700.1,
+  "trials": [
+    {
+      "id": "T08",
+      "question": "在 Windows 用 PowerShell 永久保存密钥时，User 和 Machine 两种范围各对谁有效，代码怎样写？",
+      "ms": 4374.3,
+      "original_ms": 2431.8,
+      "before": 1,
+      "after": 2,
+      "cited": 0,
+      "required": 2,
+      "draft": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1
+            ],
+            "text": "用户变量对当前用户有效，代码：[Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"User\")。"
+          },
+          {
+            "refs": [
+              2
+            ],
+            "text": "系统变量对所有用户有效，代码：[Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"Machine\")。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "environment-variable-configuration-guide-2de1b6834cff",
+            "doc_id": "environment-variable-configuration-guide",
+            "path": [
+              "环境变量配置指南",
+              "Windows 配置说明",
+              "PowerShell",
+              "永久配置"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+            "updated_at": "2026.11.24 16:23:16",
+            "line": 161,
+            "quote": "[Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"User\")"
+          },
+          {
+            "chunk_id": "environment-variable-configuration-guide-2de1b6834cff",
+            "doc_id": "environment-variable-configuration-guide",
+            "path": [
+              "环境变量配置指南",
+              "Windows 配置说明",
+              "PowerShell",
+              "永久配置"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+            "updated_at": "2026.11.24 16:23:16",
+            "line": 164,
+            "quote": "[Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"Machine\")"
+          }
+        ],
+        "candidates": [
+          "environment-variable-configuration-guide-2de1b6834cff",
+          "environment-variable-configuration-guide-f692e2a0d319",
+          "environment-variable-configuration-guide-e7c167a7095f"
+        ],
+        "attempts": 1,
+        "errors": []
+      },
+      "result": {
+        "action": "refuse",
+        "message": "原文不足以可靠回答。配置命令本身不能证明生效范围。 请缩小问题范围或核对对应文档。",
+        "reason": "support",
+        "claims": [],
+        "evidence": [],
+        "candidates": [
+          "environment-variable-configuration-guide-2de1b6834cff",
+          "environment-variable-configuration-guide-f692e2a0d319",
+          "environment-variable-configuration-guide-e7c167a7095f"
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "id": "T12",
+      "question": "Chat 输出太发散了，采样温度应该调高还是调低？能同时改核采样阈值吗？",
+      "ms": 6100.2,
+      "original_ms": 3466.9,
+      "before": 1,
+      "after": 1,
+      "cited": 1,
+      "required": 1,
+      "draft": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1
+            ],
+            "text": "采样温度应调低，以使输出更集中确定。"
+          },
+          {
+            "refs": [
+              2,
+              3
+            ],
+            "text": "核采样阈值（top_p）可与温度独立调整，但不建议同时修改。"
+          },
+          {
+            "refs": [
+              4,
+              3
+            ],
+            "text": "top_p 传入值低于0.95将被系统自动提升至0.95，故无法通过调低top_p实现发散控制。"
+          },
+          {
+            "refs": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "text": "部分模型（如doubao-seed、kimi、glm、deepseek）对top_p或temperature有固定值或忽略规则，无法自由调整。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chat-api-739dca1d4cca",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "temperature"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1313,
+            "quote": "较高的值（如 0.8）会使输出更加随机，而较低的值（如 0.2）会使输出更加集中确定。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1457,
+            "quote": "当取值为 0 时模型仅考虑对数概率最大的一个 token。0.1 意味着只考虑概率质量最高的前 10% 的 token，取值越大生成的随机性越高，取值越低生成的确定性越高。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1453,
+            "quote": "**top_p** `number` `默认值 0.7`  |  核采样阈值"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1473,
+            "quote": "      * <div data-tips=\"true\" data-tips-type=\"tip\">传入值 < 0.95：系统自动提升至 0.95。</div>"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1463,
+            "quote": "* > `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1465,
+            "quote": "* > `kimi-k3-1-pro-261024` 模型 top_p 参数取值固定为 `0.95`，传入其他值会报错。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1467,
+            "quote": "* > `glm-5-4-261123`、`glm-5-3-flash-260828` 模型默认值为 `0.95`。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1469,
+            "quote": "* > `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型 top_p 参数取值规则如下："
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1477,
+            "quote": "   * > 非思考模式：参数取值固定为 1.0，传入的值将被忽略。"
+          }
+        ],
+        "candidates": [
+          "chat-api-b1e1b0c02f20",
+          "chat-api-739dca1d4cca",
+          "chat-api-353762af08b1"
+        ],
+        "attempts": 1,
+        "errors": []
+      },
+      "result": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1
+            ],
+            "text": "采样温度应调低，以使输出更集中确定。"
+          },
+          {
+            "refs": [
+              2,
+              3
+            ],
+            "text": "核采样阈值（top_p）可与温度独立调整，但不建议同时修改。"
+          },
+          {
+            "refs": [
+              4,
+              3
+            ],
+            "text": "top_p 传入值低于0.95将被系统自动提升至0.95，故无法通过调低top_p实现发散控制。"
+          },
+          {
+            "refs": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "text": "部分模型（如doubao-seed、kimi、glm、deepseek）对top_p或temperature有固定值或忽略规则，无法自由调整。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chat-api-739dca1d4cca",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "temperature"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1313,
+            "quote": "较高的值（如 0.8）会使输出更加随机，而较低的值（如 0.2）会使输出更加集中确定。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1457,
+            "quote": "当取值为 0 时模型仅考虑对数概率最大的一个 token。0.1 意味着只考虑概率质量最高的前 10% 的 token，取值越大生成的随机性越高，取值越低生成的确定性越高。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1453,
+            "quote": "**top_p** `number` `默认值 0.7`  |  核采样阈值"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1473,
+            "quote": "      * <div data-tips=\"true\" data-tips-type=\"tip\">传入值 < 0.95：系统自动提升至 0.95。</div>"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1463,
+            "quote": "* > `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1465,
+            "quote": "* > `kimi-k3-1-pro-261024` 模型 top_p 参数取值固定为 `0.95`，传入其他值会报错。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1467,
+            "quote": "* > `glm-5-4-261123`、`glm-5-3-flash-260828` 模型默认值为 `0.95`。"
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1469,
+            "quote": "* > `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型 top_p 参数取值规则如下："
+          },
+          {
+            "chunk_id": "chat-api-b1e1b0c02f20",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_p"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1477,
+            "quote": "   * > 非思考模式：参数取值固定为 1.0，传入的值将被忽略。"
+          }
+        ],
+        "candidates": [
+          "chat-api-b1e1b0c02f20",
+          "chat-api-739dca1d4cca",
+          "chat-api-353762af08b1"
+        ],
+        "attempts": 1,
+        "errors": []
+      }
+    },
+    {
+      "id": "T15",
+      "question": "Chat 请求里想拿每个位置的候选词概率，top_logprobs 依赖什么开关？另一个 logit_bias 管什么？",
+      "ms": 2929.0,
+      "original_ms": 4822.6,
+      "before": 1,
+      "after": 2,
+      "cited": 2,
+      "required": 2,
+      "draft": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1,
+              2
+            ],
+            "text": "top_logprobs 仅当 logprobs=true 时可以设置。"
+          },
+          {
+            "refs": [
+              3,
+              4
+            ],
+            "text": "logit_bias 用于调整指定 token 在模型输出中出现的概率，增加或降低其可能性。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chat-api-6bdfde6ccc4b",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_logprobs"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1447,
+            "quote": "* > 仅当 `logprobs=true` 时可以设置本参数。"
+          },
+          {
+            "chunk_id": "chat-api-6bdfde6ccc4b",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_logprobs"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1441,
+            "quote": "**top_logprobs** `integer` `默认值 0`  |  返回概率数量"
+          },
+          {
+            "chunk_id": "chat-api-45fd0fb85c91",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "logit_bias"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1065,
+            "quote": "调整指定 token 在模型输出内容中出现的概率，使模型生成的内容更加符合特定的偏好。"
+          },
+          {
+            "chunk_id": "chat-api-45fd0fb85c91",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "logit_bias"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1063,
+            "quote": "**logit_bias** `object` `默认值 null`  |  Token 偏差"
+          }
+        ],
+        "candidates": [
+          "chat-api-6bdfde6ccc4b",
+          "chat-api-45fd0fb85c91",
+          "chat-api-cd139a4fe0e4"
+        ],
+        "attempts": 1,
+        "errors": []
+      },
+      "result": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1,
+              2
+            ],
+            "text": "top_logprobs 仅当 logprobs=true 时可以设置。"
+          },
+          {
+            "refs": [
+              3,
+              4
+            ],
+            "text": "logit_bias 用于调整指定 token 在模型输出中出现的概率，增加或降低其可能性。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chat-api-6bdfde6ccc4b",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_logprobs"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1447,
+            "quote": "* > 仅当 `logprobs=true` 时可以设置本参数。"
+          },
+          {
+            "chunk_id": "chat-api-6bdfde6ccc4b",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "top_logprobs"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1441,
+            "quote": "**top_logprobs** `integer` `默认值 0`  |  返回概率数量"
+          },
+          {
+            "chunk_id": "chat-api-45fd0fb85c91",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "logit_bias"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1065,
+            "quote": "调整指定 token 在模型输出内容中出现的概率，使模型生成的内容更加符合特定的偏好。"
+          },
+          {
+            "chunk_id": "chat-api-45fd0fb85c91",
+            "doc_id": "chat-api",
+            "path": [
+              "对话(Chat) API",
+              "请求参数",
+              "Body 参数",
+              "logit_bias"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+            "updated_at": "2026.12.21 11:16:26",
+            "line": 1063,
+            "quote": "**logit_bias** `object` `默认值 null`  |  Token 偏差"
+          }
+        ],
+        "candidates": [
+          "chat-api-6bdfde6ccc4b",
+          "chat-api-45fd0fb85c91",
+          "chat-api-cd139a4fe0e4"
+        ],
+        "attempts": 1,
+        "errors": []
+      }
+    },
+    {
+      "id": "T16",
+      "question": "写 Chat 解析器时，非流式的正文路径和流式增量正文的路径分别是什么？",
+      "ms": 2176.2,
+      "original_ms": 4960.2,
+      "before": 0,
+      "after": 0,
+      "cited": 0,
+      "required": 2,
+      "draft": {
+        "action": "refuse",
+        "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+        "reason": "unsupported",
+        "claims": [],
+        "evidence": [],
+        "candidates": [
+          "chat-api-17bb3c1979c1",
+          "chat-api-07cea8dcc0be",
+          "chat-api-617b3bfed2a9"
+        ],
+        "attempts": 1,
+        "errors": []
+      },
+      "result": {
+        "action": "refuse",
+        "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+        "reason": "unsupported",
+        "claims": [],
+        "evidence": [],
+        "candidates": [
+          "chat-api-17bb3c1979c1",
+          "chat-api-07cea8dcc0be",
+          "chat-api-617b3bfed2a9"
+        ],
+        "attempts": 1,
+        "errors": []
+      }
+    },
+    {
+      "id": "T18",
+      "question": "生成接口的日志有 499 RequestCanceled，为什么客户端可能连错误响应都收不到？",
+      "ms": 2466.0,
+      "original_ms": 1620.5,
+      "before": 1,
+      "after": 1,
+      "cited": 0,
+      "required": 1,
+      "draft": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1
+            ],
+            "text": "请求被取消前连接已关闭，调用方通常收不到完整响应体。"
+          },
+          {
+            "refs": [
+              2
+            ],
+            "text": "服务端在返回响应前请求已被客户端主动断开或超时导致，连接中断后响应无法送达。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "error-codes-bc450ef11570",
+            "doc_id": "error-codes",
+            "path": [
+              "错误码",
+              "推理错误码"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+            "updated_at": "2026.12.18 18:03:27",
+            "line": 110,
+            "quote": "|499 |\"\" |RequestCanceled |The request is canceled before response. Request id: {id}. |调用方取消请求或连接关闭。连接已关闭时，调用方通常收不到完整响应体。 |"
+          },
+          {
+            "chunk_id": "error-codes-d0fa2bebe36e",
+            "doc_id": "error-codes",
+            "path": [
+              "错误码",
+              "Managed Agent 错误码",
+              "HTTP 阶段错误码"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+            "updated_at": "2026.12.18 18:03:27",
+            "line": 217,
+            "quote": "|499 |ClientClosedRequest |RequestCanceled |The request is canceled before response. |服务端在返回响应前请求已被客户端取消，通常由客户端主动断开或超时导致。 |"
+          }
+        ],
+        "candidates": [
+          "error-codes-bc450ef11570",
+          "error-codes-d0fa2bebe36e",
+          "error-codes-e52d69c5e693"
+        ],
+        "attempts": 1,
+        "errors": []
+      },
+      "result": {
+        "action": "refuse",
+        "message": "原文不足以可靠回答。原文没有明确这一事件的先后顺序。 请缩小问题范围或核对对应文档。",
+        "reason": "support",
+        "claims": [],
+        "evidence": [],
+        "candidates": [
+          "error-codes-bc450ef11570",
+          "error-codes-d0fa2bebe36e",
+          "error-codes-e52d69c5e693"
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "id": "T31",
+      "question": "把同一个工具从 Responses API 移植到 Messages API，两个接口回填时关联原调用的字段分别是什么？",
+      "ms": 2700.1,
+      "original_ms": 1966.1,
+      "before": 1,
+      "after": 2,
+      "cited": 2,
+      "required": 2,
+      "draft": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1
+            ],
+            "text": "function_call_output 以 call_id 关联调用。"
+          },
+          {
+            "refs": [
+              2
+            ],
+            "text": "tool_result 以 tool_use_id 关联调用的 id。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "function-calling-6e4331a4deb3",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "支持范围",
+              "支持的 API"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 25,
+            "quote": "|[Responses API](https://ark.volcengine.com/region:cn-beijing/docs/create-model-responses-api) |```Json```<br>```{```<br>```  \"type\": \"function\",```<br>```  \"name\": \"get_weather\",```<br>```  \"parameters\": {}```<br>```}```<br> |`output[]` 中的 `function_call`，参数为 `arguments` JSON 字符串。 |`input[]` 中的 `function_call_output`，以 `call_id` 关联调用，并在 `output` 中放入结果。 |"
+          },
+          {
+            "chunk_id": "function-calling-4c20f4427b64",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "支持范围",
+              "支持的 API"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 26,
+            "quote": "|[Messages API](https://ark.volcengine.com/region:cn-beijing/docs/messages-api) |```Json```<br>```{```<br>```  \"name\": \"get_weather\",```<br>```  \"input_schema\": {}```<br>```}```<br> |assistant `content[]` 中的 `tool_use`，参数为 `input` 对象。 |user `content[]` 中的 `tool_result`，以 `tool_use_id` 关联调用的 `id`。 |"
+          }
+        ],
+        "candidates": [
+          "function-calling-4c20f4427b64",
+          "function-calling-6e4331a4deb3",
+          "function-calling-72b207c7be8c"
+        ],
+        "attempts": 1,
+        "errors": []
+      },
+      "result": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1
+            ],
+            "text": "function_call_output 以 call_id 关联调用。"
+          },
+          {
+            "refs": [
+              2
+            ],
+            "text": "tool_result 以 tool_use_id 关联调用的 id。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "function-calling-6e4331a4deb3",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "支持范围",
+              "支持的 API"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 25,
+            "quote": "|[Responses API](https://ark.volcengine.com/region:cn-beijing/docs/create-model-responses-api) |```Json```<br>```{```<br>```  \"type\": \"function\",```<br>```  \"name\": \"get_weather\",```<br>```  \"parameters\": {}```<br>```}```<br> |`output[]` 中的 `function_call`，参数为 `arguments` JSON 字符串。 |`input[]` 中的 `function_call_output`，以 `call_id` 关联调用，并在 `output` 中放入结果。 |"
+          },
+          {
+            "chunk_id": "function-calling-4c20f4427b64",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "支持范围",
+              "支持的 API"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 26,
+            "quote": "|[Messages API](https://ark.volcengine.com/region:cn-beijing/docs/messages-api) |```Json```<br>```{```<br>```  \"name\": \"get_weather\",```<br>```  \"input_schema\": {}```<br>```}```<br> |assistant `content[]` 中的 `tool_use`，参数为 `input` 对象。 |user `content[]` 中的 `tool_result`，以 `tool_use_id` 关联调用的 `id`。 |"
+          }
+        ],
+        "candidates": [
+          "function-calling-4c20f4427b64",
+          "function-calling-6e4331a4deb3",
+          "function-calling-72b207c7be8c"
+        ],
+        "attempts": 1,
+        "errors": []
+      }
+    },
+    {
+      "id": "T32",
+      "question": "开启函数严格模式后，如何拒绝多余属性，又让一个枚举参数允许用户不填？",
+      "ms": 2591.9,
+      "original_ms": 1845.3,
+      "before": 2,
+      "after": 2,
+      "cited": 2,
+      "required": 2,
+      "draft": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1,
+              2,
+              3
+            ],
+            "text": "使用 `additionalProperties: false` 拒绝多余属性；枚举参数若需允许不填，必须在 `enum` 中包含 `null` 且字段列入 `required`。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "function-calling-42fc56cb6a23",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "高级功能配置",
+              "严格模式",
+              "启用条件"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 1153,
+            "quote": "2. 对象定义使用 `additionalProperties: false`，避免未声明的属性。"
+          },
+          {
+            "chunk_id": "function-calling-320054b36e01",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "高级功能配置",
+              "严格模式",
+              "可选参数"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 1161,
+            "quote": "* **可空类型**：可用可空类型表达可选值，例如 `{\"type\":[\"string\",\"null\"]}`，但字段仍需列入 `required`。"
+          },
+          {
+            "chunk_id": "function-calling-320054b36e01",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "高级功能配置",
+              "严格模式",
+              "可选参数"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 1163,
+            "quote": "* **枚举取值**：若同时使用 `enum`，枚举也必须包含 `null`。"
+          }
+        ],
+        "candidates": [
+          "function-calling-42fc56cb6a23",
+          "function-calling-c2172ee9cd8a",
+          "function-calling-320054b36e01"
+        ],
+        "attempts": 1,
+        "errors": []
+      },
+      "result": {
+        "action": "answer",
+        "claims": [
+          {
+            "refs": [
+              1,
+              2,
+              3
+            ],
+            "text": "使用 `additionalProperties: false` 拒绝多余属性；枚举参数若需允许不填，必须在 `enum` 中包含 `null` 且字段列入 `required`。"
+          }
+        ],
+        "evidence": [
+          {
+            "chunk_id": "function-calling-42fc56cb6a23",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "高级功能配置",
+              "严格模式",
+              "启用条件"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 1153,
+            "quote": "2. 对象定义使用 `additionalProperties: false`，避免未声明的属性。"
+          },
+          {
+            "chunk_id": "function-calling-320054b36e01",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "高级功能配置",
+              "严格模式",
+              "可选参数"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 1161,
+            "quote": "* **可空类型**：可用可空类型表达可选值，例如 `{\"type\":[\"string\",\"null\"]}`，但字段仍需列入 `required`。"
+          },
+          {
+            "chunk_id": "function-calling-320054b36e01",
+            "doc_id": "function-calling",
+            "path": [
+              "Function Calling （函数调用）",
+              "高级功能配置",
+              "严格模式",
+              "可选参数"
+            ],
+            "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+            "updated_at": "2026.12.21 11:15:40",
+            "line": 1163,
+            "quote": "* **枚举取值**：若同时使用 `enum`，枚举也必须包含 `null`。"
+          }
+        ],
+        "candidates": [
+          "function-calling-42fc56cb6a23",
+          "function-calling-c2172ee9cd8a",
+          "function-calling-320054b36e01"
+        ],
+        "attempts": 1,
+        "errors": []
+      }
+    }
+  ]
+}

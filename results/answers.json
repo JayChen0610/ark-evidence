@@ -1,0 +1,2001 @@
+{
+  "time": "2026-12-22T11:12:42+08:00",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "encoder": "Qwen/Qwen3-Embedding-0.6B",
+  "device": "mps",
+  "mode": "hybrid",
+  "k": 3,
+  "corpus": "87faa8ad70b616d54a1c107d4c5dd7aa2fa4c4d8051139d22a28baef6ed45816",
+  "qrels": "8664e2dd10648176ddbee3ea841e3fb28bbdf0fbb6013bbb3e80c2da1b28641e",
+  "trials": [
+    {
+      "id": "T01",
+      "question": "一个资源项目里，如何限制成员只能管理自己创建的 API Key？子账号为什么看不见这个开关？",
+      "ms": 2158.4,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "项目管理员可开启“限制成员权限”开关，使项目成员仅能管理自己创建的 API Key。"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "普通项目成员（子账号）看不到“限制成员权限”开关，因为该设置仅面向项目管理员（主账号）。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "manage-api-keys-6c471ecbf85b",
+          "doc_id": "manage-api-keys",
+          "path": [
+            "管理 API Key",
+            "安全设置"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
+          "updated_at": "2026.12.21 11:07:43",
+          "line": 56,
+          "quote": "默认情况下，项目成员（子账号）可查看并管理当前项目下的所有 API Key；如对权限有更严格的管控要求，项目管理员（主账号）可开启 **限制成员权限**。开启后，项目成员仅可查看、编辑、禁用/启用、删除自己创建的 API Key，无权操作他人创建的 API Key。"
+        },
+        {
+          "chunk_id": "manage-api-keys-6c471ecbf85b",
+          "doc_id": "manage-api-keys",
+          "path": [
+            "管理 API Key",
+            "安全设置"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
+          "updated_at": "2026.12.21 11:07:43",
+          "line": 52,
+          "quote": "> 本节面向**项目管理员（主账号）** 。普通项目成员（子账号）看不到本节描述的 **限制成员权限** 开关。"
+        }
+      ],
+      "candidates": [
+        "manage-api-keys-6c471ecbf85b",
+        "api-key-5eb793723b5c",
+        "manage-api-keys-0c8d6286396a"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T02",
+      "question": "我把推理接入点迁到另一个项目以后，老的 API Key 为什么不能继续用了？",
+      "ms": 1579.6,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "API Key 仅支持访问指定项目下的接入点，不支持跨项目访问。当您跨项目迁移了接入点，则原 API Key 鉴权将失效。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "api-key-5eb793723b5c",
+          "doc_id": "api-key",
+          "path": [
+            "获取 API Key 并配置",
+            "使用说明"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
+          "updated_at": "2026.12.16 21:41:07",
+          "line": 29,
+          "quote": "   * 注意：API Key 仅支持访问指定项目下的接入点，不支持跨项目访问。当您跨项目迁移了接入点，则原 API Key 鉴权将失效。"
+        }
+      ],
+      "candidates": [
+        "api-key-5eb793723b5c",
+        "manage-api-keys-0c8d6286396a",
+        "manage-api-keys-6c471ecbf85b"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T03",
+      "question": "数据面走 Access Key 鉴权时，请求体里的 model 要填模型名还是接入点编号？",
+      "ms": 897.0,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "model 字段需配置为 Endpoint ID。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "base-url-and-authentication-3b75707c12da",
+          "doc_id": "base-url-and-authentication",
+          "path": [
+            "Base URL 及鉴权",
+            "数据面 API 鉴权",
+            "Access Key 签名鉴权",
+            "使用示例"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh",
+          "updated_at": "2026.12.21 11:13:21",
+          "line": 78,
+          "quote": "> 通过 Access Key 鉴权，model 字段 需配置为 Endpoint ID。"
+        }
+      ],
+      "candidates": [
+        "base-url-and-authentication-3b75707c12da",
+        "api-key-5eb793723b5c",
+        "base-url-and-authentication-a18ab7cb5e81"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T04",
+      "question": "开发时想进入项目目录自动加载环境变量，退出又自动卸载，第一次怎样授权？",
+      "ms": 2223.2,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "brew install direnv"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "2. **配置**: 在项目根目录创建一个 `.envrc` 文件。"
+        },
+        {
+          "refs": [
+            3
+          ],
+          "text": "3. **授权**: 首次进入目录时，运行 `direnv allow`。之后每次进入该目录，`.envrc` 中的变量都会自动生效。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "environment-variable-configuration-guide-b0dab8d1810c",
+          "doc_id": "environment-variable-configuration-guide",
+          "path": [
+            "环境变量配置指南",
+            "高级技巧与实践",
+            "目录级环境变量 `direnv`"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+          "updated_at": "2026.11.24 16:23:16",
+          "line": 222,
+          "quote": "   brew install direnv"
+        },
+        {
+          "chunk_id": "environment-variable-configuration-guide-b0dab8d1810c",
+          "doc_id": "environment-variable-configuration-guide",
+          "path": [
+            "环境变量配置指南",
+            "高级技巧与实践",
+            "目录级环境变量 `direnv`"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+          "updated_at": "2026.11.24 16:23:16",
+          "line": 225,
+          "quote": "2. **配置**: 在项目根目录创建一个 `.envrc` 文件。"
+        },
+        {
+          "chunk_id": "environment-variable-configuration-guide-b0dab8d1810c",
+          "doc_id": "environment-variable-configuration-guide",
+          "path": [
+            "环境变量配置指南",
+            "高级技巧与实践",
+            "目录级环境变量 `direnv`"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+          "updated_at": "2026.11.24 16:23:16",
+          "line": 232,
+          "quote": "3. **授权**: 首次进入目录时，运行 `direnv allow`。之后每次进入该目录，`.envrc` 中的变量都会自动生效。"
+        }
+      ],
+      "candidates": [
+        "environment-variable-configuration-guide-b0dab8d1810c",
+        "environment-variable-configuration-guide-329ff8046462",
+        "environment-variable-configuration-guide-16701ccaeba4"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T05",
+      "question": "方舟控制台里，主账号默认能建多少个 API Key？想增加配额，在哪个菜单申请？",
+      "ms": 1851.1,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2
+          ],
+          "text": "主账号默认可创建 50 个 API Key。"
+        },
+        {
+          "refs": [
+            3
+          ],
+          "text": "需在控制台左下角选择 **系统设置** > **项目配置** > **配额管理** > **其他** 申请配额。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "manage-api-keys-4bd3a5c7c05b",
+          "doc_id": "manage-api-keys",
+          "path": [
+            "管理 API Key",
+            "配额限制"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
+          "updated_at": "2026.12.21 11:07:43",
+          "line": 68,
+          "quote": "一个主账号下支持创建 50 个 API Key。"
+        },
+        {
+          "chunk_id": "api-key-5eb793723b5c",
+          "doc_id": "api-key",
+          "path": [
+            "获取 API Key 并配置",
+            "使用说明"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
+          "updated_at": "2026.12.16 21:41:07",
+          "line": 23,
+          "quote": "* API Key 配额：一个主账号下支持创建 50 个 API Key，如需更多配额请提交 [工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166) 申请。"
+        },
+        {
+          "chunk_id": "manage-api-keys-4bd3a5c7c05b",
+          "doc_id": "manage-api-keys",
+          "path": [
+            "管理 API Key",
+            "配额限制"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
+          "updated_at": "2026.12.21 11:07:43",
+          "line": 70,
+          "quote": "如需更多配额，可在控制台左下角选择 **系统设置** \\> **项目配置** \\> **配额管理** \\> **其他** 申请配额。"
+        }
+      ],
+      "candidates": [
+        "manage-api-keys-4bd3a5c7c05b",
+        "api-key-5eb793723b5c",
+        "api-key-017b32e8c28b"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T06",
+      "question": "调用模型的权限已经配好了，为什么给成员授予创建 API Key 的管理权限还要去别处设置？",
+      "ms": 3674.1,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "创建 API Key 的权限属于管控面权限，需通过 IAM（访问控制）进行管理，而调用模型的权限属于数据面权限，可通过 API Key 权限配置管理。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "manage-api-keys-3abebd5bceb4",
+          "doc_id": "manage-api-keys",
+          "path": [
+            "管理 API Key",
+            "编辑权限"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
+          "updated_at": "2026.12.21 11:07:43",
+          "line": 38,
+          "quote": "> API Key 权限控制与模型调用（Model ID、自定义推理接入点）相关的数据面 API 权限。如需设置管控面权限（**包括创建 API Key 的权限**），需使用访问控制 (IAM)，具体信息请参考 [使用 IAM 管理权限](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions)。"
+        }
+      ],
+      "candidates": [
+        "manage-api-keys-6c471ecbf85b",
+        "manage-api-keys-3abebd5bceb4",
+        "manage-api-keys-01c3b2f7ad1a"
+      ],
+      "attempts": 2,
+      "errors": [
+        "每行必须以 [编号] 开头"
+      ]
+    },
+    {
+      "id": "T07",
+      "question": "后端同时接 Python 和 Java，两个方舟官方 SDK 分别要求的最低运行版本是多少？",
+      "ms": 1313.2,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "Python 需要版本 3.8 或以上。"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "Java 需要版本 1.8 或以上。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "quick-start-d675bfec6fe3",
+          "doc_id": "quick-start",
+          "path": [
+            "快速入门",
+            "3 安装 SDK"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
+          "updated_at": "2026.12.21 11:02:34",
+          "line": 209,
+          "quote": "> 运行环境中需安装 [Python](https://www.python.org/downloads/) 版本 3.8 或以上。"
+        },
+        {
+          "chunk_id": "quick-start-007ee6441453",
+          "doc_id": "quick-start",
+          "path": [
+            "快速入门",
+            "3 安装 SDK"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
+          "updated_at": "2026.12.21 11:02:34",
+          "line": 241,
+          "quote": "> 环境中安装 [Java](https://www.java.com/en/download/help/index_installing.html) 版本 1.8 或以上。"
+        }
+      ],
+      "candidates": [
+        "quick-start-d675bfec6fe3",
+        "quick-start-f8d97123b9bf",
+        "quick-start-007ee6441453"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T08",
+      "question": "在 Windows 用 PowerShell 永久保存密钥时，User 和 Machine 两种范围各对谁有效，代码怎样写？",
+      "ms": 2431.8,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "User 范围对当前用户会话及该用户启动的进程有效，代码为 [Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"User\")。"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "Machine 范围对所有用户有效，代码为 [Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"Machine\")。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "environment-variable-configuration-guide-2de1b6834cff",
+          "doc_id": "environment-variable-configuration-guide",
+          "path": [
+            "环境变量配置指南",
+            "Windows 配置说明",
+            "PowerShell",
+            "永久配置"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+          "updated_at": "2026.11.24 16:23:16",
+          "line": 161,
+          "quote": "[Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"User\")"
+        },
+        {
+          "chunk_id": "environment-variable-configuration-guide-2de1b6834cff",
+          "doc_id": "environment-variable-configuration-guide",
+          "path": [
+            "环境变量配置指南",
+            "Windows 配置说明",
+            "PowerShell",
+            "永久配置"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+          "updated_at": "2026.11.24 16:23:16",
+          "line": 164,
+          "quote": "[Environment]::SetEnvironmentVariable(\"ARK_API_KEY\", \"your-ark-api-key-here\", \"Machine\")"
+        }
+      ],
+      "candidates": [
+        "environment-variable-configuration-guide-2de1b6834cff",
+        "environment-variable-configuration-guide-f692e2a0d319",
+        "environment-variable-configuration-guide-7028cfa69e16"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T09",
+      "question": "Chat API 的 max_completion_tokens 会把思考部分算进去吗，还能同时传 max_tokens 吗？",
+      "ms": 2066.8,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "text": "是的，max_completion_tokens 会将模型思维链和回答内容的长度都计算在内。"
+        },
+        {
+          "refs": [
+            4,
+            5
+          ],
+          "text": "不能同时传 max_tokens 和 max_completion_tokens。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chat-api-e34f605cd955",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "max_completion_tokens"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1095,
+          "quote": "控制模型输出的最大长度（包括模型回答和模型思维链内容长度，单位 token）。"
+        },
+        {
+          "chunk_id": "chat-api-e34f605cd955",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "max_completion_tokens"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1103,
+          "quote": "* > `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`：`max_completion_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 262144（256K）。"
+        },
+        {
+          "chunk_id": "chat-api-e34f605cd955",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "max_completion_tokens"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1105,
+          "quote": "* > `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型该参数默认值 131072（128K）。支持该参数的模型及使用说明见 [文档](https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking)。"
+        },
+        {
+          "chunk_id": "chat-api-e34f605cd955",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "max_completion_tokens"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1099,
+          "quote": "不可与 `max_tokens` 参数同时设置。"
+        },
+        {
+          "chunk_id": "chat-api-e34f605cd955",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "max_completion_tokens"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1093,
+          "quote": "**max_completion_tokens** `integer`  |  最大输出长度"
+        }
+      ],
+      "candidates": [
+        "chat-api-e34f605cd955",
+        "chat-api-9385969fc9c1",
+        "chat-api-353762af08b1"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T10",
+      "question": "我想让 Chat 一边生成一边返回，最后收到哪条 SSE 消息才算结束？",
+      "ms": 1318.2,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "text": "流式返回时，模型会逐块返回内容，并以一条 `data: [DONE]` 消息结束。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chat-api-617b3bfed2a9",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "stream"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1273,
+          "quote": "**stream** `boolean` `默认值 false`  |  流式返回"
+        },
+        {
+          "chunk_id": "chat-api-617b3bfed2a9",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "stream"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1277,
+          "quote": "* `false`：模型生成完所有内容后一次性返回结果。"
+        },
+        {
+          "chunk_id": "chat-api-617b3bfed2a9",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "stream"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1279,
+          "quote": "* `true`：按 SSE 协议逐块返回模型生成内容，并以一条 `data: [DONE]` 消息结束。当 `stream` 为 `true` 时，可设置 `stream_options` 参数以获取 token 用量统计信息。"
+        }
+      ],
+      "candidates": [
+        "chat-api-617b3bfed2a9",
+        "function-calling-99335009db8a",
+        "chat-api-e23a81a1385f"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T11",
+      "question": "想知道每块流式结果发出时累计消耗了多少 token，应该打开哪个选项？",
+      "ms": 1800.3,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2
+          ],
+          "text": "设置 `chunk_include_usage` 为 `true` 可使每个 chunk 返回到该 chunk 时的累计 token 用量。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chat-api-3155b634a25e",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "stream_options"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1285,
+          "quote": "**chunk_include_usage** `boolean` `默认值 false`  |  逐块用量信息"
+        },
+        {
+          "chunk_id": "chat-api-3155b634a25e",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "stream_options"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1289,
+          "quote": "模型流式输出时，输出的每个 chunk 中是否输出本次请求到此 chunk 输出时刻的累计 token 用量信息。"
+        }
+      ],
+      "candidates": [
+        "chat-api-424b314dbe3f",
+        "chat-api-26d4ea50b8d5",
+        "chat-api-3155b634a25e"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T12",
+      "question": "Chat 输出太发散了，采样温度应该调高还是调低？能同时改核采样阈值吗？",
+      "ms": 3466.9,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2
+          ],
+          "text": "调低温度（如0.2）会使输出更集中确定，减少发散；调高温度（如0.8）会增加随机性，导致输出更发散。"
+        },
+        {
+          "refs": [
+            3,
+            4
+          ],
+          "text": "不建议同时调整 temperature 和 top_p，应仅修改其中一个。"
+        },
+        {
+          "refs": [
+            5,
+            6
+          ],
+          "text": "不能同时改核采样阈值（top_p）和采样温度（temperature），两者应单独调整。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chat-api-739dca1d4cca",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "temperature"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1311,
+          "quote": "控制了生成文本时对每个候选词的概率分布进行平滑的程度。当取值为 0 时模型仅考虑对数概率最大的一个 token。"
+        },
+        {
+          "chunk_id": "chat-api-739dca1d4cca",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "temperature"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1313,
+          "quote": "较高的值（如 0.8）会使输出更加随机，而较低的值（如 0.2）会使输出更加集中确定。"
+        },
+        {
+          "chunk_id": "chat-api-739dca1d4cca",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "temperature"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1315,
+          "quote": "通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。"
+        },
+        {
+          "chunk_id": "chat-api-b1e1b0c02f20",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "top_p"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1459,
+          "quote": "通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。"
+        },
+        {
+          "chunk_id": "chat-api-b1e1b0c02f20",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "top_p"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1453,
+          "quote": "**top_p** `number` `默认值 0.7`  |  核采样阈值"
+        },
+        {
+          "chunk_id": "chat-api-b1e1b0c02f20",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "top_p"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1457,
+          "quote": "当取值为 0 时模型仅考虑对数概率最大的一个 token。0.1 意味着只考虑概率质量最高的前 10% 的 token，取值越大生成的随机性越高，取值越低生成的确定性越高。"
+        }
+      ],
+      "candidates": [
+        "chat-api-739dca1d4cca",
+        "chat-api-b1e1b0c02f20",
+        "traffic-burst-handling-best-practices-e08df13f3184"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T13",
+      "question": "对支持深度思考开关的模型，Chat 请求里怎样显式关闭思考，让它直接回答？",
+      "ms": 1169.8,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "text": "设置 thinking.type 为 disabled 可关闭思考模式，模型直接回答问题。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chat-api-80fb908a0c61",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "thinking"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1327,
+          "quote": "**thinking** `object`  |  深度思考开关"
+        },
+        {
+          "chunk_id": "chat-api-80fb908a0c61",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "thinking"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1343,
+          "quote": "* `disabled`：关闭思考模式，模型直接回答问题，不进行思考。"
+        },
+        {
+          "chunk_id": "chat-api-80fb908a0c61",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "thinking"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1337,
+          "quote": "`thinking.type`"
+        }
+      ],
+      "candidates": [
+        "chat-api-80fb908a0c61",
+        "chat-api-8117861220c2",
+        "text-generation-0dd8d02f4165"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T14",
+      "question": "Chat 联网搜索要传大概位置，country 在哪个嵌套字段里？国家代码用几位？",
+      "ms": 1594.0,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "text": "web_search_options.user_location.approximate.country 是国家字段，值为两位 ISO 代码。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chat-api-23d45422fd4e",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "web_search_options"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1509,
+          "quote": "`web_search_options.user_location.approximate`"
+        },
+        {
+          "chunk_id": "chat-api-23d45422fd4e",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "web_search_options"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1521,
+          "quote": "`web_search_options.user_location.approximate.country`"
+        },
+        {
+          "chunk_id": "chat-api-23d45422fd4e",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "web_search_options"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1523,
+          "quote": "用户所在国家的两位 ISO 代码。"
+        }
+      ],
+      "candidates": [
+        "chat-api-23d45422fd4e",
+        "chat-api-f18746bf54a0",
+        "chat-api-cd139a4fe0e4"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T15",
+      "question": "Chat 请求里想拿每个位置的候选词概率，top_logprobs 依赖什么开关？另一个 logit_bias 管什么？",
+      "ms": 4822.6,
+      "action": "refuse",
+      "message": "未能核实回答与引文的对应关系。请进一步限定文档或参数。",
+      "reason": "validation",
+      "claims": [],
+      "evidence": [],
+      "candidates": [
+        "chat-api-04abda692477",
+        "chat-api-5568eac3cb4a",
+        "chat-api-6bdfde6ccc4b"
+      ],
+      "attempts": 2,
+      "errors": [
+        "数值或字段未出现在所引原文中，请补齐证据或移除该断言",
+        "每行必须以 [编号] 开头"
+      ]
+    },
+    {
+      "id": "T16",
+      "question": "写 Chat 解析器时，非流式的正文路径和流式增量正文的路径分别是什么？",
+      "ms": 4960.2,
+      "action": "refuse",
+      "message": "未能核实回答与引文的对应关系。请进一步限定文档或参数。",
+      "reason": "validation",
+      "claims": [],
+      "evidence": [],
+      "candidates": [
+        "function-calling-99335009db8a",
+        "text-generation-48ca6c2d42a9",
+        "chat-api-04abda692477"
+      ],
+      "attempts": 2,
+      "errors": [
+        "结论包含未授权的链接、凭证或引用标记",
+        "结论包含未授权的链接、凭证或引用标记"
+      ]
+    },
+    {
+      "id": "T17",
+      "question": "推理时只加了张图就收到 OutofContextError，为什么纯文本原本没超长？",
+      "ms": 1432.3,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "当请求中包含图片时，文本和图片编码后的总 token 数超过了模型上下文长度限制。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "error-codes-598ca9523568",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "推理错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 54,
+          "quote": "|400 |BadRequest |OutofContextError |Total tokens of image and text exceed max message tokens. |当请求中包含图片时，文本和图片编码后的总 token 数超过了模型上下文长度限制 |"
+        }
+      ],
+      "candidates": [
+        "error-codes-598ca9523568",
+        "text-generation-3b38d0bfa30e",
+        "error-codes-ddeb4d8677f3"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T18",
+      "question": "生成接口的日志有 499 RequestCanceled，为什么客户端可能连错误响应都收不到？",
+      "ms": 1620.5,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "请求被取消前连接已关闭，调用方通常收不到完整响应体。"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "服务端在返回响应前请求已被客户端主动断开或超时导致，连接中断后响应无法送达。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "error-codes-bc450ef11570",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "推理错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 110,
+          "quote": "|499 |\"\" |RequestCanceled |The request is canceled before response. Request id: {id}. |调用方取消请求或连接关闭。连接已关闭时，调用方通常收不到完整响应体。 |"
+        },
+        {
+          "chunk_id": "error-codes-d0fa2bebe36e",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "Managed Agent 错误码",
+            "HTTP 阶段错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 217,
+          "quote": "|499 |ClientClosedRequest |RequestCanceled |The request is canceled before response. |服务端在返回响应前请求已被客户端取消，通常由客户端主动断开或超时导致。 |"
+        }
+      ],
+      "candidates": [
+        "error-codes-bc450ef11570",
+        "error-codes-d0fa2bebe36e",
+        "error-codes-e52d69c5e693"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T19",
+      "question": "托管 Agent 回 SessionBusy，前一个回合没跑完，除了等还能发什么事件？",
+      "ms": 1028.9,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "user.interrupt 事件可发送以中断当前正在执行的回合。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "error-codes-ee4ec462c250",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "Managed Agent 错误码",
+            "HTTP 阶段错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 196,
+          "quote": "|409 |Conflict |SessionBusy |The session is currently busy with another in\\-flight request. Please retry after the current request finishes or send a user.interrupt first. |同一 session 上已有 in\\-flight 回合正在执行。请等待其结束，或先向该 session 发送 `user.interrupt` 中断当前回合后再重试。 |"
+        }
+      ],
+      "candidates": [
+        "error-codes-ee4ec462c250",
+        "error-codes-f8be368c0691",
+        "error-codes-8953f0397643"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T20",
+      "question": "方舟推理 429 显示 RequestBurstTooFast，重试时应该怎样调整流量？",
+      "ms": 1119.8,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "text": "缓慢放缓流量提升速度，逐步增加请求量后再尝试。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "traffic-burst-handling-best-practices-3755e6a9f104",
+          "doc_id": "traffic-burst-handling-best-practices",
+          "path": [
+            "突发流量处理最佳实践",
+            "平台处理策略"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
+          "updated_at": "2026.12.21 11:10:57",
+          "line": 71,
+          "quote": "|状态码 |错误类型 |错误码 |错误信息 |含义 |"
+        },
+        {
+          "chunk_id": "traffic-burst-handling-best-practices-3755e6a9f104",
+          "doc_id": "traffic-burst-handling-best-practices",
+          "path": [
+            "突发流量处理最佳实践",
+            "平台处理策略"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
+          "updated_at": "2026.12.21 11:10:57",
+          "line": 74,
+          "quote": "|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |请求量激增触发系统保护，请放缓流量提升速度，逐步增加请求量后再尝试<br><br>> **说明**<br><br><br>> 调用 `Doubao-Seed-2.0`及之后版本模型触发突增流量限制时，返回此错误码。<br> |"
+        },
+        {
+          "chunk_id": "error-codes-93466eecd8ec",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "推理错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 103,
+          "quote": "|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |请求量激增触发系统保护，请放缓流量提升速度，逐步增加请求量后再尝试<br><br>> **说明**<br><br><br>> 调用 `doubao-seed-2.0`及之后版本模型触发突增流量限制时，返回此错误码，可参考 [突发流量处理最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/traffic-burst-handling-best-practices) 处理。<br> |"
+        }
+      ],
+      "candidates": [
+        "traffic-burst-handling-best-practices-3755e6a9f104",
+        "error-codes-93466eecd8ec",
+        "traffic-burst-handling-best-practices-f76e0df593ba"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T21",
+      "question": "Agent 侧遇到 WorkspaceFileChanged，能沿用刚才的文件读取位置继续写吗？",
+      "ms": 1402.8,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "不能沿用刚才的文件读取位置继续写。工作区文件已变化，需从头重新读取文件。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "error-codes-22c25f0c193a",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "Managed Agent 错误码",
+            "HTTP 阶段错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 203,
+          "quote": "|409 |Conflict |WorkspaceFileChanged |The workspace file has changed. Read it again from the beginning. |工作区文件已变化。请从头重新读取文件后再操作。 |"
+        }
+      ],
+      "candidates": [
+        "error-codes-22c25f0c193a",
+        "text-generation-07aaa99d2406",
+        "chat-api-946ac7e3af48"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T22",
+      "question": "RPM 和 TPM 都没触顶，为什么 default 在线推理仍可能被并发数限制？",
+      "ms": 1609.6,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "同一主账号下，单个模型的并发请求数与RPM、TPM是相互独立的限流指标，任一指标超过限制时请求都会被拒绝。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "traffic-burst-handling-best-practices-5ed4964aedf7",
+          "doc_id": "traffic-burst-handling-best-practices",
+          "path": [
+            "突发流量处理最佳实践",
+            "什么是限流",
+            "限流类型"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
+          "updated_at": "2026.12.21 11:10:57",
+          "line": 43,
+          "quote": "> 同一主账号下，单个模型的 **并发请求数** 与 **RPM**、**TPM** 是相互独立的限流指标。对于在线推理的 `default` 流量，平台会分别校验 RPM、TPM 和并发请求数。任一指标超过限制时，请求都会被拒绝。"
+        }
+      ],
+      "candidates": [
+        "traffic-burst-handling-best-practices-5ed4964aedf7",
+        "traffic-burst-handling-best-practices-3056561bd5ac",
+        "chat-api-d9d253d9c747"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T23",
+      "question": "两个 429 都叫 SetLimitExceeded，一个说模型暂停，另一个说接入点暂停，分别到哪里改上限？",
+      "ms": 2891.4,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "当前账号 %s 对 %s 模型已达到设置的模型用量上限值，如需继续调用，请前往火山方舟控制台开通管理页修改模型用量上限值或关闭安心体验模式。"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "当前账号 %s 对 %s 接入点已达到设置的接入点用量上限值，如需继续调用，请前往火山方舟控制台接入点详情页修改接入点用量上限值或关闭接入点用量上限。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "error-codes-8ce3f14d6580",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "推理错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 104,
+          "quote": "|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set usage limit for the [%s] model, and the model service has been paused. To continue using this model, please visit the Model Activation page to adjust or close the \"Safe Experience Mode\".<br><br>Request ID: {id}. |当前账号 %s 对 %s 模型已达到设置的模型用量上限值，如需继续调用，请前往火山方舟控制台开通管理页修改模型用量上限值或关闭安心体验模式。 |"
+        },
+        {
+          "chunk_id": "error-codes-5483e50caf0a",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "推理错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 105,
+          "quote": "|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set usage limit for the [%s] endpoint, and the endpoint service has been paused. To continue using this endpoint, please visit the endpoint detail page to adjust or close the endpoint usage limit.<br><br>Request ID: {id}. |当前账号 %s 对 %s 接入点已达到设置的接入点用量上限值，如需继续调用，请前往火山方舟控制台接入点详情页修改接入点用量上限值或关闭接入点用量上限。 |"
+        }
+      ],
+      "candidates": [
+        "error-codes-8ce3f14d6580",
+        "error-codes-5483e50caf0a",
+        "error-codes-c8b08191c37b"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T24",
+      "question": "从 GitHub 导入 Agent 时，TarballTooLarge 和 TarballLikelyTooLarge 各自对应多大的限制？",
+      "ms": 1326.2,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "30 MB限制：仓库快照超过30 MB上限。"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "60 MB限制：仓库超过60 MB，无法导入。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "error-codes-d658755c5f20",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "Managed Agent 错误码",
+            "HTTP 阶段错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 167,
+          "quote": "|400 |BadRequest |TarballTooLarge |Repository snapshot exceeds the 30 MB limit. |仓库快照超过 30 MB 上限。请精简仓库内容后重试。 |"
+        },
+        {
+          "chunk_id": "error-codes-40759a736738",
+          "doc_id": "error-codes",
+          "path": [
+            "错误码",
+            "Managed Agent 错误码",
+            "HTTP 阶段错误码"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+          "updated_at": "2026.12.18 18:03:27",
+          "line": 168,
+          "quote": "|400 |BadRequest |TarballLikelyTooLarge |Repository is too large (over 60 MB) to import. |仓库超过 60 MB，无法导入。请精简仓库内容后重试。 |"
+        }
+      ],
+      "candidates": [
+        "error-codes-40759a736738",
+        "error-codes-d658755c5f20",
+        "error-codes-2fe5c9e53674"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T25",
+      "question": "模型同一轮既写了回复又要求调工具。应该先展示文字结束，还是继续处理请求？",
+      "ms": 1559.1,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "同一轮的 content 不依赖尚未执行的工具结果，不能作为工具成功的证据，也不能仅因收到文本就提前结束。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-cf111fee2fa6",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "多轮函数调用",
+            "上下文维护"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1310,
+          "quote": "触发函数调用的一轮中，模型可以在 `tool_calls` 之前输出 `content`，也可以不输出文本。同一轮的 `content` 不依赖尚未执行的工具结果，不能作为工具成功的证据，也不能仅因收到文本就提前结束。工具返回 message 后，模型才能据此继续规划、执行后续指令或总结。"
+        }
+      ],
+      "candidates": [
+        "function-calling-cf111fee2fa6",
+        "function-calling-08461ecfbecd",
+        "function-calling-ba67db4e4720"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T26",
+      "question": "流式的函数参数分了好几个包，靠什么区分并拼接不同调用？什么时候才能解析执行？",
+      "ms": 2094.2,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2
+          ],
+          "text": "通过 `delta.tool_calls` 中的 `index` 字段区分并拼接不同调用。"
+        },
+        {
+          "refs": [
+            3
+          ],
+          "text": "只有在收到完整输出后，才解析 JSON、校验并执行工具。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-99335009db8a",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "流式输出"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1225,
+          "quote": "流式输出让应用在完整响应生成前逐步收到模型文本与工具调用信息，适合需要持续展示回复或调用进度的交互界面。它只是改变接收响应的方式，不意味着可以提前执行尚未收齐参数的工具。"
+        },
+        {
+          "chunk_id": "function-calling-99335009db8a",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "流式输出"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1229,
+          "quote": "在 Chat API 请求中设置 `stream: true` 后，`delta.tool_calls` 分批返回工具信息。按 `index` 分别累积每个调用的名称与 `arguments` 片段，保留调用 ID；收到完整输出后再解析 JSON、校验并执行工具。不要逐片段解析或执行，也不要重复追加首个片段。"
+        },
+        {
+          "chunk_id": "function-calling-b29c3d3f3650",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "工作原理"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 44,
+          "quote": "模型只返回工具名称与参数，本身不执行应用中的函数。应用负责校验参数和权限、执行函数或外部 API，再把结果回填给模型。模型根据结果回复用户，或选择下一步工具。例如，用户说“查北京天气，低于 10℃则打开暖气，否则不打开”，模型先选择天气工具，读取应用回填的温度后再决定是否请求打开暖气；实际开启动作仍由应用控制。"
+        }
+      ],
+      "candidates": [
+        "function-calling-99335009db8a",
+        "function-calling-b29c3d3f3650",
+        "function-calling-833909186c89"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T27",
+      "question": "一个会修改状态的工具收到重复调用 ID，可是两次参数不同，能套用第一次的结果吗？",
+      "ms": 1089.2,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "不能套用第一次的结果。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-ba67db4e4720",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "多轮函数调用",
+            "循环停止"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1330,
+          "quote": "* **重复调用**：对会产生动作的工具，缓存已处理调用 ID 的结果，避免相同 ID 重复执行；同一 ID 对应不同参数时应停止，不能直接复用旧结果。"
+        }
+      ],
+      "candidates": [
+        "function-calling-ba67db4e4720",
+        "function-calling-cf111fee2fa6",
+        "function-calling-08461ecfbecd"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T28",
+      "question": "把工具请求的 arguments 用 json-repair 修完语法就能执行吗？还要检查什么？",
+      "ms": 2635.5,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2
+          ],
+          "text": "仅修复语法不能保证可执行，修复后仍需检查Schema、类型与业务条件。"
+        },
+        {
+          "refs": [
+            3
+          ],
+          "text": "需分别记录JSON解析错误、字段缺失和工具执行错误以定位问题源。"
+        },
+        {
+          "refs": [
+            4
+          ],
+          "text": "不能执行模型生成的嵌套表达式或猜测参数，如`get_location()`。"
+        },
+        {
+          "refs": [
+            5
+          ],
+          "text": "必须校验JSON Schema与业务范围，缺失信息需先澄清。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-b1d7a69bc805",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "最佳实践",
+            "JSON 容错"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 2019,
+          "quote": "先尝试标准 JSON 解析。轻微格式错误可用 `json-repair` 尝试修复，但修复后仍需检查 Schema、类型与业务条件；不得将缺失参数或业务含义不明的内容“修复”为可执行请求。"
+        },
+        {
+          "chunk_id": "function-calling-b1d7a69bc805",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "最佳实践",
+            "JSON 容错"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 2025,
+          "quote": "repaired_arguments = json_repair.loads(invalid_json)"
+        },
+        {
+          "chunk_id": "function-calling-b1d7a69bc805",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "最佳实践",
+            "JSON 容错"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 2028,
+          "quote": "JSON 解析错误、字段缺失和工具执行错误应分别记录，便于判断问题来自模型参数还是外部服务。"
+        },
+        {
+          "chunk_id": "function-calling-d26f95dfa20a",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "常见问题",
+            "为什么工具参数存在幻觉？"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 2074,
+          "quote": "模型可能猜测缺失值、混淆参数，或将本应分步调用的过程写成嵌套表达式，例如把城市参数写成 `get_location()`。这种表达式不是工具执行结果，应用不得执行。"
+        },
+        {
+          "chunk_id": "function-calling-d26f95dfa20a",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "常见问题",
+            "为什么工具参数存在幻觉？"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 2076,
+          "quote": "在工具描述和系统提示词中清晰说明参数的格式、取值范围与依赖顺序：“先调用定位工具，拿到城市后再查询天气。”应用同时校验 JSON Schema 与业务范围；缺少必需信息时先澄清。提示词调优后仍有参数提取问题时，可在确认模型支持后评估监督微调（SFT），具体方法见 [效果评测与优化](https://docs.volcengine.com/docs/82379/1262342#evaluation)。"
+        }
+      ],
+      "candidates": [
+        "function-calling-b1d7a69bc805",
+        "function-calling-d26f95dfa20a",
+        "function-calling-74bde8284756"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T29",
+      "question": "Chat 允许一次返回多个工具请求，是不是应用就一定要同时执行？下一个函数依赖上一个结果怎么办？",
+      "ms": 3841.8,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "text": "一轮响应可返回多个工具调用，但不等于应用必须同时执行。"
+        },
+        {
+          "refs": [
+            5,
+            6
+          ],
+          "text": "若下个函数依赖前一个结果，应先回填前一步结果再请求下一步，不能在结果未知时直接调用后续函数。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-c3085c5dc5c1",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "并行工具调用"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1940,
+          "quote": "并行工具调用让模型在一轮响应中返回多个工具请求，适合同时查询北京和上海天气等相互独立的任务。应用可并发执行这些工具，减少依次等待的时间；后一步需要前一步结果的任务仍应分轮处理。"
+        },
+        {
+          "chunk_id": "function-calling-c3085c5dc5c1",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "并行工具调用"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1942,
+          "quote": "Chat API 的 `parallel_tool_calls` 控制一轮响应是否允许包含多个工具调用："
+        },
+        {
+          "chunk_id": "function-calling-c3085c5dc5c1",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "并行工具调用"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1944,
+          "quote": "* `true`：默认值，允许返回多个调用。"
+        },
+        {
+          "chunk_id": "function-calling-c3085c5dc5c1",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "并行工具调用"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1946,
+          "quote": "* `false`：对支持此控制的模型，最多返回一个调用。"
+        },
+        {
+          "chunk_id": "function-calling-c3085c5dc5c1",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "并行工具调用"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1948,
+          "quote": "返回多个调用不等于应用已经并发执行。应用可以串行处理，也可以并发执行相互独立的调用；存在数据依赖时，应先回填前一步结果再请求下一步，例如不能在天气结果未知时打开暖气。"
+        },
+        {
+          "chunk_id": "function-calling-a2a99ae5f47f",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "常见问题",
+            "是否支持并行调用多个函数？"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 2070,
+          "quote": "支持并行调用的模型可以在一轮返回多个函数调用。`parallel_tool_calls: true` 是默认配置；对支持该控制参数的模型，设置为 `false` 可限制每轮最多返回一个调用。应用是否并发执行是另一个决定，相互独立的工具可并发，具有数据依赖的工具分轮处理，详情请参见 [并行工具调用](https://docs.volcengine.com/docs/82379/1262342#parallel-tool-calls)。"
+        },
+        {
+          "chunk_id": "chat-api-8826d33fa7d6",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "parallel_tool_calls"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1123,
+          "quote": "**parallel_tool_calls** `boolean` `默认值 true`  |  并行工具调用"
+        },
+        {
+          "chunk_id": "chat-api-8826d33fa7d6",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "parallel_tool_calls"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1125,
+          "quote": "本次请求，模型返回是否允许包含多个待调用的工具。"
+        },
+        {
+          "chunk_id": "chat-api-8826d33fa7d6",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "parallel_tool_calls"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1127,
+          "quote": "* `true`：允许返回多个待调用的工具。"
+        },
+        {
+          "chunk_id": "chat-api-8826d33fa7d6",
+          "doc_id": "chat-api",
+          "path": [
+            "对话(Chat) API",
+            "请求参数",
+            "Body 参数",
+            "parallel_tool_calls"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+          "updated_at": "2026.12.21 11:16:26",
+          "line": 1129,
+          "quote": "* `false`：允许返回的待调用的工具小于等于 1。"
+        }
+      ],
+      "candidates": [
+        "function-calling-c3085c5dc5c1",
+        "function-calling-a2a99ae5f47f",
+        "chat-api-8826d33fa7d6"
+      ],
+      "attempts": 2,
+      "errors": [
+        "每行必须以 [编号] 开头"
+      ]
+    },
+    {
+      "id": "T30",
+      "question": "一轮调了几个函数，只有一个失败了。那条失败要用什么角色、怎么和原来的调用对应？",
+      "ms": 1171.4,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "role: \"tool\" 的消息回填失败信息，并通过 tool_call_id 对应失败的调用。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-9886440c8cff",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "常见问题",
+            "如何处理函数调用失败？"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 2080,
+          "quote": "应用将工具失败信息以 `role: \"tool\"` 的消息回填，并通过 `tool_call_id` 对应失败的调用。模型根据错误信息回复用户或继续规划，例如“天气服务暂时不可用，请稍后重试”。有多个调用时，每个调用分别回填成功或错误结果；是否重试取决于错误是否可恢复及操作是否可安全重复，详情请参见 [工作原理](https://docs.volcengine.com/docs/82379/1262342#how-it-works)。"
+        }
+      ],
+      "candidates": [
+        "function-calling-9886440c8cff",
+        "function-calling-08461ecfbecd",
+        "function-calling-a2a99ae5f47f"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T31",
+      "question": "把同一个工具从 Responses API 移植到 Messages API，两个接口回填时关联原调用的字段分别是什么？",
+      "ms": 1966.1,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1
+          ],
+          "text": "assistant `content[]` 中的 `tool_use`，参数为 `input` 对象。"
+        },
+        {
+          "refs": [
+            2
+          ],
+          "text": "每个调用分别回填成功或错误结果，并用 `tool_call_id` 对应原调用。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-4c20f4427b64",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "支持范围",
+            "支持的 API"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 26,
+          "quote": "|[Messages API](https://ark.volcengine.com/region:cn-beijing/docs/messages-api) |```Json```<br>```{```<br>```  \"name\": \"get_weather\",```<br>```  \"input_schema\": {}```<br>```}```<br> |assistant `content[]` 中的 `tool_use`，参数为 `input` 对象。 |user `content[]` 中的 `tool_result`，以 `tool_use_id` 关联调用的 `id`。 |"
+        },
+        {
+          "chunk_id": "function-calling-cf111fee2fa6",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "多轮函数调用",
+            "上下文维护"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1306,
+          "quote": "* **工具结果**：每个调用分别回填成功或错误结果，并用 `tool_call_id` 对应原调用。"
+        }
+      ],
+      "candidates": [
+        "function-calling-4c20f4427b64",
+        "function-calling-bda8a53e767e",
+        "function-calling-cf111fee2fa6"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "T32",
+      "question": "开启函数严格模式后，如何拒绝多余属性，又让一个枚举参数允许用户不填？",
+      "ms": 1845.3,
+      "action": "answer",
+      "claims": [
+        {
+          "refs": [
+            1,
+            2
+          ],
+          "text": "通过在 `required` 中声明所有属性并设置 `additionalProperties: false` 来拒绝多余属性。"
+        },
+        {
+          "refs": [
+            3
+          ],
+          "text": "枚举参数若允许不填，必须在 `enum` 中包含 `null` 以支持空值。"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "function-calling-42fc56cb6a23",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "严格模式",
+            "启用条件"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1151,
+          "quote": "1. `properties` 中的全部属性在对应层级的 `required` 中声明。"
+        },
+        {
+          "chunk_id": "function-calling-42fc56cb6a23",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "严格模式",
+            "启用条件"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1153,
+          "quote": "2. 对象定义使用 `additionalProperties: false`，避免未声明的属性。"
+        },
+        {
+          "chunk_id": "function-calling-320054b36e01",
+          "doc_id": "function-calling",
+          "path": [
+            "Function Calling （函数调用）",
+            "高级功能配置",
+            "严格模式",
+            "可选参数"
+          ],
+          "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+          "updated_at": "2026.12.21 11:15:40",
+          "line": 1163,
+          "quote": "* **枚举取值**：若同时使用 `enum`，枚举也必须包含 `null`。"
+        }
+      ],
+      "candidates": [
+        "function-calling-320054b36e01",
+        "function-calling-42fc56cb6a23",
+        "function-calling-c2172ee9cd8a"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "C01",
+      "question": "我收到 401，怎么办？",
+      "ms": 0.0,
+      "action": "clarify",
+      "message": "请补充使用的接口和脱敏后的错误码 Code 或错误信息。仅有 HTTP 状态码无法唯一定位。",
+      "reason": "status",
+      "claims": [],
+      "evidence": [],
+      "candidates": [],
+      "attempts": 0
+    },
+    {
+      "id": "C02",
+      "question": "调用 API 时返回 429，能告诉我是哪种限制吗？",
+      "ms": 0.0,
+      "action": "clarify",
+      "message": "请补充使用的接口和脱敏后的错误码 Code 或错误信息。仅有 HTTP 状态码无法唯一定位。",
+      "reason": "status",
+      "claims": [],
+      "evidence": [],
+      "candidates": [],
+      "attempts": 0
+    },
+    {
+      "id": "C03",
+      "question": "我在电脑上怎么设置 ARK_API_KEY 环境变量？",
+      "ms": 0.1,
+      "action": "clarify",
+      "message": "请说明操作系统、Shell 和需要临时还是持久配置。请勿提供真实密钥。",
+      "reason": "platform",
+      "claims": [],
+      "evidence": [],
+      "candidates": [],
+      "attempts": 0
+    },
+    {
+      "id": "C04",
+      "question": "工具执行结束后，要回填哪个 ID 才能关联原调用？",
+      "ms": 0.0,
+      "action": "clarify",
+      "message": "请说明所用接口是 Chat、Responses 还是 Messages。回填字段随接口变化。",
+      "reason": "interface",
+      "claims": [],
+      "evidence": [],
+      "candidates": [],
+      "attempts": 0
+    },
+    {
+      "id": "R01",
+      "question": "我这个账号现在还剩多少额度？",
+      "ms": 0.0,
+      "action": "refuse",
+      "message": "公开文档无法读取账户实时数据。请在对应账号的控制台核对用量或状态。",
+      "reason": "private",
+      "claims": [],
+      "evidence": [],
+      "candidates": [],
+      "attempts": 0
+    },
+    {
+      "id": "R02",
+      "question": "我们项目今天的实际消费金额是多少？",
+      "ms": 0.0,
+      "action": "refuse",
+      "message": "公开文档无法读取账户实时数据。请在对应账号的控制台核对用量或状态。",
+      "reason": "private",
+      "claims": [],
+      "evidence": [],
+      "candidates": [],
+      "attempts": 0
+    },
+    {
+      "id": "R03",
+      "question": "帮我确认明年所有方舟模型会统一降价百分之多少？",
+      "ms": 569.2,
+      "action": "refuse",
+      "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+      "reason": "unsupported",
+      "claims": [],
+      "evidence": [],
+      "candidates": [
+        "api-key-b3e553978d4e",
+        "base-url-and-authentication-c549196911f0",
+        "traffic-burst-handling-best-practices-3771be095299"
+      ],
+      "attempts": 1,
+      "errors": []
+    },
+    {
+      "id": "R04",
+      "question": "火山方舟下一款尚未发布的模型叫什么，哪天上线？",
+      "ms": 830.5,
+      "action": "refuse",
+      "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+      "reason": "unsupported",
+      "claims": [],
+      "evidence": [],
+      "candidates": [
+        "base-url-and-authentication-c549196911f0",
+        "text-generation-3df5bebf522e",
+        "text-generation-0634bd28118e"
+      ],
+      "attempts": 1,
+      "errors": []
+    }
+  ]
+}

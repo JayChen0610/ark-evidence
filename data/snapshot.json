@@ -1,0 +1,134 @@
+{
+  "total": 430,
+  "fingerprint": "87faa8ad70b616d54a1c107d4c5dd7aa2fa4c4d8051139d22a28baef6ed45816",
+  "sources": [
+    {
+      "doc_id": "quick-start",
+      "title": "快速入门",
+      "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/quick-start.md",
+      "updated_at": "2026.12.21 11:02:34",
+      "fetched_at": "2026-12-22T09:44:46+08:00",
+      "sha256": "3157b57c03d2389ea372db9287e45d59049d354b38245dcfade3594c939e4ae9",
+      "lines": 1232,
+      "chunks": 16
+    },
+    {
+      "doc_id": "environment-variable-configuration-guide",
+      "title": "环境变量配置指南",
+      "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/environment-variable-configuration-guide.md",
+      "updated_at": "2026.11.24 16:23:16",
+      "fetched_at": "2026-12-22T09:36:25+08:00",
+      "sha256": "43f4bdefb112c6e1922f5ba3e92ec5bcb450f5889ab85c3533fc66578a4e2038",
+      "lines": 232,
+      "chunks": 18
+    },
+    {
+      "doc_id": "api-key",
+      "title": "获取 API Key 并配置",
+      "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/api-key.md",
+      "updated_at": "2026.12.16 21:41:07",
+      "fetched_at": "2026-12-22T09:44:47+08:00",
+      "sha256": "148b4ce2f036820b8283679a2b6524fbbf99e223588655516738f57a025b4710",
+      "lines": 29,
+      "chunks": 4
+    },
+    {
+      "doc_id": "manage-api-keys",
+      "title": "管理 API Key",
+      "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/manage-api-keys.md",
+      "updated_at": "2026.12.21 11:07:43",
+      "fetched_at": "2026-12-22T09:44:48+08:00",
+      "sha256": "2549ab64b75b4e72870c033cc6e64e55e97bf38ee7e5151336e6cd22f0d50dfe",
+      "lines": 74,
+      "chunks": 10
+    },
+    {
+      "doc_id": "base-url-and-authentication",
+      "title": "Base URL 及鉴权",
+      "url": "https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/base-url-and-authentication.md",
+      "updated_at": "2026.12.21 11:13:21",
+      "fetched_at": "2026-12-22T09:44:49+08:00",
+      "sha256": "df0aac37ef9c7f81e34aad9080cbd007636b338db8b8b8f75fd2ef06d22e1884",
+      "lines": 112,
+      "chunks": 11
+    },
+    {
+      "doc_id": "text-generation",
+      "title": "文本生成",
+      "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/text-generation.md",
+      "updated_at": "2026.12.21 11:03:43",
+      "fetched_at": "2026-12-22T09:44:50+08:00",
+      "sha256": "fa06fd59ce96d4225f0dee351d4db3aac86bf2dc51daed4d16472a1f87395c11",
+      "lines": 571,
+      "chunks": 25
+    },
+    {
+      "doc_id": "chat-api",
+      "title": "对话(Chat) API",
+      "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/chat-api.md",
+      "updated_at": "2026.12.21 11:16:26",
+      "fetched_at": "2026-12-22T09:44:52+08:00",
+      "sha256": "76b87dcab737b12c5f7f0ffa71508189ea764a0179d3580598881b3f981569cd",
+      "lines": 2207,
+      "chunks": 81
+    },
+    {
+      "doc_id": "function-calling",
+      "title": "Function Calling （函数调用）",
+      "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/function-calling.md",
+      "updated_at": "2026.12.21 11:15:40",
+      "fetched_at": "2026-12-22T09:36:26+08:00",
+      "sha256": "4ec585471a43140ff7954909b182af0cf3df1d161efa1e09dd2ab7ac8aebef66",
+      "lines": 2099,
+      "chunks": 54
+    },
+    {
+      "doc_id": "error-codes",
+      "title": "错误码",
+      "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/error-codes.md",
+      "updated_at": "2026.12.18 18:03:27",
+      "fetched_at": "2026-12-22T09:36:25+08:00",
+      "sha256": "10ad4f89c9a1954b3806f3c99d8b790f6d73d332d8fbebb2fb661518f0e09e0e",
+      "lines": 333,
+      "chunks": 181
+    },
+    {
+      "doc_id": "traffic-burst-handling-best-practices",
+      "title": "突发流量处理最佳实践",
+      "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
+      "markdown_url": "https://docs.volcengine.com/docs/zh/ark/traffic-burst-handling-best-practices.md",
+      "updated_at": "2026.12.21 11:10:57",
+      "fetched_at": "2026-12-22T09:44:53+08:00",
+      "sha256": "565d3fcd3c88b02a5fee1658f4617fa5a28a67a8fa71eb49d8db378bc18eb061",
+      "lines": 1063,
+      "chunks": 30
+    }
+  ],
+  "kinds": {
+    "text": 175,
+    "code": 56,
+    "table": 199
+  },
+  "length_chars": {
+    "min": 33,
+    "median": 247.0,
+    "p95": 712,
+    "max": 1760
+  },
+  "cleaning": {
+    "excluded_sections": 16,
+    "short_fragments": 7,
+    "removed_markup": 18,
+    "long_code_skipped": 7,
+    "duplicates": 0
+  }
+}
