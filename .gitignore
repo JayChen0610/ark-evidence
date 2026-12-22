@@ -1,0 +1,23 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+.models/
+.bench-cache/
+data/raw/
+data/processed/
+*.npz
+*.safetensors
+
+# Derived exports
+results/*.csv
+results/checks.json
+results/tool-calls.json
+results/tool-examples.md
