@@ -6,7 +6,7 @@ A local retrieval and citation study on [Volcengine Ark](https://docs.volcengine
 
 [Retrieval benchmarks](results/retrieval.html) · [Citation audit](results/citations.html) · [Evaluation protocol](data/benchmarks/protocol.json)
 
-Open the two HTML files locally to inspect rankings, citations and failure cases without downloading model weights.
+Start with the [results](#results) below. To inspect individual queries, download both HTML reports and open them in a browser. No model weights or Python installation are needed to read the reports.
 
 ## Results
 
@@ -20,7 +20,13 @@ The corpus contains 430 passages from 10 documents. A separate 16-query split se
 
 Recall@3 is the mean fraction of required evidence groups covered per query. Timings measure retrieval on an Apple M5 after warm-up. Hybrid retrieval is the default. Reranking the first ten candidates recovered complete evidence for two more queries at about 1.1 s additional mean latency.
 
-**Answer quality.** The model produced 30 drafts. All 76 cited lines matched the snapshot. An AI-assisted review found sufficient support for every key claim in 24 drafts. A later check corrected one reference and blocked five drafts, leaving 25 answers and seven abstentions. These checks reused the evaluation queries. The separate eight boundary cases produced four clarifications and four refusals as expected. Independent human review is pending.
+**Answer quality.** The model drafted answers for 30 of 32 queries. All 76 cited lines matched the source snapshot, but only 24 drafts had evidence for every key claim. Correcting one citation and blocking five drafts left 25 answers and seven abstentions. On eight separate boundary cases, the assistant asked for clarification four times and refused four times, as expected.
+
+## Methods and limitations
+
+**Retrieval.** The default pipeline combines dense and BM25 rankings using reciprocal rank fusion. The optional cross-encoder reranks the top ten candidates. The assistant shows the source passages before the answer so readers can check each claim.
+
+**Citation review.** Development and citation review used AI assistance. The [review records](data/benchmarks/review.json) distinguish a verbatim match from evidence that supports a claim. Independent human review is pending. The follow-up checks reused the same 32 queries, so the final answer count does not measure performance on unseen questions.
 
 ## Run locally
 
@@ -63,4 +69,4 @@ python -m ark_evidence.qa.rerank_abstentions --device mps
 python -m ark_evidence.qa.evaluate_config
 ```
 
-Run `python -m unittest discover -s tests -v` for offline checks. Tests needing local snapshots or optional packages skip when unavailable. The test suite never calls a paid API. Development and review used AI assistance.
+Run `python -m unittest discover -s tests -v` for offline checks. Tests needing local snapshots or optional packages skip when unavailable. The test suite never calls a paid API.
