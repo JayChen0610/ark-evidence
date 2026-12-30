@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="556" viewBox="0 0 1140 556"
+ role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Wrong answers and refusals across 21 thresholds</title>
+<desc id="desc">At 0.96, 0 of 96 responses were wrong and 51 were refusals.</desc>
+<rect width="1140" height="556" rx="16" fill="#f7fafb"/>
+<g fill="#142e49">
+<text x="48" y="49" font-size="28" font-weight="bold">Wrong answers vs. refusals</text>
+<text x="1092" y="47" font-size="18" text-anchor="end">D + H calibration set   /   96 questions</text>
+<text x="48" y="86" font-size="17" fill="#47607a">Wrong answers (% of all questions)</text>
+<g font-size="17" fill="#47607a"><text x="104" y="474" text-anchor="middle">40%</text><text x="266" y="474" text-anchor="middle">50%</text><text x="428" y="474" text-anchor="middle">60%</text><text x="590" y="474" text-anchor="middle">70%</text><text x="752" y="474" text-anchor="middle">80%</text><text x="914" y="474" text-anchor="middle">90%</text><text x="1076" y="474" text-anchor="middle">100%</text><path d="M104 442H1076" stroke="#d8e1e6"/><text x="82" y="448" text-anchor="end">0%</text><path d="M104 386H1076" stroke="#d8e1e6"/><text x="82" y="392" text-anchor="end">1%</text><path d="M104 330H1076" stroke="#d8e1e6"/><text x="82" y="336" text-anchor="end">2%</text><path d="M104 274H1076" stroke="#d8e1e6"/><text x="82" y="280" text-anchor="end">3%</text><path d="M104 218H1076" stroke="#d8e1e6"/><text x="82" y="224" text-anchor="end">4%</text><path d="M104 162H1076" stroke="#d8e1e6"/><text x="82" y="168" text-anchor="end">5%</text><path d="M104 106H1076" stroke="#d8e1e6"/><text x="82" y="112" text-anchor="end">6%</text></g>
+<polyline points="147.87,150.33 164.75,208.67 198.50,208.67 215.37,267.00 232.25,325.33 232.25,325.33 249.12,325.33 249.12,325.33 249.12,325.33 249.12,325.33 266.00,325.33 299.75,383.67 299.75,383.67 316.62,442.00 316.62,442.00 333.50,442.00 333.50,442.00 333.50,442.00 417.87,442.00 552.88,442.00 1076.00,442.00" fill="none" stroke="#235992" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="147.87" cy="150.33" r="4.5" fill="#235992"/><circle cx="164.75" cy="208.67" r="4.5" fill="#235992"/><circle cx="198.50" cy="208.67" r="4.5" fill="#235992"/><circle cx="215.37" cy="267.00" r="4.5" fill="#235992"/><circle cx="232.25" cy="325.33" r="4.5" fill="#235992"/><circle cx="249.12" cy="325.33" r="4.5" fill="#235992"/><circle cx="266.00" cy="325.33" r="4.5" fill="#235992"/><circle cx="299.75" cy="383.67" r="4.5" fill="#235992"/><circle cx="316.62" cy="442.00" r="4.5" fill="#235992"/><circle cx="333.50" cy="442.00" r="4.5" fill="#235992"/><circle cx="417.87" cy="442.00" r="4.5" fill="#235992"/><circle cx="552.88" cy="442.00" r="4.5" fill="#235992"/><circle cx="1076.00" cy="442.00" r="4.5" fill="#235992"/>
+<rect x="550" y="142" width="500" height="176" rx="12" fill="#e0f1ec"/>
+<text x="580" y="184" font-size="23" font-weight="bold" fill="#126454">Shared threshold   /   0.96</text>
+<g font-size="19">
+<text x="580" y="225">0 wrong answers   ·   51 refusals (53.12%)</text>
+<text x="580" y="261">3 of 48 answerable questions rejected</text>
+<text x="580" y="294" font-size="16" fill="#365e57">Parameter lookup uses a separate threshold in the app.</text>
+</g>
+<path d="M316.625 442V287H550" fill="none" stroke="#12725e" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="316.625" cy="442" r="9" fill="#12725e" stroke="white" stroke-width="3"/>
+<text x="590" y="522" font-size="19" text-anchor="middle">Refusals (% of all questions)</text>
+</g></svg>

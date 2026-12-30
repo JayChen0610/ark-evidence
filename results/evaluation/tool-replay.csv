@@ -1,0 +1,75 @@
+﻿session,group,turn,question,route,tool_status,tool_ms,action,fallback,session_passed
+S01,normal,1,Where do I configure API key security settings?,directory,ok,3.29,answer,,True
+S02,normal,1,Where can I find the API key permissions model?,directory,ok,0.43,answer,,True
+S03,normal,1,Which section shows how to access API key management?,directory,ok,0.28,answer,,True
+S04,normal,1,Which section covers deleting an API key?,directory,ok,0.12,answer,,True
+S05,normal,1,Which section covers disabling an API key?,directory,ok,0.13,answer,,True
+S06,normal,1,Where are the instructions for editing API key permissions?,directory,ok,0.13,answer,,True
+S07,normal,1,Where do I apply for an API key quota increase?,directory,ok,0.15,answer,,True
+S08,normal,1,Find the section on project environment variables.,directory,ok,0.29,answer,,True
+S09,normal,1,Where do I configure persistent environment variables in Bash on Linux?,directory,ok,0.64,answer,,True
+S10,normal,1,Where do I configure temporary environment variables in PowerShell on macOS?,directory,ok,0.15,answer,,True
+S11,normal,1,Where do I set environment variables in the Windows GUI?,directory,ok,0.33,answer,,True
+S12,normal,1,Where can I set temporary variables in Windows CMD?,directory,ok,0.13,answer,,True
+S13,normal,1,Where do I configure Access Key authentication for the data plane?,directory,ok,0.3,answer,,True
+S14,normal,1,Which section covers signing control plane requests?,directory,ok,0.16,answer,,True
+S15,normal,1,Which section covers SDK installation?,directory,ok,0.45,answer,,True
+S16,normal,1,Which section covers activating model services?,directory,ok,0.13,answer,,True
+S17,normal,1,Link to the multi-turn conversation guide.,directory,ok,0.38,answer,,True
+S18,normal,1,Where do I configure tool definitions?,directory,ok,0.71,answer,,True
+S19,normal,1,Where do I configure the tool calling policy?,directory,ok,0.13,answer,,True
+S20,normal,1,Where do I configure streaming output for function calls?,directory,ok,0.13,answer,,True
+S21,normal,1,Which section covers parallel function calls?,directory,ok,0.16,answer,,True
+S22,normal,1,Which section covers stopping a multi-turn tool loop?,directory,ok,0.13,answer,,True
+S23,normal,1,Link to the guide on retrying with backoff.,directory,ok,0.38,answer,,True
+S24,normal,1,Where can I configure the client timeout for traffic bursts?,directory,ok,0.29,answer,,True
+P01,normal,1,What is the default sampling temperature?,parameter,ok,0.64,answer,,True
+P02,normal,1,How do I adjust the nucleus sampling threshold?,parameter,ok,0.44,answer,,True
+P03,normal,1,How do I set the maximum response length in the Chat API?,parameter,ok,0.5,answer,,True
+P04,normal,1,How do I specify a model ID in the Chat API?,parameter,ok,0.16,answer,,True
+P05,normal,1,How do I pass the list of messages?,parameter,ok,0.14,answer,,True
+P06,normal,1,What value should I use for messages.role for a system message?,parameter,ok,0.52,answer,,True
+P07,normal,1,What is the default messages.name?,parameter,ok,1.2,answer,,True
+P08,normal,1,What is the default tool_call_id in a message?,parameter,ok,1.3,answer,,True
+P09,normal,1,What range does the Chat frequency penalty support?,parameter,ok,0.28,answer,,True
+P10,normal,1,What is the default presence penalty?,parameter,ok,0.37,answer,,True
+P11,normal,1,How do I set logit_bias?,parameter,ok,0.24,answer,,True
+P12,normal,1,How do I return log probabilities in the Chat API?,parameter,ok,0.19,answer,,True
+P13,normal,1,How do I set top_logprobs in the Chat API?,parameter,ok,0.26,answer,,True
+P14,normal,1,Are parallel tool calls enabled by default?,parameter,ok,0.18,answer,,True
+P15,normal,1,How do I specify the cache routing key?,parameter,ok,0.21,answer,,True
+P16,normal,1,What is the default reasoning setting?,parameter,ok,0.23,answer,,True
+P17,normal,1,What is the default response format?,parameter,ok,0.31,answer,,True
+P18,normal,1,How do I set strict for structured output?,parameter,ok,0.33,answer,,True
+P19,normal,1,How do I pass a stop sequence?,parameter,ok,0.36,answer,,True
+P20,normal,1,How do I enable streaming in the Chat API?,parameter,ok,0.2,answer,,True
+P21,normal,1,What are the default streaming options?,parameter,ok,0.32,answer,,True
+P22,normal,1,What is the default per-chunk usage setting?,parameter,ok,0.33,answer,,True
+P23,normal,1,How do I set include_usage in Chat requests?,parameter,ok,0.34,answer,,True
+P24,normal,1,What is the default tool choice?,parameter,ok,0.35,answer,,True
+P25,normal,1,What is the default tool list?,parameter,ok,0.4,answer,,True
+P26,normal,1,How do I fill in tools[].function.name?,parameter,ok,0.28,answer,,True
+P27,normal,1,What is the default image detail level?,parameter,ok,0.26,answer,,True
+P28,normal,1,How do I set the video frame rate?,parameter,ok,0.41,answer,,True
+P29,normal,1,How do I set the queue time for traffic bursts?,parameter,ok,0.17,answer,,True
+P30,normal,1,How do I fill in call_id in the Responses API?,parameter,ok,0.2,answer,,True
+M01,multiturn,1,How do I set the parameter?,parameter,ok,0.36,clarify,,True
+M01,multiturn,2,stream,parameter,ok,0.13,answer,,True
+M02,multiturn,1,Where do I configure it?,directory,ok,0.31,clarify,,True
+M02,multiturn,2,Base URL,directory,ok,0.16,answer,,True
+M03,multiturn,1,How do I configure sampling parameters?,parameter,ok,0.1,clarify,,True
+M03,multiturn,2,Option 2,parameter,ok,0.51,answer,,True
+M04,multiturn,1,What is the default for strict?,parameter,ok,0.14,clarify,,True
+M04,multiturn,2,tools.function.strict,parameter,ok,0.21,answer,,True
+M05,multiturn,1,How do I set the penalty?,parameter,ok,0.1,clarify,,True
+M05,multiturn,2,presence_penalty,parameter,ok,0.27,answer,,True
+M06,multiturn,1,How do I specify file_id in Chat?,parameter,ok,0.14,clarify,,True
+M06,multiturn,2,video_url,parameter,ok,0.44,answer,,True
+M07,multiturn,1,Where do I set environment variables in Windows CMD?,directory,ok,0.24,clarify,,True
+M07,multiturn,2,99,directory,ok,0.12,clarify,,True
+M07,multiturn,3,Option 2,directory,ok,0.19,answer,,True
+M08,multiturn,1,Where do I configure temporary environment variables?,directory,ok,0.1,clarify,,True
+M08,multiturn,2,Windows · PowerShell · Temporary configuration,directory,ok,0.15,answer,,True
+F01,fault,1,What is the default for stream in the Chat API?,parameter,timeout,50.14,search,bm25,True
+F02,fault,1,Where do I configure temporary environment variables in Windows CMD?,directory,error,0.07,search,bm25,True
+F03,fault,1,How do I set temperature?,parameter,error,0.05,refuse,bm25,True
