@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 from statistics import mean
 
+from ark_evidence.english import gloss
+
 from .metrics import (
     CONFIG,
     RESULTS,
@@ -63,7 +65,7 @@ def _render_rankings(trial, relevant_ids, name, documents):
     links = []
     for chunk_id in trial["ranking"][:3]:
         doc = documents[chunk_id]
-        title = " › ".join(doc["title_path"])
+        title = " › ".join(gloss(doc["title_path"]))
         lines = ", ".join(
             f"{start}–{end}" if start != end else str(start) for start, end in doc["source_spans"]
         )
@@ -73,7 +75,7 @@ def _render_rankings(trial, relevant_ids, name, documents):
             else ""
         )
         links.append(
-            f'<li>{match}<a lang="zh-CN" href="{escape(doc["source_url"])}" '
+            f'<li>{match}<a href="{escape(doc["source_url"])}" '
             f'target="_blank" rel="noopener noreferrer">{escape(title)}</a>'
             f"<small>L{lines} · {escape(chunk_id[-12:])}</small></li>"
         )
@@ -136,7 +138,7 @@ def _render_query(question, runs, index, writer, split, documents):
     for position, group in enumerate(groups, 1):
         ids = " / ".join(group["any_of"])
         requirements.append(
-            f'<div><b>Evidence {position}</b> &nbsp; <span lang="zh-CN">{escape(group["point"])}</span>'
+            f"<div><b>Evidence {position}</b> &nbsp; <span>{escape(group['point'])}</span>"
             f"<small>{escape(ids)}</small></div>"
         )
     tags, rankings = [], []
@@ -163,15 +165,15 @@ def _render_query(question, runs, index, writer, split, documents):
         )
     return (
         f'<details data-complete="{complete}"><summary>'
-        f'<span><b class="id">{escape(question["id"])}</b> <small lang="zh-CN">{escape(question["topic"])}</small></span>'
-        f'<span class="question" lang="zh-CN">{escape(question["question"])}</span>'
+        f'<span><b class="id">{escape(question["id"])}</b> <small>{escape(question["topic"])}</small></span>'
+        f'<span class="question">{escape(question["question"])}</span>'
         f'<span class="scores">{"".join(tags)}</span></summary>'
         f'<div class="answer">{"".join(requirements)}<div class="grid">{"".join(rankings)}</div></div></details>'
     )
 
 
 def _render_experiment(split, runs, description, note, writer, documents):
-    questions = load_questions(split)
+    questions = gloss(load_questions(split))
     selection = split == "selection"
     title = "Encoder selection" if selection else "Retrieval strategies"
     rows = "".join(
@@ -215,7 +217,7 @@ def write_retrieval_report():
         selection = _render_experiment(
             "selection",
             models,
-            "Each encoder ran in a separate process on the same corpus. The highest mean Recall@3 wins.",
+            "Each encoder ran separately on the same corpus. The highest mean Recall@3 wins. Queries and headings are translated for display.",
             "Index time excludes model loading and disk writes. RSS is the peak memory of each process.",
             writer,
             documents,

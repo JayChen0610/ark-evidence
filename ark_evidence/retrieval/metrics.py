@@ -20,9 +20,12 @@ def encoder_result_path(index: int) -> Path:
 
 def load_questions(split: str) -> list[dict]:
     raw = (BENCHMARKS / f"{split}.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != CONFIG[f"{split}_sha256"]:
+    # Frozen runs sign the original UTF-8 JSON. Keep that identity across ASCII exports.
+    questions = json.loads(raw)
+    canonical = (json.dumps(questions, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    if hashlib.sha256(canonical).hexdigest() != CONFIG[f"{split}_sha256"]:
         raise ValueError(f"Question set {split} differs from the frozen protocol.")
-    return json.loads(raw)
+    return questions
 
 
 def load_verified_corpus() -> list[dict]:
