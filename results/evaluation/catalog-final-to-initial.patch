@@ -1,0 +1,92 @@
+--- a/ark_evidence/lookup/catalog.py
++++ b/ark_evidence/lookup/catalog.py
+@@ -127,8 +127,6 @@
+     q = normalize(question)
+     if DIRECTORY.search(q):
+         return "directory"
+-    if re.search(r"不填|不传|省略", q) and PARAMETER.search(q) and len(field_matches(q)) == 1:
+-        return "parameter"
+     if ORDINARY.search(q) and "查参数" not in q:
+         return None
+     if PARAMETER.search(q) or ("默认会" in q and field_matches(q)):
+@@ -362,71 +360,6 @@
+     return [field_target(name) for name in names]
+ 
+ 
+-def refine_section(question, options):
+-    """Find a named example or a more specific child section in the requested document."""
+-    from ark_evidence.qa.generation import build_context
+-
+-    from .runtime import ordinary_index
+-
+-    q = normalize(question)
+-    if UNSUPPORTED.search(q) or re.search(r"自动|定时|同步|告警|批量|审批|转发|导入|导出", q):
+-        return options
+-    named = re.search(r"《([^》]+)》", question)
+-    scope = None
+-    if named:
+-        docs = {m["title"]: key for key, m in index()[0].items()}
+-        scope = docs.get(named[1])
+-        if not scope:
+-            return []
+-    ids = set(re.findall(r"\b(?:[A-Z]{2,}|[A-Z][a-z]+(?:[A-Z][a-z]+)+)\b", question, re.ASCII))
+-    ids -= {"API", "SDK", "URL", "CMD", "ID", "PowerShell"}
+-    if len(options) == 1 and ids and not scope:
+-        e = sources(options[0])
+-        cited = " ".join([" ".join(e[0]["path"]), *(r["quote"] for r in e)])
+-        if all(t in cited for t in ids):
+-            return options
+-    if not (scope or ids or (len(options) > 1 and re.search(r"示例|提示词|最佳实践", q))):
+-        return options
+-    if len(options) == 1 and not scope and not any(re.search("[a-z]", v) for v in ids):
+-        return options
+-    if scope and len(options) == 1 and options[0].doc == scope:
+-        return options
+-    if len(options) > 1 and not scope and not re.search(r"示例|提示词|最佳实践", q):
+-        return options
+-    rows, bm25 = ordinary_index()
+-    order, _ = bm25.rank(question)
+-    relevant = {o.doc for o in options}
+-    terms = {s[i : i + 2] for s in re.findall(r"[\u3400-\u9fff]+", q) for i in range(len(s) - 1)}
+-    terms.update(IDENTIFIER.findall(q))
+-    for i in order[:6]:
+-        row = rows[i]
+-        if scope and row["doc_id"] != scope:
+-            continue
+-        if not scope and relevant and row["doc_id"] not in relevant:
+-            continue
+-        if len(row["title_path"]) < 2:
+-            continue
+-        body = row["text"].partition("\n")[2]
+-        if not all(re.search(r"\b" + re.escape(t) + r"\b", row["text"], re.ASCII) for t in ids):
+-            continue
+-        if not ids and sum(t in body.lower() for t in terms) < 4:
+-            continue
+-        if len(options) == 1 and not scope and not any(v in body for v in ids):
+-            continue
+-        _, refs = build_context([row])
+-
+-        def weight(entry):
+-            line = entry["quote"].lower()
+-            return sum((len(t) if t.isascii() else 1) for t in terms if t in line)
+-
+-        matches = sorted((e for e in refs.values() if weight(e) > 0), key=weight, reverse=True)
+-        if matches:
+-            return [
+-                section(row["title_path"][-1], row["doc_id"], *(e["line"] for e in matches[:2]))
+-            ]
+-    return [] if scope else options
+-
+-
+ def lookup(question, tool, *, choice=None):
+     """A choice can select only one of the original query's matching targets."""
+     if tool not in ("directory", "parameter"):
+@@ -436,8 +369,6 @@
+         return guard
+     q = normalize(question)
+     options = targets(q, tool)
+-    if tool == "directory":
+-        options = refine_section(question, options)
+     if not options:
+         if not re.sub(
+             r"请问|请|我想|查一下|查|这个|那个|此|该|它|参数|配置|字段|选项|怎么|哪里|在哪|如何|怎样|要|应该|设置|设|默认|什么|是|填|置|为|么|配|值|多少|数|呢|个|的|吗|一下|下|chatapi|chat|请求|接口|目录|文档|位置|一|能|帮我|看|有|哪些|[?？,。:! ]",

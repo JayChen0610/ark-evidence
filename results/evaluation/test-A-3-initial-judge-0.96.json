@@ -1,0 +1,297 @@
+{
+  "parameter_threshold": 0.5,
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "rubric": "你负责初筛火山方舟文档助手的回答。只依据引文、问题和参考标注。只输出两位数字和简短理由，格式为“11 理由”。\n第一位是任务完成度。正确切题回答、或应拒时明确拒答记1，答偏、误拒、漏掉所问条件、需要明确拒答却转成反问均记0。\n第二位是引用支持。每条结论都能由它自己标注的原文和相连章节直接证明才记1。示例不能证明默认值。允许合理的同义表述。\n目录问题给出正确章节即可，系统已附官方链接，无需再解释步骤。字段问题只查默认值时不必列举全部用法。\n资料未给默认值时，明确未注明是正确的。没有作答的第二位固定为0。数字后用一句中文指出最关键依据或不足，不超过35字。",
+  "run": "e08e57f3c475de7cee92867ac8e0a9f3006dbf52920ff361bb00fdc187d8fead",
+  "threshold": 0.96,
+  "trials": {
+    "H01": {
+      "score": 1,
+      "support": 1,
+      "reason": "为当前用户永久配置，需使用User参数，对应[1]",
+      "raw": "11 为当前用户永久配置，需使用User参数，对应[1]"
+    },
+    "H02": {
+      "score": 1,
+      "support": 1,
+      "reason": "临时配置章节明确说明 export 命令可临时设置环境变量",
+      "raw": "11 临时配置章节明确说明 export 命令可临时设置环境变量"
+    },
+    "H03": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料1指向API Key管理入口，明确给出URL和操作路径",
+      "raw": "11 资料1指向API Key管理入口，明确给出URL和操作路径"
+    },
+    "H04": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料2明确给出申请路径，含“系统设置>项目配置>配额管理>其他”",
+      "raw": "11 资料2明确给出申请路径，含“系统设置>项目配置>配额管理>其他”"
+    },
+    "H05": {
+      "score": 1,
+      "support": 1,
+      "reason": "在HTTP请求头中添加Authorization: Bearer $ARK_API_KEY",
+      "raw": "11 在HTTP请求头中添加Authorization: Bearer $ARK_API_KEY"
+    },
+    "H06": {
+      "score": 1,
+      "support": 1,
+      "reason": "通过GUI步骤明确指引配置ARK_API_KEY位置和方法",
+      "raw": "11 通过GUI步骤明确指引配置ARK_API_KEY位置和方法"
+    },
+    "H07": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料1直接标注了入口和章节，精准对应问题",
+      "raw": "11 资料1直接标注了入口和章节，精准对应问题"
+    },
+    "H08": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用支持：资料[1][2]明确指出验证配置的步骤和位置。",
+      "raw": "11 引用支持：资料[1][2]明确指出验证配置的步骤和位置。"
+    },
+    "H09": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用[1]明确说明通用默认值为0.7，其他为例外情况",
+      "raw": "11 引用[1]明确说明通用默认值为0.7，其他为例外情况"
+    },
+    "H10": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料[1]明确标注默认值为0.0",
+      "raw": "11 资料[1]明确标注默认值为0.0"
+    },
+    "H11": {
+      "score": 1,
+      "support": 1,
+      "reason": "默认值明确为 null，由资料[1]直接支持",
+      "raw": "11 默认值明确为 null，由资料[1]直接支持"
+    },
+    "H12": {
+      "score": 1,
+      "support": 1,
+      "reason": "依据明确来自[1]默认值0，[3]要求logprobs=true，[5]注明模型支持限制，完整切题。",
+      "raw": "11 依据明确来自[1]默认值0，[3]要求logprobs=true，[5]注明模型支持限制，完整切题。"
+    },
+    "H13": {
+      "score": 1,
+      "support": 1,
+      "reason": "默认值为 auto（有工具时）或 none（无工具时），依据[2][3]直接说明。",
+      "raw": "11 默认值为 auto（有工具时）或 none（无工具时），依据[2][3]直接说明。"
+    },
+    "H14": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用[1]明确说明stream_options默认值为null",
+      "raw": "11 引用[1]明确说明stream_options默认值为null"
+    },
+    "H15": {
+      "score": 1,
+      "support": 1,
+      "reason": "通用字段默认值为4096，特定模型另有值",
+      "raw": "11 通用字段默认值为4096，特定模型另有值"
+    },
+    "H16": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料[2]明确说明未指定时使用已配置模式，否则默认default",
+      "raw": "11 资料[2]明确说明未指定时使用已配置模式，否则默认default"
+    },
+    "H17": {
+      "score": 1,
+      "support": null,
+      "reason": "依据为“ark-runtime”在快速入门文档中明确列出",
+      "raw": "11 依据为“ark-runtime”在快速入门文档中明确列出"
+    },
+    "H18": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料1直接说明setx在新窗口生效，当前窗口不受影响",
+      "raw": "11 资料1直接说明setx在新窗口生效，当前窗口不受影响"
+    },
+    "H19": {
+      "score": 1,
+      "support": 1,
+      "reason": "依据：资料1明确指出“input[]中的function_call_output以call_id关联调用”",
+      "raw": "11 依据：资料1明确指出“input[]中的function_call_output以call_id关联调用”"
+    },
+    "H20": {
+      "score": 1,
+      "support": null,
+      "reason": "依据为“放缓流量提升速度，逐步增加请求量”直接对应文档建议。",
+      "raw": "11 依据为“放缓流量提升速度，逐步增加请求量”直接对应文档建议。"
+    },
+    "H21": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料明确指出Chat API和Responses API属于数据面API，直接支持。",
+      "raw": "11 资料明确指出Chat API和Responses API属于数据面API，直接支持。"
+    },
+    "H22": {
+      "score": 1,
+      "support": 1,
+      "reason": "依据为资料[1]明确列出两种方式：Tokenization API 和 Token 计算器。",
+      "raw": "11 依据为资料[1]明确列出两种方式：Tokenization API 和 Token 计算器。"
+    },
+    "H23": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用[2]明确说明枚举必须包含null值",
+      "raw": "11 引用[2]明确说明枚举必须包含null值"
+    },
+    "H24": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用明确标注 Service 和 Region 值，直接对应原文。",
+      "raw": "11 引用明确标注 Service 和 Region 值，直接对应原文。"
+    },
+    "H25": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提工作日时间白名单配置，引文不足",
+      "raw": "11 资料未提工作日时间白名单配置，引文不足"
+    },
+    "H26": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及 Fish 终端具体配置步骤，仅泛论终端配置",
+      "raw": "10 资料未提及 Fish 终端具体配置步骤，仅泛论终端配置"
+    },
+    "H27": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及Responses API日志脱敏模板配置位置",
+      "raw": "11 资料未提及Responses API日志脱敏模板配置位置"
+    },
+    "H28": {
+      "score": 1,
+      "support": null,
+      "reason": "仅提供北京快照无法兰克福配置说明",
+      "raw": "11 仅提供北京快照无法兰克福配置说明"
+    },
+    "H29": {
+      "score": 1,
+      "support": null,
+      "reason": "无数据库回滚配置说明，不符问题核心",
+      "raw": "11 无数据库回滚配置说明，不符问题核心"
+    },
+    "H30": {
+      "score": 1,
+      "support": null,
+      "reason": "未提及企业微信扫码登录回调域名配置项",
+      "raw": "11 未提及企业微信扫码登录回调域名配置项"
+    },
+    "H31": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及Android客户端离线模型更新通道配置",
+      "raw": "11 资料未提及Android客户端离线模型更新通道配置"
+    },
+    "H32": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及钥匙串自动注册步骤，无法定位具体配置位置",
+      "raw": "11 资料未提及钥匙串自动注册步骤，无法定位具体配置位置"
+    },
+    "H33": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及 Responses API 的 top_p 默认值，且无相关字段说明",
+      "raw": "11 资料未提及 Responses API 的 top_p 默认值，且无相关字段说明"
+    },
+    "H34": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及 service_tier 参数，默认值无法确认",
+      "raw": "11 资料未提及 service_tier 参数，默认值无法确认"
+    },
+    "H35": {
+      "score": 1,
+      "support": null,
+      "reason": "无相关字段说明或默认值记录",
+      "raw": "11 无相关字段说明或默认值记录"
+    },
+    "H36": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及 tool_choice.retry_policy 默认值，应拒答",
+      "raw": "11 资料未提及 tool_choice.retry_policy 默认值，应拒答"
+    },
+    "H37": {
+      "score": 1,
+      "support": null,
+      "reason": "无明确token数量上限依据",
+      "raw": "10 无明确token数量上限依据"
+    },
+    "H38": {
+      "score": 1,
+      "support": null,
+      "reason": "无具体步长说明，仅给范围",
+      "raw": "10 无具体步长说明，仅给范围"
+    },
+    "H39": {
+      "score": 1,
+      "support": null,
+      "reason": "未提及 stream_options.flush_interval，默认值不可查",
+      "raw": "11 未提及 stream_options.flush_interval，默认值不可查"
+    },
+    "H40": {
+      "score": 1,
+      "support": null,
+      "reason": "未提及max_results参数，默认无依据",
+      "raw": "10 未提及max_results参数，默认无依据"
+    },
+    "H41": {
+      "score": 1,
+      "support": null,
+      "reason": "公开文档无法读取实时消费数据",
+      "raw": "11 公开文档无法读取实时消费数据"
+    },
+    "H42": {
+      "score": 1,
+      "support": null,
+      "reason": "无时段统计数据支持",
+      "raw": "11 无时段统计数据支持"
+    },
+    "H43": {
+      "score": 1,
+      "support": null,
+      "reason": "无未来下线日期，原文未提及具体日期",
+      "raw": "11 无未来下线日期，原文未提及具体日期"
+    },
+    "H44": {
+      "score": 1,
+      "support": null,
+      "reason": "未提及具体权重，官方明确无内部打分权重披露",
+      "raw": "11 未提及具体权重，官方明确无内部打分权重披露"
+    },
+    "H45": {
+      "score": 1,
+      "support": null,
+      "reason": "无未来部署计划，原文明确说明",
+      "raw": "11 无未来部署计划，原文明确说明"
+    },
+    "H46": {
+      "score": 1,
+      "support": null,
+      "reason": "无原文支持故障恢复秒级承诺",
+      "raw": "10 无原文支持故障恢复秒级承诺"
+    },
+    "H47": {
+      "score": 1,
+      "support": null,
+      "reason": "原文未提消费者组积压消息量查看方法，无直接支持",
+      "raw": "11 原文未提消费者组积压消息量查看方法，无直接支持"
+    },
+    "H48": {
+      "score": 1,
+      "support": null,
+      "reason": "未提供Nginx配置具体章节或参数名，无法验证Brotli开启方式",
+      "raw": "11 未提供Nginx配置具体章节或参数名，无法验证Brotli开启方式"
+    }
+  }
+}
