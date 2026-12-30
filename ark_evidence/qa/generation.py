@@ -194,15 +194,15 @@ def parse_answer(raw, refs):
     return dict(action="answer", claims=checked, evidence=[refs[i] for i in selected])
 
 
-def generate_draft(question, index, model):
+def generate_draft(question, index, model, *, prompt=SYSTEM_PROMPT, depth=3):
     early = screen_question(question)
     if early:
         return dict(early, candidates=[], attempts=0)
-    rows = index.retrieve(question, k=3)
+    rows = index.retrieve(question, k=depth)
     candidates = [r["chunk_id"] for r in rows]
     text, refs = build_context(rows)
     messages = [
-        dict(role="system", content=SYSTEM_PROMPT),
+        dict(role="system", content=prompt),
         dict(role="user", content=f"资料开始\n{text}\n资料结束\n开发者提问\n{question}"),
     ]
     errors = []
