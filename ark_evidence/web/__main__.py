@@ -29,7 +29,7 @@ ROUTES = {
     "/workspace.js": (ASSETS / "workspace.js", "text/javascript"),
     "/report": (RESULTS / "evaluation" / "report.html", "text/html"),
     "/review": (RESULTS / "evaluation" / "review.html", "text/html"),
-    "/calibration.csv": (RESULTS / "evaluation" / "人工抽检对照.csv", "text/csv"),
+    "/calibration.csv": (RESULTS / "evaluation" / "review-comparison.csv", "text/csv"),
     "/retrieval": (RESULTS / "retrieval.html", "text/html"),
     "/citations": (RESULTS / "citations.html", "text/html"),
 }
@@ -151,7 +151,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
         except (ImportError, RuntimeError, OSError):
             result = dict(
                 action="refuse",
-                message="本地检索暂时不可用，请核对文档快照。",
+                message="Local search is unavailable. Check the document snapshot and try again.",
                 route="bm25",
                 ms=0,
                 evidence=[],
