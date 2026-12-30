@@ -18,11 +18,11 @@ class EvaluationTests(unittest.TestCase):
         token = "sk-" + "x" * 40
         with TemporaryDirectory() as tmp, patch("ark_evidence.lookup.runtime.local_model") as model:
             log = Path(tmp) / "log"
-            r = turn("密钥为 " + token, log=log)
+            r = turn("\u5bc6\u94a5\u4e3a " + token, log=log)
             self.assertEqual(r["reason"], "credential")
             model.assert_not_called()
             self.assertNotIn(token, log.read_text())
-            self.assertNotIn("密钥", log.read_text())
+            self.assertNotIn("\u5bc6\u94a5", log.read_text())
             self.assertIsNone(statistics([json.loads(log.read_text())])["success_rate"])
 
     def test_threshold_hides_unsupported_claims_and_options(self):
@@ -84,18 +84,28 @@ class EvaluationTests(unittest.TestCase):
             data = load(split + "-A-3-final", 0.96)
             sets.append(list(grade_rows(data, 0.96, 0.5)))
             self.assertTrue(all(r["intact"] for r in sets[-1] if r["result"]["action"] == "answer"))
-        self.assertEqual(metrics(sets[-1]), summary["stages"]["V 同题复测"])
-        self.assertEqual(metrics(sum(sets[:3], [])), summary["stages"]["修复后回归"])
+        self.assertEqual(metrics(sets[-1]), summary["stages"]["V retest"])
+        self.assertEqual(metrics(sum(sets[:3], [])), summary["stages"]["Regression after fixes"])
 
     @unittest.skipUnless(CHUNKS.exists(), "requires the snapshot")
     def test_regressions_unknown_child_and_operation(self):
         from ark_evidence.lookup.catalog import lookup
 
         for question, kind in [
-            ("联网搜索的 web_search_options.unknown_filter 参数怎么设？", "parameter"),
-            ("API Key 的调用白名单同步到其他账号在哪配？", "directory"),
+            (
+                "\u8054\u7f51\u641c\u7d22\u7684 web_search_options.unknown_filter \u53c2\u6570\u600e\u4e48\u8bbe\uff1f",
+                "parameter",
+            ),
+            (
+                "API Key \u7684\u8c03\u7528\u767d\u540d\u5355\u540c\u6b65\u5230\u5176\u4ed6\u8d26\u53f7\u5728\u54ea\u914d\uff1f",
+                "directory",
+            ),
         ]:
             self.assertEqual(lookup(question, kind)["action"], "refuse")
         self.assertIn(
-            "删除", lookup("想移除不再使用的 API Key，文档在哪？", "directory")["section"]
+            "\u5220\u9664",
+            lookup(
+                "\u60f3\u79fb\u9664\u4e0d\u518d\u4f7f\u7528\u7684 API Key\uff0c\u6587\u6863\u5728\u54ea\uff1f",
+                "directory",
+            )["section"],
         )
