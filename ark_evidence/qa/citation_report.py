@@ -9,6 +9,7 @@ from statistics import median
 
 from ark_evidence.corpus.build import validate_chunk
 from ark_evidence.corpus.sources import write_json
+from ark_evidence.english import gloss
 from ark_evidence.paths import BENCHMARKS
 from ark_evidence.qa.generation import (
     citation_at,
@@ -157,25 +158,29 @@ def _format_draft(draft):
 
 def _render_case(draft, review, writer):
     citations, sources = [], []
+    original = _format_draft(draft)
+    response = gloss(" ".join(c["text"] for c in draft["claims"]) or draft.get("message", ""))
+    heading = gloss(draft["question"])
+    review = gloss(review)
     for position, item in enumerate(draft["evidence"], 1):
-        label = f"[{position}] {' › '.join(item['path'])} · L{item['line']}"
+        label = f"[{position}] {' › '.join(gloss(item['path']))} · L{item['line']}"
         citations.append(
-            f'<div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" '
+            f'<div class="citation"><a target="_blank" rel="noopener noreferrer" '
             f'href="{escape(item["url"])}">{escape(label)}</a>'
             f"<small>{escape(item['updated_at'] or 'Undated')} · {escape(item['chunk_id'])}</small>"
-            f'<pre lang="zh-CN">{escape(item["quote"])}</pre></div>'
+            f'<details><summary>Original passage</summary><pre lang="zh-CN">{escape(item["quote"])}</pre></details></div>'
         )
         sources.append(f"{label} {item['url']}")
     status = escape(review["status"].capitalize())
     boundary = not review["points"]
     topic = "Boundary" if boundary else review["topic"]
     candidates = " / ".join(draft["candidates"])
-    summary = _format_draft(draft)
+    summary = response
     writer.writerow(
         [
             draft["id"],
             topic,
-            draft["question"],
+            heading,
             review["expected"],
             draft["action"],
             summary,
@@ -196,18 +201,18 @@ def _render_case(draft, review, writer):
         requirements = f"Expected {review['expected']} · Observed {review['final_action']}"
     else:
         requirements = "".join(
-            f'<span>{"✓" if point["found"] else "×"} <span lang="zh-CN">{escape(point["name"])}</span></span>'
+            f"<span>{'✓' if point['found'] else '×'} <span>{escape(point['name'])}</span></span>"
             for point in review["points"]
         )
     evidence_html = "<h3>Source lines</h3>" + "".join(citations) if citations else ""
     change = ""
     if review["changed"]:
-        change = f'<h3>After checks</h3><pre lang="zh-CN">{escape(review["final_text"])}</pre>'
+        change = f'<h3>After checks</h3><p>{escape(review["final_action"].capitalize())}</p><details><summary>Original decision</summary><pre lang="zh-CN">{escape(review["final_text"])}</pre></details>'
     return f"""
     <details data-tag="{category}">
       <summary>
         <b class="id">{escape(draft["id"])}</b>
-        <span class="question" lang="zh-CN">{escape(draft["question"])}</span>
+        <span class="question">{escape(heading)}</span>
         <em class="{"issue" if issue else ""}">{status}</em>
       </summary>
       <section>
@@ -218,7 +223,8 @@ def _render_case(draft, review, writer):
         <p class="review">{escape(review["note"])}</p>
         <div class="requirements">{requirements}</div>
         {evidence_html}
-        <h3>Draft</h3><pre lang="zh-CN">{escape(summary)}</pre>{change}
+        <h3>Draft translation</h3><pre>{escape(summary)}</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">{escape(original)}</pre></details>{change}
         <small>Retrieved chunks &nbsp; {escape(candidates) or "None · rule-based action"}</small>
       </section>
     </details>"""
@@ -268,7 +274,9 @@ def write_citation_report():
         .replace("@@NOTE@@", escape(note))
         .replace("@@CARDS@@", cases)
     )
-    (RESULTS / "citations.html").write_text(html, encoding="utf-8")
+    (RESULTS / "citations.html").write_text(
+        html.encode("ascii", "xmlcharrefreplace").decode("ascii"), encoding="utf-8"
+    )
     print(totals)
 
 
