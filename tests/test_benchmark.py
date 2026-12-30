@@ -65,10 +65,15 @@ class ExperimentTests(unittest.TestCase):
             tokenize,
         )
 
-        self.assertIn("会话", list(tokenize("会话调用")))
+        self.assertIn("\u4f1a\u8bdd", list(tokenize("\u4f1a\u8bdd\u8c03\u7528")))
         self.assertIn("tool_call_id", list(tokenize("tool_call_id")))
         self.assertIn("too", list(tokenize("RequestBurstTooFast")))
-        self.assertEqual(BM25(["两个错误", "命中词 test_token"]).rank("TEST_TOKEN")[0], [1])
+        self.assertEqual(
+            BM25(["\u4e24\u4e2a\u9519\u8bef", "\u547d\u4e2d\u8bcd test_token"]).rank("TEST_TOKEN")[
+                0
+            ],
+            [1],
+        )
         order, scores = reciprocal_rank_fusion([4, 5, 6], [5, 3])
         self.assertEqual(order[0], 5)
         self.assertEqual(len(order), 4)

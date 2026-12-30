@@ -6,14 +6,21 @@ import random
 from pathlib import Path
 
 from ark_evidence.corpus.sources import write_json
+from ark_evidence.english import gloss
 from ark_evidence.qa.generation import build_context
 
 from .calibration import RECORD, compare
+from .curve import tradeoff_chart
 from .measure import OUT, TYPES, chunks, grade_rows, load, metrics
 from .quality import settings
 
-ROUTES = {"parameter": "查参数", "directory": "查目录", "qa": "普通问答", "guard": "安全检查"}
-ACTIONS = {"answer": "回答", "refuse": "拒答", "clarify": "追问", "search": "检索"}
+ROUTES = {
+    "parameter": "Parameter",
+    "directory": "Directory",
+    "qa": "General Q&A",
+    "guard": "Safety check",
+}
+ACTIONS = {"answer": "Answer", "refuse": "Refuse", "clarify": "Clarify", "search": "Search"}
 HERE = Path(__file__).parent
 
 
@@ -22,39 +29,39 @@ def read(file):
 
 
 def encode(obj):
-    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps(obj, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def table(file, rows):
     with (OUT / file).open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
-        w.writerows(rows)
+        w.writerows(gloss(rows))
 
 
 def summarize(row, stage):
     c, r, j = row["case"], row["result"], row["judge"]
     return {
-        "批次": stage,
-        "编号": c["id"],
-        "问题": c["question"],
-        "题型": ROUTES[c["route"]],
-        "实际路由": ROUTES.get(r["route"], r["route"]),
-        "预期": ACTIONS[c["expected"]],
-        "实际": ACTIONS[r["action"]],
-        "要点": c["point"],
-        "回答": " ".join(a["text"] for a in r["claims"]) or r.get("message"),
-        "根据": " / ".join(" → ".join(e["path"]) + f" L{e['line']}" for e in r["evidence"]),
-        "首条来源": next((e["url"] for e in r["evidence"]), ""),
-        "分数": r.get("confidence"),
-        "动作原因": r.get("reason", ""),
-        "模型初筛原文": j["raw"],
-        "通过": int(row["ok"]),
-        "引用支持": int(row["supported"]) if r["action"] == "answer" else "",
-        "主因": row["failure"],
-        "校验日志": " / ".join(r.get("errors", [])),
-        "金标切片": " | ".join(c["gold"]),
-        "检索候选": " | ".join(r.get("candidates", [])),
+        "Stage": stage,
+        "ID": c["id"],
+        "Question": c["question"],
+        "Category": ROUTES[c["route"]],
+        "Route": ROUTES.get(r["route"], r["route"]),
+        "Expected": ACTIONS[c["expected"]],
+        "Action": ACTIONS[r["action"]],
+        "Reference": c["point"],
+        "Response": " ".join(a["text"] for a in r["claims"]) or r.get("message"),
+        "Evidence": " / ".join(" → ".join(e["path"]) + f" L{e['line']}" for e in r["evidence"]),
+        "Source": next((e["url"] for e in r["evidence"]), ""),
+        "Confidence": r.get("confidence"),
+        "Reason": r.get("reason", ""),
+        "Judge output": j["raw"],
+        "Passed": int(row["ok"]),
+        "Supported": int(row["supported"]) if r["action"] == "answer" else "",
+        "Failure": row["failure"],
+        "Validation errors": " / ".join(r.get("errors", [])),
+        "Reference chunks": " | ".join(c["gold"]),
+        "Candidates": " | ".join(r.get("candidates", [])),
     }
 
 
@@ -66,7 +73,7 @@ def sample(row):
         refs.extend(entries.values())
     message = r.get("message", "")
     if r.get("choices"):
-        message += " " + "、".join(s["label"] for s in r["choices"])
+        message += " " + "\u3001".join(s["label"] for s in r["choices"])
     return dict(
         id=c["id"],
         question=c["question"],
@@ -106,8 +113,8 @@ def review(base, h, f, v, final):
 
     # The model's assessment, human vote and benchmark action check are distinct.
     latest = {r["case"]["id"]: r for r in final}
-    labels = ["不合格", "合格"]
-    stages = {"D": "普通检索基线", "H": "H 首测", "F": "F 首测", "V": "V 同题复测"}
+    labels = ["Fail", "Pass"]
+    stages = {"D": "D retrieval baseline", "H": "H first run", "F": "F first run", "V": "V retest"}
     comparisons = []
     for row, vote in zip(data, record["reviews"], strict=True):
         key = row["id"]
@@ -115,26 +122,30 @@ def review(base, h, f, v, final):
         now = latest[key]
         comparisons.append(
             {
-                "编号": key,
-                "抽检版本": stages[key[0]],
-                "问题": row["question"],
-                "模型初筛": labels[model],
-                "人工评分": labels[human],
-                "对照": "一致" if model == human else ("模型漏判" if model else "模型误判"),
-                "预期": ACTIONS[row["expected"]],
-                "抽检动作": ACTIONS[row["action"]],
-                "抽检回答": " ".join(c["text"] for c in row["claims"]) or row["message"],
-                "引用": " / ".join(f"{e['doc_id']}.md L{e['line']}" for e in row["evidence"]),
-                "初筛理由": row["judge"]["reason"],
-                "参考要点": row["point"],
-                "双方合格但动作不符": "是" if key in calibration["action_conflicts"] else "否",
-                "最终动作": ACTIONS[now["result"]["action"]],
-                "最终回答": " ".join(c["text"] for c in now["result"]["claims"])
+                "ID": key,
+                "Reviewed version": stages[key[0]],
+                "Question": row["question"],
+                "Model": labels[model],
+                "Human": labels[human],
+                "Comparison": "Agree"
+                if model == human
+                else ("False pass" if model else "False fail"),
+                "Expected": ACTIONS[row["expected"]],
+                "Reviewed action": ACTIONS[row["action"]],
+                "Reviewed response": " ".join(c["text"] for c in row["claims"]) or row["message"],
+                "Citations": " / ".join(f"{e['doc_id']}.md L{e['line']}" for e in row["evidence"]),
+                "Judge rationale": row["judge"]["reason"],
+                "Reference": row["point"],
+                "Shared pass with wrong action": "Yes"
+                if key in calibration["action_conflicts"]
+                else "No",
+                "Final action": ACTIONS[now["result"]["action"]],
+                "Final response": " ".join(c["text"] for c in now["result"]["claims"])
                 or now["result"].get("message"),
-                "最终评测": "通过" if now["ok"] else "未通过",
+                "Final verdict": "Pass" if now["ok"] else "Fail",
             }
         )
-    table("人工抽检对照.csv", comparisons)
+    table("review-comparison.csv", comparisons)
     return calibration, comparisons
 
 
@@ -159,61 +170,67 @@ def main():
     replay = read("replay-model.json")
     assert replay["policy"] == policy and replay["verification"] == "local_model"
     stages = {
-        "普通检索基线复跑": base,
-        "接入工具 A": a,
-        "接入工具 B": b,
-        "初选 0.50": first,
-        "首次留出 H": h,
-        "H 只改阈值": rows("test-A-3", 0.5, 0.96),
-        "新题 F 首测": f,
-        "修复后回归": regression,
-        "独立首测 V": original,
-        "V 同题复测": v,
+        "D retrieval baseline": base,
+        "D prompt A": a,
+        "D prompt B": b,
+        "D threshold 0.50": first,
+        "H first run": h,
+        "H threshold only": rows("test-A-3", 0.5, 0.96),
+        "F first run": f,
+        "Regression after fixes": regression,
+        "V first run": original,
+        "V retest": v,
     }
     all_metrics = {name: metrics(x) for name, x in stages.items()}
     logs = [
-        summarize(r, stage) for stage, rs in stages.items() if stage != "H 只改阈值" for r in rs
+        summarize(r, stage)
+        for stage, rs in stages.items()
+        if stage != "H threshold only"
+        for r in rs
     ]
-    table("逐题明细.csv", logs)
+    table("case-details.csv", logs)
     table(
-        "验证集对照.csv",
-        [summarize(r, "独立首测 V") for r in original] + [summarize(r, "V 同题复测") for r in v],
+        "validation-comparison.csv",
+        [summarize(r, "V first run") for r in original] + [summarize(r, "V retest") for r in v],
     )
     for t in TYPES:
-        table(t + ".csv", [r for r in logs if r["主因"] == t and r["批次"] != "接入工具 B"])
+        table(
+            t + "-errors.csv", [r for r in logs if r["Failure"] == t and r["Stage"] != "D prompt B"]
+        )
     curve = read("combined-sweep.json")
+    (OUT / "tradeoff.svg").write_text(tradeoff_chart(curve, policy["threshold"]), encoding="utf-8")
     table(
-        "阈值扫描.csv",
+        "threshold-sweep.csv",
         [
             dict(
-                阈值=d["threshold"],
-                总数=d["total"],
-                误答=d["wrong"],
-                误答率=d["error_rate"],
-                拒答=d["refused"],
-                拒答率=d["refusal"],
-                误拒=d["false_rejections"],
-                误拒率=d["false_refusal"],
-                未覆盖拒答率=d["uncovered_refusal"],
-                引用支持率=d["support"],
+                threshold=d["threshold"],
+                total=d["total"],
+                wrong=d["wrong"],
+                error_rate=d["error_rate"],
+                refused=d["refused"],
+                refusal_rate=d["refusal"],
+                false_rejections=d["false_rejections"],
+                false_refusal_rate=d["false_refusal"],
+                uncovered_refusal_rate=d["uncovered_refusal"],
+                citation_support_rate=d["support"],
             )
             for d in curve
         ],
     )
     table(
-        "工具回放.csv",
+        "tool-replay.csv",
         [
             dict(
-                会话=s["id"],
-                类别=s["group"],
-                第几问=x["turn"],
-                问题=x["question"],
-                路由=x["route"],
-                工具结果=x["trace"]["status"],
-                工具毫秒=x["trace"]["ms"],
-                动作=x["action"],
-                降级=x["trace"]["fallback"],
-                会话符合预期=s["passed"],
+                session=s["id"],
+                group=s["group"],
+                turn=x["turn"],
+                question=x["question"],
+                route=x["route"],
+                tool_status=x["trace"]["status"],
+                tool_ms=x["trace"]["ms"],
+                action=x["action"],
+                fallback=x["trace"]["fallback"],
+                session_passed=s["passed"],
             )
             for s in replay["sessions"]
             for x in s["turns"]
@@ -232,13 +249,18 @@ def main():
         **summary,
         comparisons=comparisons,
         curve=curve,
-        examples=[summarize(r, "首次留出") for r in h + f if not r["ok"]],
-        original=[summarize(r, "独立首测") for r in original],
-        cases=[summarize(r, "同题复测") for r in v],
+        examples=[summarize(r, "First run") for r in h + f if not r["ok"]],
+        original=[summarize(r, "V first run") for r in original],
+        cases=[summarize(r, "V retest") for r in v],
     )
-    html = (HERE / "report.html").read_text().replace("__DATA__", encode(data))
+    html = (HERE / "report.html").read_text().replace("__DATA__", encode(gloss(data)))
     (OUT / "report.html").write_text(html)
-    print("Final candidates", all_metrics["V 同题复测"], "regression", all_metrics["修复后回归"])
+    print(
+        "Final candidates",
+        all_metrics["V retest"],
+        "regression",
+        all_metrics["Regression after fixes"],
+    )
 
 
 if __name__ == "__main__":

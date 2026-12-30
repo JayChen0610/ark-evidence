@@ -28,7 +28,7 @@ SLUGS = (
 
 def write_json(path: Path, obj: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(obj, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
 
 
 def sha256_hex(data: bytes) -> str:
@@ -47,8 +47,12 @@ def source_urls(slug: str) -> tuple[str, str]:
 
 def save_source(slug: str, page: str, body: bytes, fetched_at: str, folder: Path = RAW) -> dict:
     url, markdown_url = source_urls(slug)
-    title = re.search(r"<title[^>]*>(.*?) - 火山方舟 - 火山引擎</title>", page)
-    updated = re.search(r"最近更新时间[：:]\s*(?:<!-- -->)?([0-9.]+ [0-9:]+)", page)
+    title = re.search(
+        r"<title[^>]*>(.*?) - \u706b\u5c71\u65b9\u821f - \u706b\u5c71\u5f15\u64ce</title>", page
+    )
+    updated = re.search(
+        r"\u6700\u8fd1\u66f4\u65b0\u65f6\u95f4[\uff1a:]\s*(?:<!-- -->)?([0-9.]+ [0-9:]+)", page
+    )
     text = body.decode("utf-8-sig")
     if not title or markdown_url not in page or len(text) < 100 or text.lstrip().startswith("<!"):
         raise ValueError(f"Unexpected title or Markdown content for {slug}")

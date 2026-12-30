@@ -75,7 +75,7 @@ def ordinary_index():
 
 def fallback(question, reason):
     """No model, no retry loop and no inferred answer. Return only verified source matches."""
-    msg = "已切换到普通关键词检索。以下为相关原文，请核对适用范围。"
+    msg = "Showing keyword search results. Check the source passages for applicability."
     try:
         rows, index = ordinary_index()
         order, _ = index.rank(question)
@@ -95,7 +95,9 @@ def fallback(question, reason):
     except Exception:
         pass
     return abstain(
-        "refuse", "普通检索暂未找到能核对的原文。请提供更具体的字段或文档章节后再试。", reason
+        "refuse",
+        "Keyword search found no verifiable source. Specify a field or section and try again.",
+        reason,
     )
 
 
@@ -164,7 +166,7 @@ def ask(question, *, policy=None, scorer=None, selected_label="", **options):
     if draft["action"] == "answer" or draft.get("choices"):
         try:
             if selected_label:
-                question += " 我选择 " + selected_label
+                question += " \u6211\u9009\u62e9 " + selected_label
             draft["confidence"] = (scorer or (lambda q, r: confidence(local_model(), q, r)))(
                 question, draft
             )
@@ -191,7 +193,7 @@ def turn(question, *, session=None, user=None, log=LOG, **options):
     question = question.strip()
     if state and question and not screen_question(question):
         choices = state["choices"]
-        selection = re.fullmatch(r"第?(\d{1,2})[个项]?", question)
+        selection = re.fullmatch(r"\u7b2c?(\d{1,2})[\u4e2a\u9879]?", question)
         found = [
             c
             for i, c in enumerate(choices, 1)
@@ -211,9 +213,11 @@ def turn(question, *, session=None, user=None, log=LOG, **options):
         elif (
             not choices
             and len(question) <= 80
-            and not re.search(r"[?？]|哪里|怎么|如何|在哪", question)
+            and not re.search(
+                r"[?\uff1f]|\u54ea\u91cc|\u600e\u4e48|\u5982\u4f55|\u5728\u54ea", question
+            )
         ):
-            question = state["question"] + " 补充：" + question
+            question = state["question"] + " \u8865\u5145\uff1a" + question
     result = ask(question, **options)
     if result["action"] == "clarify" and question and result.get("reason") != "length":
         key = uuid4().hex

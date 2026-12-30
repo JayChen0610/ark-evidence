@@ -48,8 +48,8 @@
   summary { display: grid; align-items: center; gap: 16px; list-style: none; cursor: pointer; padding: 17px 4px }
   summary::-webkit-details-marker { display: none }
   summary::after { content: "+"; font: 20px/1 var(--mono); color: var(--muted); justify-self: end }
-  details[open] summary::after { content: "−"; color: var(--orange) }
-  details[open] summary { font-weight: 600 }
+  details[open] > summary::after { content: "−"; color: var(--orange) }
+  details[open] > summary { font-weight: 600 }
   .id { font: 600 13px/1.5 var(--mono); color: var(--rust) }
   .count { font: 12px/1.5 var(--mono); color: var(--muted) }
   footer { margin-top: 34px }
@@ -121,6 +121,7 @@
     aside > div { padding: 0 10px }
     aside span, aside small { font-size: 11px }
   }
+  section details > summary { grid-template-columns: 1fr 20px; padding: 9px 0; font-size: 14px; color: var(--muted) }
 </style>
 </head>
 <body>
@@ -141,7 +142,7 @@
   </header>
   <aside aria-label="Evaluation results">@@STATS@@</aside>
   <p class="description">@@NOTE@@</p>
-  <p class="meta">Coverage checks whether cited chunks contain the required evidence. Support is an AI-assisted review of whether the cited lines justify every key claim.</p>
+  <p class="meta">Questions and draft summaries are translated. Expand an original passage to check the exact wording. Coverage checks whether cited chunks contain the required evidence. Support is an AI-assisted review of whether the cited lines justify every key claim.</p>
   <div class="intro flex">
     <h2>Query analysis</h2>
     <span class="count" id="count" role="status"></span>
@@ -164,7 +165,7 @@
   </footer>
 </main>
 <script>
-  const cases = document.querySelectorAll('details');
+  const cases = document.querySelectorAll('details[data-tag]');
   const search = document.querySelector('input');
   const buttons = document.querySelectorAll('nav button');
   let filter = 'all';

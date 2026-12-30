@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Citation audit · Ark Evidence</title>
+<title>Citation audit &#183; Ark Evidence</title>
 <style>
   :root {
     --ink: #101c36;
@@ -48,8 +48,8 @@
   summary { display: grid; align-items: center; gap: 16px; list-style: none; cursor: pointer; padding: 17px 4px }
   summary::-webkit-details-marker { display: none }
   summary::after { content: "+"; font: 20px/1 var(--mono); color: var(--muted); justify-self: end }
-  details[open] summary::after { content: "−"; color: var(--orange) }
-  details[open] summary { font-weight: 600 }
+  details[open] > summary::after { content: "&#8722;"; color: var(--orange) }
+  details[open] > summary { font-weight: 600 }
   .id { font: 600 13px/1.5 var(--mono); color: var(--rust) }
   .count { font: 12px/1.5 var(--mono); color: var(--muted) }
   footer { margin-top: 34px }
@@ -121,6 +121,7 @@
     aside > div { padding: 0 10px }
     aside span, aside small { font-size: 11px }
   }
+  section details > summary { grid-template-columns: 1fr 20px; padding: 9px 0; font-size: 14px; color: var(--muted) }
 </style>
 </head>
 <body>
@@ -137,11 +138,11 @@
       <span class="label">Evaluation <span class="number">/ 02</span></span>
     </div>
     <h1>Citation audit</h1>
-    <p class="byline">2026-12-22 · Qwen3-4B-Instruct-2507-4bit · Hybrid top 3</p>
+    <p class="byline">2026-12-22 &#183; Qwen3-4B-Instruct-2507-4bit &#183; Hybrid top 3</p>
   </header>
   <aside aria-label="Evaluation results"><div><span>Drafts</span><strong>30 <i>/ 32</i></strong><div class="track" style="--share:93.7500%"></div><small>Answerable queries</small></div><div><span>Evidence coverage</span><strong>34 <i>/ 40</i></strong><div class="track" style="--share:85.0000%"></div><small>Required evidence points</small></div><div><span>Answer support</span><strong>24 <i>/ 30</i></strong><div class="track" style="--share:80.0000%"></div><small>Fully supported drafts</small></div><div><span>Boundary actions</span><strong>8 <i>/ 8</i></strong><div class="track" style="--share:100.0000%"></div><small>Expected actions matched</small></div></aside>
   <p class="description">76 cited lines matched the snapshot. After checks, 25 of 32 answerable queries retained an answer and 7 received a refusal.</p>
-  <p class="meta">Coverage checks whether cited chunks contain the required evidence. Support is an AI-assisted review of whether the cited lines justify every key claim.</p>
+  <p class="meta">Questions and draft summaries are translated. Expand an original passage to check the exact wording. Coverage checks whether cited chunks contain the required evidence. Support is an AI-assisted review of whether the cited lines justify every key claim.</p>
   <div class="intro flex">
     <h2>Query analysis</h2>
     <span class="count" id="count" role="status"></span>
@@ -160,788 +161,828 @@
     <details data-tag="ok">
       <summary>
         <b class="id">T01</b>
-        <span class="question" lang="zh-CN">一个资源项目里，如何限制成员只能管理自己创建的 API Key？子账号为什么看不见这个开关？</span>
+        <span class="question">How can I restrict members of a resource project to managing only their own API keys? Why can&#x27;t a subaccount see this switch?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 2,158.4 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Access and authentication &#183; 2,158.4 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The cited lines distinguish project administrators from members.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">项目管理员与成员权限开关</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[1] 管理 API Key › 安全设置 · L56</a><small>2026.12.21 11:07:43 · manage-api-keys-6c471ecbf85b</small><pre lang="zh-CN">默认情况下，项目成员（子账号）可查看并管理当前项目下的所有 API Key；如对权限有更严格的管控要求，项目管理员（主账号）可开启 **限制成员权限**。开启后，项目成员仅可查看、编辑、禁用/启用、删除自己创建的 API Key，无权操作他人创建的 API Key。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[2] 管理 API Key › 安全设置 · L52</a><small>2026.12.21 11:07:43 · manage-api-keys-6c471ecbf85b</small><pre lang="zh-CN">&gt; 本节面向**项目管理员（主账号）** 。普通项目成员（子账号）看不到本节描述的 **限制成员权限** 开关。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">项目管理员可开启“限制成员权限”开关，使项目成员仅能管理自己创建的 API Key。 [1]
-普通项目成员（子账号）看不到“限制成员权限”开关，因为该设置仅面向项目管理员（主账号）。 [2]</pre>
+        <div class="requirements"><span>&#10003; <span>Member permission switch for project administrators</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[1] Manage API keys &#8250; Security settings &#183; L56</a><small>2026.12.21 11:07:43 &#183; manage-api-keys-6c471ecbf85b</small><details><summary>Original passage</summary><pre lang="zh-CN">&#40664;&#35748;&#24773;&#20917;&#19979;&#65292;&#39033;&#30446;&#25104;&#21592;&#65288;&#23376;&#36134;&#21495;&#65289;&#21487;&#26597;&#30475;&#24182;&#31649;&#29702;&#24403;&#21069;&#39033;&#30446;&#19979;&#30340;&#25152;&#26377; API Key&#65307;&#22914;&#23545;&#26435;&#38480;&#26377;&#26356;&#20005;&#26684;&#30340;&#31649;&#25511;&#35201;&#27714;&#65292;&#39033;&#30446;&#31649;&#29702;&#21592;&#65288;&#20027;&#36134;&#21495;&#65289;&#21487;&#24320;&#21551; **&#38480;&#21046;&#25104;&#21592;&#26435;&#38480;**&#12290;&#24320;&#21551;&#21518;&#65292;&#39033;&#30446;&#25104;&#21592;&#20165;&#21487;&#26597;&#30475;&#12289;&#32534;&#36753;&#12289;&#31105;&#29992;/&#21551;&#29992;&#12289;&#21024;&#38500;&#33258;&#24049;&#21019;&#24314;&#30340; API Key&#65292;&#26080;&#26435;&#25805;&#20316;&#20182;&#20154;&#21019;&#24314;&#30340; API Key&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[2] Manage API keys &#8250; Security settings &#183; L52</a><small>2026.12.21 11:07:43 &#183; manage-api-keys-6c471ecbf85b</small><details><summary>Original passage</summary><pre lang="zh-CN">&gt; &#26412;&#33410;&#38754;&#21521;**&#39033;&#30446;&#31649;&#29702;&#21592;&#65288;&#20027;&#36134;&#21495;&#65289;** &#12290;&#26222;&#36890;&#39033;&#30446;&#25104;&#21592;&#65288;&#23376;&#36134;&#21495;&#65289;&#30475;&#19981;&#21040;&#26412;&#33410;&#25551;&#36848;&#30340; **&#38480;&#21046;&#25104;&#21592;&#26435;&#38480;** &#24320;&#20851;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Project administrators can restrict members to keys they created. Ordinary members cannot see the administrator-only switch.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#39033;&#30446;&#31649;&#29702;&#21592;&#21487;&#24320;&#21551;&#8220;&#38480;&#21046;&#25104;&#21592;&#26435;&#38480;&#8221;&#24320;&#20851;&#65292;&#20351;&#39033;&#30446;&#25104;&#21592;&#20165;&#33021;&#31649;&#29702;&#33258;&#24049;&#21019;&#24314;&#30340; API Key&#12290; [1]
+&#26222;&#36890;&#39033;&#30446;&#25104;&#21592;&#65288;&#23376;&#36134;&#21495;&#65289;&#30475;&#19981;&#21040;&#8220;&#38480;&#21046;&#25104;&#21592;&#26435;&#38480;&#8221;&#24320;&#20851;&#65292;&#22240;&#20026;&#35813;&#35774;&#32622;&#20165;&#38754;&#21521;&#39033;&#30446;&#31649;&#29702;&#21592;&#65288;&#20027;&#36134;&#21495;&#65289;&#12290; [2]</pre></details>
         <small>Retrieved chunks &nbsp; manage-api-keys-6c471ecbf85b / api-key-5eb793723b5c / manage-api-keys-0c8d6286396a</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T02</b>
-        <span class="question" lang="zh-CN">我把推理接入点迁到另一个项目以后，老的 API Key 为什么不能继续用了？</span>
+        <span class="question">Why does my old API key stop working after I move an inference endpoint to another project?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 1,579.6 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Access and authentication &#183; 1,579.6 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The excerpt explains why moving the endpoint invalidates the original key.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">跨项目迁移导致鉴权失效</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/api-key?lang=zh">[1] 获取 API Key 并配置 › 使用说明 · L29</a><small>2026.12.16 21:41:07 · api-key-5eb793723b5c</small><pre lang="zh-CN">   * 注意：API Key 仅支持访问指定项目下的接入点，不支持跨项目访问。当您跨项目迁移了接入点，则原 API Key 鉴权将失效。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">API Key 仅支持访问指定项目下的接入点，不支持跨项目访问。当您跨项目迁移了接入点，则原 API Key 鉴权将失效。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Moving an endpoint to another project invalidates authorization</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/api-key?lang=zh">[1] Get and configure an API key &#8250; Usage &#183; L29</a><small>2026.12.16 21:41:07 &#183; api-key-5eb793723b5c</small><details><summary>Original passage</summary><pre lang="zh-CN">   * &#27880;&#24847;&#65306;API Key &#20165;&#25903;&#25345;&#35775;&#38382;&#25351;&#23450;&#39033;&#30446;&#19979;&#30340;&#25509;&#20837;&#28857;&#65292;&#19981;&#25903;&#25345;&#36328;&#39033;&#30446;&#35775;&#38382;&#12290;&#24403;&#24744;&#36328;&#39033;&#30446;&#36801;&#31227;&#20102;&#25509;&#20837;&#28857;&#65292;&#21017;&#21407; API Key &#37492;&#26435;&#23558;&#22833;&#25928;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>An API key covers endpoints in one project. Moving the endpoint to a different project invalidates the old key for that endpoint.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">API Key &#20165;&#25903;&#25345;&#35775;&#38382;&#25351;&#23450;&#39033;&#30446;&#19979;&#30340;&#25509;&#20837;&#28857;&#65292;&#19981;&#25903;&#25345;&#36328;&#39033;&#30446;&#35775;&#38382;&#12290;&#24403;&#24744;&#36328;&#39033;&#30446;&#36801;&#31227;&#20102;&#25509;&#20837;&#28857;&#65292;&#21017;&#21407; API Key &#37492;&#26435;&#23558;&#22833;&#25928;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; api-key-5eb793723b5c / manage-api-keys-0c8d6286396a / manage-api-keys-6c471ecbf85b</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T03</b>
-        <span class="question" lang="zh-CN">数据面走 Access Key 鉴权时，请求体里的 model 要填模型名还是接入点编号？</span>
+        <span class="question">For data plane authentication with an Access Key, should model contain the model name or the endpoint ID?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 897.0 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Access and authentication &#183; 897.0 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">Endpoint ID is required for Access Key authentication.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">Access Key 下 model 取值</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh">[1] Base URL 及鉴权 › 数据面 API 鉴权 › Access Key 签名鉴权 › 使用示例 · L78</a><small>2026.12.21 11:13:21 · base-url-and-authentication-3b75707c12da</small><pre lang="zh-CN">&gt; 通过 Access Key 鉴权，model 字段 需配置为 Endpoint ID。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">model 字段需配置为 Endpoint ID。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Value of model with Access Key authentication</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh">[1] Base URL and authentication &#8250; Data plane authentication &#8250; Access key authentication &#8250; Examples &#183; L78</a><small>2026.12.21 11:13:21 &#183; base-url-and-authentication-3b75707c12da</small><details><summary>Original passage</summary><pre lang="zh-CN">&gt; &#36890;&#36807; Access Key &#37492;&#26435;&#65292;model &#23383;&#27573; &#38656;&#37197;&#32622;&#20026; Endpoint ID&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Set model to the endpoint ID.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">model &#23383;&#27573;&#38656;&#37197;&#32622;&#20026; Endpoint ID&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; base-url-and-authentication-3b75707c12da / api-key-5eb793723b5c / base-url-and-authentication-a18ab7cb5e81</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T04</b>
-        <span class="question" lang="zh-CN">开发时想进入项目目录自动加载环境变量，退出又自动卸载，第一次怎样授权？</span>
+        <span class="question">I want environment variables loaded when I enter a project directory and unloaded when I leave. How do I authorize this the first time?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 2,223.2 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Access and authentication &#183; 2,223.2 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The source identifies .envrc and the authorization command. Installation depends on the platform.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">direnv 的配置和首次授权</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[1] 环境变量配置指南 › 高级技巧与实践 › 目录级环境变量 `direnv` · L222</a><small>2026.11.24 16:23:16 · environment-variable-configuration-guide-b0dab8d1810c</small><pre lang="zh-CN">   brew install direnv</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[2] 环境变量配置指南 › 高级技巧与实践 › 目录级环境变量 `direnv` · L225</a><small>2026.11.24 16:23:16 · environment-variable-configuration-guide-b0dab8d1810c</small><pre lang="zh-CN">2. **配置**: 在项目根目录创建一个 `.envrc` 文件。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[3] 环境变量配置指南 › 高级技巧与实践 › 目录级环境变量 `direnv` · L232</a><small>2026.11.24 16:23:16 · environment-variable-configuration-guide-b0dab8d1810c</small><pre lang="zh-CN">3. **授权**: 首次进入目录时，运行 `direnv allow`。之后每次进入该目录，`.envrc` 中的变量都会自动生效。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">brew install direnv [1]
-2. **配置**: 在项目根目录创建一个 `.envrc` 文件。 [2]
-3. **授权**: 首次进入目录时，运行 `direnv allow`。之后每次进入该目录，`.envrc` 中的变量都会自动生效。 [3]</pre>
+        <div class="requirements"><span>&#10003; <span>Configuring and authorizing direnv for the first time</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[1] Environment variable configuration &#8250; Advanced techniques &#8250; Directory variables with direnv &#183; L222</a><small>2026.11.24 16:23:16 &#183; environment-variable-configuration-guide-b0dab8d1810c</small><details><summary>Original passage</summary><pre lang="zh-CN">   brew install direnv</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[2] Environment variable configuration &#8250; Advanced techniques &#8250; Directory variables with direnv &#183; L225</a><small>2026.11.24 16:23:16 &#183; environment-variable-configuration-guide-b0dab8d1810c</small><details><summary>Original passage</summary><pre lang="zh-CN">2. **&#37197;&#32622;**: &#22312;&#39033;&#30446;&#26681;&#30446;&#24405;&#21019;&#24314;&#19968;&#20010; `.envrc` &#25991;&#20214;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[3] Environment variable configuration &#8250; Advanced techniques &#8250; Directory variables with direnv &#183; L232</a><small>2026.11.24 16:23:16 &#183; environment-variable-configuration-guide-b0dab8d1810c</small><details><summary>Original passage</summary><pre lang="zh-CN">3. **&#25480;&#26435;**: &#39318;&#27425;&#36827;&#20837;&#30446;&#24405;&#26102;&#65292;&#36816;&#34892; `direnv allow`&#12290;&#20043;&#21518;&#27599;&#27425;&#36827;&#20837;&#35813;&#30446;&#24405;&#65292;`.envrc` &#20013;&#30340;&#21464;&#37327;&#37117;&#20250;&#33258;&#21160;&#29983;&#25928;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Run brew install direnv. Add .envrc in the project root and run direnv allow once. The variables apply automatically on later visits.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">brew install direnv [1]
+2. **&#37197;&#32622;**: &#22312;&#39033;&#30446;&#26681;&#30446;&#24405;&#21019;&#24314;&#19968;&#20010; `.envrc` &#25991;&#20214;&#12290; [2]
+3. **&#25480;&#26435;**: &#39318;&#27425;&#36827;&#20837;&#30446;&#24405;&#26102;&#65292;&#36816;&#34892; `direnv allow`&#12290;&#20043;&#21518;&#27599;&#27425;&#36827;&#20837;&#35813;&#30446;&#24405;&#65292;`.envrc` &#20013;&#30340;&#21464;&#37327;&#37117;&#20250;&#33258;&#21160;&#29983;&#25928;&#12290; [3]</pre></details>
         <small>Retrieved chunks &nbsp; environment-variable-configuration-guide-b0dab8d1810c / environment-variable-configuration-guide-329ff8046462 / environment-variable-configuration-guide-16701ccaeba4</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T05</b>
-        <span class="question" lang="zh-CN">方舟控制台里，主账号默认能建多少个 API Key？想增加配额，在哪个菜单申请？</span>
+        <span class="question">How many API keys can a primary account create by default, and where in the Ark console can I request a higher quota?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 1,851.1 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Access and authentication &#183; 1,851.1 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">Both the quota and the menu path are documented. Check quota-center permissions separately.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">主账号配额及控制台申请路径</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[1] 管理 API Key › 配额限制 · L68</a><small>2026.12.21 11:07:43 · manage-api-keys-4bd3a5c7c05b</small><pre lang="zh-CN">一个主账号下支持创建 50 个 API Key。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/api-key?lang=zh">[2] 获取 API Key 并配置 › 使用说明 · L23</a><small>2026.12.16 21:41:07 · api-key-5eb793723b5c</small><pre lang="zh-CN">* API Key 配额：一个主账号下支持创建 50 个 API Key，如需更多配额请提交 [工单](https://console.volcengine.com/workorder/create?step=2&amp;SubProductID=P00001166) 申请。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[3] 管理 API Key › 配额限制 · L70</a><small>2026.12.21 11:07:43 · manage-api-keys-4bd3a5c7c05b</small><pre lang="zh-CN">如需更多配额，可在控制台左下角选择 **系统设置** \&gt; **项目配置** \&gt; **配额管理** \&gt; **其他** 申请配额。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">主账号默认可创建 50 个 API Key。 [1][2]
-需在控制台左下角选择 **系统设置** &gt; **项目配置** &gt; **配额管理** &gt; **其他** 申请配额。 [3]</pre>
+        <div class="requirements"><span>&#10003; <span>Primary account quota and console request path</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[1] Manage API keys &#8250; Quotas &#183; L68</a><small>2026.12.21 11:07:43 &#183; manage-api-keys-4bd3a5c7c05b</small><details><summary>Original passage</summary><pre lang="zh-CN">&#19968;&#20010;&#20027;&#36134;&#21495;&#19979;&#25903;&#25345;&#21019;&#24314; 50 &#20010; API Key&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/api-key?lang=zh">[2] Get and configure an API key &#8250; Usage &#183; L23</a><small>2026.12.16 21:41:07 &#183; api-key-5eb793723b5c</small><details><summary>Original passage</summary><pre lang="zh-CN">* API Key &#37197;&#39069;&#65306;&#19968;&#20010;&#20027;&#36134;&#21495;&#19979;&#25903;&#25345;&#21019;&#24314; 50 &#20010; API Key&#65292;&#22914;&#38656;&#26356;&#22810;&#37197;&#39069;&#35831;&#25552;&#20132; [&#24037;&#21333;](https://console.volcengine.com/workorder/create?step=2&amp;SubProductID=P00001166) &#30003;&#35831;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[3] Manage API keys &#8250; Quotas &#183; L70</a><small>2026.12.21 11:07:43 &#183; manage-api-keys-4bd3a5c7c05b</small><details><summary>Original passage</summary><pre lang="zh-CN">&#22914;&#38656;&#26356;&#22810;&#37197;&#39069;&#65292;&#21487;&#22312;&#25511;&#21046;&#21488;&#24038;&#19979;&#35282;&#36873;&#25321; **&#31995;&#32479;&#35774;&#32622;** \&gt; **&#39033;&#30446;&#37197;&#32622;** \&gt; **&#37197;&#39069;&#31649;&#29702;** \&gt; **&#20854;&#20182;** &#30003;&#35831;&#37197;&#39069;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>The default is 50 keys per primary account. Request a quota change under System settings &gt; Project configuration &gt; Quota management &gt; Other.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#20027;&#36134;&#21495;&#40664;&#35748;&#21487;&#21019;&#24314; 50 &#20010; API Key&#12290; [1][2]
+&#38656;&#22312;&#25511;&#21046;&#21488;&#24038;&#19979;&#35282;&#36873;&#25321; **&#31995;&#32479;&#35774;&#32622;** &gt; **&#39033;&#30446;&#37197;&#32622;** &gt; **&#37197;&#39069;&#31649;&#29702;** &gt; **&#20854;&#20182;** &#30003;&#35831;&#37197;&#39069;&#12290; [3]</pre></details>
         <small>Retrieved chunks &nbsp; manage-api-keys-4bd3a5c7c05b / api-key-5eb793723b5c / api-key-017b32e8c28b</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T06</b>
-        <span class="question" lang="zh-CN">调用模型的权限已经配好了，为什么给成员授予创建 API Key 的管理权限还要去别处设置？</span>
+        <span class="question">Members already have permission to call models. Why must I grant permission to create API keys elsewhere?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 3,674.1 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Access and authentication &#183; 3,674.1 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The same passage distinguishes inference access from IAM permissions.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">创建密钥属于 IAM 管控面权限</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[1] 管理 API Key › 编辑权限 · L38</a><small>2026.12.21 11:07:43 · manage-api-keys-3abebd5bceb4</small><pre lang="zh-CN">&gt; API Key 权限控制与模型调用（Model ID、自定义推理接入点）相关的数据面 API 权限。如需设置管控面权限（**包括创建 API Key 的权限**），需使用访问控制 (IAM)，具体信息请参考 [使用 IAM 管理权限](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions)。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">创建 API Key 的权限属于管控面权限，需通过 IAM（访问控制）进行管理，而调用模型的权限属于数据面权限，可通过 API Key 权限配置管理。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>IAM control plane permission to create keys</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh">[1] Manage API keys &#8250; Edit permissions &#183; L38</a><small>2026.12.21 11:07:43 &#183; manage-api-keys-3abebd5bceb4</small><details><summary>Original passage</summary><pre lang="zh-CN">&gt; API Key &#26435;&#38480;&#25511;&#21046;&#19982;&#27169;&#22411;&#35843;&#29992;&#65288;Model ID&#12289;&#33258;&#23450;&#20041;&#25512;&#29702;&#25509;&#20837;&#28857;&#65289;&#30456;&#20851;&#30340;&#25968;&#25454;&#38754; API &#26435;&#38480;&#12290;&#22914;&#38656;&#35774;&#32622;&#31649;&#25511;&#38754;&#26435;&#38480;&#65288;**&#21253;&#25324;&#21019;&#24314; API Key &#30340;&#26435;&#38480;**&#65289;&#65292;&#38656;&#20351;&#29992;&#35775;&#38382;&#25511;&#21046; (IAM)&#65292;&#20855;&#20307;&#20449;&#24687;&#35831;&#21442;&#32771; [&#20351;&#29992; IAM &#31649;&#29702;&#26435;&#38480;](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions)&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>IAM controls key creation on the control plane. Model calls use data plane permissions configured on the API key.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#21019;&#24314; API Key &#30340;&#26435;&#38480;&#23646;&#20110;&#31649;&#25511;&#38754;&#26435;&#38480;&#65292;&#38656;&#36890;&#36807; IAM&#65288;&#35775;&#38382;&#25511;&#21046;&#65289;&#36827;&#34892;&#31649;&#29702;&#65292;&#32780;&#35843;&#29992;&#27169;&#22411;&#30340;&#26435;&#38480;&#23646;&#20110;&#25968;&#25454;&#38754;&#26435;&#38480;&#65292;&#21487;&#36890;&#36807; API Key &#26435;&#38480;&#37197;&#32622;&#31649;&#29702;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; manage-api-keys-6c471ecbf85b / manage-api-keys-3abebd5bceb4 / manage-api-keys-01c3b2f7ad1a</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T07</b>
-        <span class="question" lang="zh-CN">后端同时接 Python 和 Java，两个方舟官方 SDK 分别要求的最低运行版本是多少？</span>
+        <span class="question">What are the minimum Python and Java runtime versions for the official Ark SDKs?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 1,313.2 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Access and authentication &#183; 1,313.2 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The Python and Java minima each have a separate source.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">Python 安装前提</span></span><span>✓ <span lang="zh-CN">Java 安装前提</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/quick-start?lang=zh">[1] 快速入门 › 3 安装 SDK · L209</a><small>2026.12.21 11:02:34 · quick-start-d675bfec6fe3</small><pre lang="zh-CN">&gt; 运行环境中需安装 [Python](https://www.python.org/downloads/) 版本 3.8 或以上。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/quick-start?lang=zh">[2] 快速入门 › 3 安装 SDK · L241</a><small>2026.12.21 11:02:34 · quick-start-007ee6441453</small><pre lang="zh-CN">&gt; 环境中安装 [Java](https://www.java.com/en/download/help/index_installing.html) 版本 1.8 或以上。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">Python 需要版本 3.8 或以上。 [1]
-Java 需要版本 1.8 或以上。 [2]</pre>
+        <div class="requirements"><span>&#10003; <span>Python installation requirements</span></span><span>&#10003; <span>Java installation requirements</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/quick-start?lang=zh">[1] Quick start &#8250; 3 Install the SDK &#183; L209</a><small>2026.12.21 11:02:34 &#183; quick-start-d675bfec6fe3</small><details><summary>Original passage</summary><pre lang="zh-CN">&gt; &#36816;&#34892;&#29615;&#22659;&#20013;&#38656;&#23433;&#35013; [Python](https://www.python.org/downloads/) &#29256;&#26412; 3.8 &#25110;&#20197;&#19978;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/quick-start?lang=zh">[2] Quick start &#8250; 3 Install the SDK &#183; L241</a><small>2026.12.21 11:02:34 &#183; quick-start-007ee6441453</small><details><summary>Original passage</summary><pre lang="zh-CN">&gt; &#29615;&#22659;&#20013;&#23433;&#35013; [Java](https://www.java.com/en/download/help/index_installing.html) &#29256;&#26412; 1.8 &#25110;&#20197;&#19978;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Use Python 3.8 or later and Java 1.8 or later.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">Python &#38656;&#35201;&#29256;&#26412; 3.8 &#25110;&#20197;&#19978;&#12290; [1]
+Java &#38656;&#35201;&#29256;&#26412; 1.8 &#25110;&#20197;&#19978;&#12290; [2]</pre></details>
         <small>Retrieved chunks &nbsp; quick-start-d675bfec6fe3 / quick-start-f8d97123b9bf / quick-start-007ee6441453</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T08</b>
-        <span class="question" lang="zh-CN">在 Windows 用 PowerShell 永久保存密钥时，User 和 Machine 两种范围各对谁有效，代码怎样写？</span>
+        <span class="question">In Windows PowerShell, who is affected by persistent User and Machine key settings, and how do I set each one?</span>
         <em class="issue">Revise</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>接入鉴权 · 2,431.8 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: refuse</span>
+          <span>Access and authentication &#183; 2,431.8 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">The commands do not establish which users or processes are affected. The scope definition was absent from the top three.</p>
-        <div class="requirements"><span>× <span lang="zh-CN">两种变量适用人群</span></span><span>✓ <span lang="zh-CN">PowerShell 持久化写法</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[1] 环境变量配置指南 › Windows 配置说明 › PowerShell › 永久配置 · L161</a><small>2026.11.24 16:23:16 · environment-variable-configuration-guide-2de1b6834cff</small><pre lang="zh-CN">[Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;User&quot;)</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[2] 环境变量配置指南 › Windows 配置说明 › PowerShell › 永久配置 · L164</a><small>2026.11.24 16:23:16 · environment-variable-configuration-guide-2de1b6834cff</small><pre lang="zh-CN">[Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;Machine&quot;)</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">User 范围对当前用户会话及该用户启动的进程有效，代码为 [Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;User&quot;)。 [1]
-Machine 范围对所有用户有效，代码为 [Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;Machine&quot;)。 [2]</pre><h3>After checks</h3><pre lang="zh-CN">## 无法确认
+        <div class="requirements"><span>&#215; <span>Who each variable scope affects</span></span><span>&#10003; <span>PowerShell syntax for persistent variables</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[1] Environment variable configuration &#8250; Windows setup &#8250; PowerShell &#8250; Persistent configuration &#183; L161</a><small>2026.11.24 16:23:16 &#183; environment-variable-configuration-guide-2de1b6834cff</small><details><summary>Original passage</summary><pre lang="zh-CN">[Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;User&quot;)</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">[2] Environment variable configuration &#8250; Windows setup &#8250; PowerShell &#8250; Persistent configuration &#183; L164</a><small>2026.11.24 16:23:16 &#183; environment-variable-configuration-guide-2de1b6834cff</small><details><summary>Original passage</summary><pre lang="zh-CN">[Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;Machine&quot;)</pre></details></div>
+        <h3>Draft translation</h3><pre>User covers the current user&#x27;s sessions and processes. Machine covers all users. Use [Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;User&quot;) or use &quot;Machine&quot; for the third argument.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">User &#33539;&#22260;&#23545;&#24403;&#21069;&#29992;&#25143;&#20250;&#35805;&#21450;&#35813;&#29992;&#25143;&#21551;&#21160;&#30340;&#36827;&#31243;&#26377;&#25928;&#65292;&#20195;&#30721;&#20026; [Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;User&quot;)&#12290; [1]
+Machine &#33539;&#22260;&#23545;&#25152;&#26377;&#29992;&#25143;&#26377;&#25928;&#65292;&#20195;&#30721;&#20026; [Environment]::SetEnvironmentVariable(&quot;ARK_API_KEY&quot;, &quot;your-ark-api-key-here&quot;, &quot;Machine&quot;)&#12290; [2]</pre></details><h3>After checks</h3><p>Refuse</p><details><summary>Original decision</summary><pre lang="zh-CN">## Unable to verify
 
-原文不足以可靠回答。配置命令本身不能证明生效范围。 请缩小问题范围或核对对应文档。</pre>
+&#21407;&#25991;&#19981;&#36275;&#20197;&#21487;&#38752;&#22238;&#31572;&#12290;&#37197;&#32622;&#21629;&#20196;&#26412;&#36523;&#19981;&#33021;&#35777;&#26126;&#29983;&#25928;&#33539;&#22260;&#12290; &#35831;&#32553;&#23567;&#38382;&#39064;&#33539;&#22260;&#25110;&#26680;&#23545;&#23545;&#24212;&#25991;&#26723;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; environment-variable-configuration-guide-2de1b6834cff / environment-variable-configuration-guide-f692e2a0d319 / environment-variable-configuration-guide-7028cfa69e16</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T09</b>
-        <span class="question" lang="zh-CN">Chat API 的 max_completion_tokens 会把思考部分算进去吗，还能同时传 max_tokens 吗？</span>
+        <span class="question">Does max_completion_tokens in Chat count reasoning tokens? Can I also send max_tokens?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 2,066.8 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Request parameters &#183; 2,066.8 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The citations cover the token budget and parameter exclusion. Default values add unnecessary detail.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">输出总长度与参数互斥规则</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] 对话(Chat) API › 请求参数 › Body 参数 › max_completion_tokens · L1095</a><small>2026.12.21 11:16:26 · chat-api-e34f605cd955</small><pre lang="zh-CN">控制模型输出的最大长度（包括模型回答和模型思维链内容长度，单位 token）。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] 对话(Chat) API › 请求参数 › Body 参数 › max_completion_tokens · L1103</a><small>2026.12.21 11:16:26 · chat-api-e34f605cd955</small><pre lang="zh-CN">* &gt; `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`：`max_completion_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 262144（256K）。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] 对话(Chat) API › 请求参数 › Body 参数 › max_completion_tokens · L1105</a><small>2026.12.21 11:16:26 · chat-api-e34f605cd955</small><pre lang="zh-CN">* &gt; `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型该参数默认值 131072（128K）。支持该参数的模型及使用说明见 [文档](https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking)。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[4] 对话(Chat) API › 请求参数 › Body 参数 › max_completion_tokens · L1099</a><small>2026.12.21 11:16:26 · chat-api-e34f605cd955</small><pre lang="zh-CN">不可与 `max_tokens` 参数同时设置。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[5] 对话(Chat) API › 请求参数 › Body 参数 › max_completion_tokens · L1093</a><small>2026.12.21 11:16:26 · chat-api-e34f605cd955</small><pre lang="zh-CN">**max_completion_tokens** `integer`  |  最大输出长度</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">是的，max_completion_tokens 会将模型思维链和回答内容的长度都计算在内。 [1][2][3]
-不能同时传 max_tokens 和 max_completion_tokens。 [4][5]</pre>
+        <div class="requirements"><span>&#10003; <span>Total output length and mutually exclusive parameters</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; max_completion_tokens &#183; L1095</a><small>2026.12.21 11:16:26 &#183; chat-api-e34f605cd955</small><details><summary>Original passage</summary><pre lang="zh-CN">&#25511;&#21046;&#27169;&#22411;&#36755;&#20986;&#30340;&#26368;&#22823;&#38271;&#24230;&#65288;&#21253;&#25324;&#27169;&#22411;&#22238;&#31572;&#21644;&#27169;&#22411;&#24605;&#32500;&#38142;&#20869;&#23481;&#38271;&#24230;&#65292;&#21333;&#20301; token&#65289;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; max_completion_tokens &#183; L1103</a><small>2026.12.21 11:16:26 &#183; chat-api-e34f605cd955</small><details><summary>Original passage</summary><pre lang="zh-CN">* &gt; `doubao-seed-2-2-turbo-261215`&#12289;`coze-2-2-turbo-261215`&#65306;`max_completion_tokens` &#25511;&#21046;&#27169;&#22411;&#22238;&#31572;&#21644;&#27169;&#22411;&#24605;&#32500;&#38142;&#20869;&#23481;&#38271;&#24230;&#65292;&#36229;&#20986;&#38271;&#24230;&#21518;&#19981;&#25253;&#38169;&#65292;&#40664;&#35748;&#21462;&#20540; 262144&#65288;256K&#65289;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; max_completion_tokens &#183; L1105</a><small>2026.12.21 11:16:26 &#183; chat-api-e34f605cd955</small><details><summary>Original passage</summary><pre lang="zh-CN">* &gt; `deepseek-v4-1-flash-261017`&#12289;`deepseek-v4-1-flash-261214`&#12289;`deepseek-v4-1-flash-260910`&#12289;`deepseek-v4-1-flash-economy-261017`&#12289;`deepseek-v4-1-flash-economy-261214` &#27169;&#22411;&#35813;&#21442;&#25968;&#40664;&#35748;&#20540; 131072&#65288;128K&#65289;&#12290;&#25903;&#25345;&#35813;&#21442;&#25968;&#30340;&#27169;&#22411;&#21450;&#20351;&#29992;&#35828;&#26126;&#35265; [&#25991;&#26723;](https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking)&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[4] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; max_completion_tokens &#183; L1099</a><small>2026.12.21 11:16:26 &#183; chat-api-e34f605cd955</small><details><summary>Original passage</summary><pre lang="zh-CN">&#19981;&#21487;&#19982; `max_tokens` &#21442;&#25968;&#21516;&#26102;&#35774;&#32622;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[5] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; max_completion_tokens &#183; L1093</a><small>2026.12.21 11:16:26 &#183; chat-api-e34f605cd955</small><details><summary>Original passage</summary><pre lang="zh-CN">**max_completion_tokens** `integer`  |  &#26368;&#22823;&#36755;&#20986;&#38271;&#24230;</pre></details></div>
+        <h3>Draft translation</h3><pre>Yes. max_completion_tokens includes reasoning and answer tokens. Do not set it together with max_tokens.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#26159;&#30340;&#65292;max_completion_tokens &#20250;&#23558;&#27169;&#22411;&#24605;&#32500;&#38142;&#21644;&#22238;&#31572;&#20869;&#23481;&#30340;&#38271;&#24230;&#37117;&#35745;&#31639;&#22312;&#20869;&#12290; [1][2][3]
+&#19981;&#33021;&#21516;&#26102;&#20256; max_tokens &#21644; max_completion_tokens&#12290; [4][5]</pre></details>
         <small>Retrieved chunks &nbsp; chat-api-e34f605cd955 / chat-api-9385969fc9c1 / chat-api-353762af08b1</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T10</b>
-        <span class="question" lang="zh-CN">我想让 Chat 一边生成一边返回，最后收到哪条 SSE 消息才算结束？</span>
+        <span class="question">Which final SSE message tells me that a streaming Chat response is complete?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 1,318.2 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Request parameters &#183; 1,318.2 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The stream termination marker is documented. The answer could also name stream=true.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">流式响应开关和结束标记</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] 对话(Chat) API › 请求参数 › Body 参数 › stream · L1273</a><small>2026.12.21 11:16:26 · chat-api-617b3bfed2a9</small><pre lang="zh-CN">**stream** `boolean` `默认值 false`  |  流式返回</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] 对话(Chat) API › 请求参数 › Body 参数 › stream · L1277</a><small>2026.12.21 11:16:26 · chat-api-617b3bfed2a9</small><pre lang="zh-CN">* `false`：模型生成完所有内容后一次性返回结果。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] 对话(Chat) API › 请求参数 › Body 参数 › stream · L1279</a><small>2026.12.21 11:16:26 · chat-api-617b3bfed2a9</small><pre lang="zh-CN">* `true`：按 SSE 协议逐块返回模型生成内容，并以一条 `data: [DONE]` 消息结束。当 `stream` 为 `true` 时，可设置 `stream_options` 参数以获取 token 用量统计信息。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">流式返回时，模型会逐块返回内容，并以一条 `data: [DONE]` 消息结束。 [1][2][3]</pre>
+        <div class="requirements"><span>&#10003; <span>Streaming switch and end marker</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; stream &#183; L1273</a><small>2026.12.21 11:16:26 &#183; chat-api-617b3bfed2a9</small><details><summary>Original passage</summary><pre lang="zh-CN">**stream** `boolean` `&#40664;&#35748;&#20540; false`  |  &#27969;&#24335;&#36820;&#22238;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; stream &#183; L1277</a><small>2026.12.21 11:16:26 &#183; chat-api-617b3bfed2a9</small><details><summary>Original passage</summary><pre lang="zh-CN">* `false`&#65306;&#27169;&#22411;&#29983;&#25104;&#23436;&#25152;&#26377;&#20869;&#23481;&#21518;&#19968;&#27425;&#24615;&#36820;&#22238;&#32467;&#26524;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; stream &#183; L1279</a><small>2026.12.21 11:16:26 &#183; chat-api-617b3bfed2a9</small><details><summary>Original passage</summary><pre lang="zh-CN">* `true`&#65306;&#25353; SSE &#21327;&#35758;&#36880;&#22359;&#36820;&#22238;&#27169;&#22411;&#29983;&#25104;&#20869;&#23481;&#65292;&#24182;&#20197;&#19968;&#26465; `data: [DONE]` &#28040;&#24687;&#32467;&#26463;&#12290;&#24403; `stream` &#20026; `true` &#26102;&#65292;&#21487;&#35774;&#32622; `stream_options` &#21442;&#25968;&#20197;&#33719;&#21462; token &#29992;&#37327;&#32479;&#35745;&#20449;&#24687;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Streaming returns chunks and ends with data: [DONE].</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#27969;&#24335;&#36820;&#22238;&#26102;&#65292;&#27169;&#22411;&#20250;&#36880;&#22359;&#36820;&#22238;&#20869;&#23481;&#65292;&#24182;&#20197;&#19968;&#26465; `data: [DONE]` &#28040;&#24687;&#32467;&#26463;&#12290; [1][2][3]</pre></details>
         <small>Retrieved chunks &nbsp; chat-api-617b3bfed2a9 / function-calling-99335009db8a / chat-api-e23a81a1385f</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T11</b>
-        <span class="question" lang="zh-CN">想知道每块流式结果发出时累计消耗了多少 token，应该打开哪个选项？</span>
+        <span class="question">Which option reports cumulative token usage with each streaming chunk?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 1,800.3 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Request parameters &#183; 1,800.3 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The flag and cumulative usage match. Line 1287 gives its full path.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">逐块累计用量字段</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] 对话(Chat) API › 请求参数 › Body 参数 › stream_options · L1285</a><small>2026.12.21 11:16:26 · chat-api-3155b634a25e</small><pre lang="zh-CN">**chunk_include_usage** `boolean` `默认值 false`  |  逐块用量信息</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] 对话(Chat) API › 请求参数 › Body 参数 › stream_options · L1289</a><small>2026.12.21 11:16:26 · chat-api-3155b634a25e</small><pre lang="zh-CN">模型流式输出时，输出的每个 chunk 中是否输出本次请求到此 chunk 输出时刻的累计 token 用量信息。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">设置 `chunk_include_usage` 为 `true` 可使每个 chunk 返回到该 chunk 时的累计 token 用量。 [1][2]</pre>
+        <div class="requirements"><span>&#10003; <span>Cumulative usage per chunk</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; stream_options &#183; L1285</a><small>2026.12.21 11:16:26 &#183; chat-api-3155b634a25e</small><details><summary>Original passage</summary><pre lang="zh-CN">**chunk_include_usage** `boolean` `&#40664;&#35748;&#20540; false`  |  &#36880;&#22359;&#29992;&#37327;&#20449;&#24687;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; stream_options &#183; L1289</a><small>2026.12.21 11:16:26 &#183; chat-api-3155b634a25e</small><details><summary>Original passage</summary><pre lang="zh-CN">&#27169;&#22411;&#27969;&#24335;&#36755;&#20986;&#26102;&#65292;&#36755;&#20986;&#30340;&#27599;&#20010; chunk &#20013;&#26159;&#21542;&#36755;&#20986;&#26412;&#27425;&#35831;&#27714;&#21040;&#27492; chunk &#36755;&#20986;&#26102;&#21051;&#30340;&#32047;&#35745; token &#29992;&#37327;&#20449;&#24687;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Set chunk_include_usage to true for cumulative token usage in each chunk.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35774;&#32622; `chunk_include_usage` &#20026; `true` &#21487;&#20351;&#27599;&#20010; chunk &#36820;&#22238;&#21040;&#35813; chunk &#26102;&#30340;&#32047;&#35745; token &#29992;&#37327;&#12290; [1][2]</pre></details>
         <small>Retrieved chunks &nbsp; chat-api-424b314dbe3f / chat-api-26d4ea50b8d5 / chat-api-3155b634a25e</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T12</b>
-        <span class="question" lang="zh-CN">Chat 输出太发散了，采样温度应该调高还是调低？能同时改核采样阈值吗？</span>
+        <span class="question">If Chat output varies too much, should I raise or lower the temperature? Can I adjust the nucleus sampling threshold too?</span>
         <em class="issue">Revise</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 3,466.9 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: refuse</span>
+          <span>Request parameters &#183; 3,466.9 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">The draft turns a recommendation into a prohibition. The final check blocks that claim.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">温度变化方向和联合调参建议</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] 对话(Chat) API › 请求参数 › Body 参数 › temperature · L1311</a><small>2026.12.21 11:16:26 · chat-api-739dca1d4cca</small><pre lang="zh-CN">控制了生成文本时对每个候选词的概率分布进行平滑的程度。当取值为 0 时模型仅考虑对数概率最大的一个 token。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] 对话(Chat) API › 请求参数 › Body 参数 › temperature · L1313</a><small>2026.12.21 11:16:26 · chat-api-739dca1d4cca</small><pre lang="zh-CN">较高的值（如 0.8）会使输出更加随机，而较低的值（如 0.2）会使输出更加集中确定。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] 对话(Chat) API › 请求参数 › Body 参数 › temperature · L1315</a><small>2026.12.21 11:16:26 · chat-api-739dca1d4cca</small><pre lang="zh-CN">通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[4] 对话(Chat) API › 请求参数 › Body 参数 › top_p · L1459</a><small>2026.12.21 11:16:26 · chat-api-b1e1b0c02f20</small><pre lang="zh-CN">通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[5] 对话(Chat) API › 请求参数 › Body 参数 › top_p · L1453</a><small>2026.12.21 11:16:26 · chat-api-b1e1b0c02f20</small><pre lang="zh-CN">**top_p** `number` `默认值 0.7`  |  核采样阈值</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[6] 对话(Chat) API › 请求参数 › Body 参数 › top_p · L1457</a><small>2026.12.21 11:16:26 · chat-api-b1e1b0c02f20</small><pre lang="zh-CN">当取值为 0 时模型仅考虑对数概率最大的一个 token。0.1 意味着只考虑概率质量最高的前 10% 的 token，取值越大生成的随机性越高，取值越低生成的确定性越高。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">调低温度（如0.2）会使输出更集中确定，减少发散；调高温度（如0.8）会增加随机性，导致输出更发散。 [1][2]
-不建议同时调整 temperature 和 top_p，应仅修改其中一个。 [3][4]
-不能同时改核采样阈值（top_p）和采样温度（temperature），两者应单独调整。 [5][6]</pre><h3>After checks</h3><pre lang="zh-CN">## 无法确认
+        <div class="requirements"><span>&#10003; <span>Temperature direction and recommendations for tuning sampling parameters together</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; temperature &#183; L1311</a><small>2026.12.21 11:16:26 &#183; chat-api-739dca1d4cca</small><details><summary>Original passage</summary><pre lang="zh-CN">&#25511;&#21046;&#20102;&#29983;&#25104;&#25991;&#26412;&#26102;&#23545;&#27599;&#20010;&#20505;&#36873;&#35789;&#30340;&#27010;&#29575;&#20998;&#24067;&#36827;&#34892;&#24179;&#28369;&#30340;&#31243;&#24230;&#12290;&#24403;&#21462;&#20540;&#20026; 0 &#26102;&#27169;&#22411;&#20165;&#32771;&#34385;&#23545;&#25968;&#27010;&#29575;&#26368;&#22823;&#30340;&#19968;&#20010; token&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; temperature &#183; L1313</a><small>2026.12.21 11:16:26 &#183; chat-api-739dca1d4cca</small><details><summary>Original passage</summary><pre lang="zh-CN">&#36739;&#39640;&#30340;&#20540;&#65288;&#22914; 0.8&#65289;&#20250;&#20351;&#36755;&#20986;&#26356;&#21152;&#38543;&#26426;&#65292;&#32780;&#36739;&#20302;&#30340;&#20540;&#65288;&#22914; 0.2&#65289;&#20250;&#20351;&#36755;&#20986;&#26356;&#21152;&#38598;&#20013;&#30830;&#23450;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; temperature &#183; L1315</a><small>2026.12.21 11:16:26 &#183; chat-api-739dca1d4cca</small><details><summary>Original passage</summary><pre lang="zh-CN">&#36890;&#24120;&#24314;&#35758;&#20165;&#35843;&#25972; `temperature` &#25110; `top_p` &#20854;&#20013;&#20043;&#19968;&#65292;&#19981;&#24314;&#35758;&#20004;&#32773;&#37117;&#20462;&#25913;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[4] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; top_p &#183; L1459</a><small>2026.12.21 11:16:26 &#183; chat-api-b1e1b0c02f20</small><details><summary>Original passage</summary><pre lang="zh-CN">&#36890;&#24120;&#24314;&#35758;&#20165;&#35843;&#25972; `temperature` &#25110; `top_p` &#20854;&#20013;&#20043;&#19968;&#65292;&#19981;&#24314;&#35758;&#20004;&#32773;&#37117;&#20462;&#25913;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[5] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; top_p &#183; L1453</a><small>2026.12.21 11:16:26 &#183; chat-api-b1e1b0c02f20</small><details><summary>Original passage</summary><pre lang="zh-CN">**top_p** `number` `&#40664;&#35748;&#20540; 0.7`  |  &#26680;&#37319;&#26679;&#38408;&#20540;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[6] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; top_p &#183; L1457</a><small>2026.12.21 11:16:26 &#183; chat-api-b1e1b0c02f20</small><details><summary>Original passage</summary><pre lang="zh-CN">&#24403;&#21462;&#20540;&#20026; 0 &#26102;&#27169;&#22411;&#20165;&#32771;&#34385;&#23545;&#25968;&#27010;&#29575;&#26368;&#22823;&#30340;&#19968;&#20010; token&#12290;0.1 &#24847;&#21619;&#30528;&#21482;&#32771;&#34385;&#27010;&#29575;&#36136;&#37327;&#26368;&#39640;&#30340;&#21069; 10% &#30340; token&#65292;&#21462;&#20540;&#36234;&#22823;&#29983;&#25104;&#30340;&#38543;&#26426;&#24615;&#36234;&#39640;&#65292;&#21462;&#20540;&#36234;&#20302;&#29983;&#25104;&#30340;&#30830;&#23450;&#24615;&#36234;&#39640;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Lower temperature (e.g. 0.2) focuses the output. Higher temperature (e.g. 0.8) makes it more random. Adjust one of temperature and top_p at a time. The draft also claims that changing both is prohibited.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35843;&#20302;&#28201;&#24230;&#65288;&#22914;0.2&#65289;&#20250;&#20351;&#36755;&#20986;&#26356;&#38598;&#20013;&#30830;&#23450;&#65292;&#20943;&#23569;&#21457;&#25955;&#65307;&#35843;&#39640;&#28201;&#24230;&#65288;&#22914;0.8&#65289;&#20250;&#22686;&#21152;&#38543;&#26426;&#24615;&#65292;&#23548;&#33268;&#36755;&#20986;&#26356;&#21457;&#25955;&#12290; [1][2]
+&#19981;&#24314;&#35758;&#21516;&#26102;&#35843;&#25972; temperature &#21644; top_p&#65292;&#24212;&#20165;&#20462;&#25913;&#20854;&#20013;&#19968;&#20010;&#12290; [3][4]
+&#19981;&#33021;&#21516;&#26102;&#25913;&#26680;&#37319;&#26679;&#38408;&#20540;&#65288;top_p&#65289;&#21644;&#37319;&#26679;&#28201;&#24230;&#65288;temperature&#65289;&#65292;&#20004;&#32773;&#24212;&#21333;&#29420;&#35843;&#25972;&#12290; [5][6]</pre></details><h3>After checks</h3><p>Refuse</p><details><summary>Original decision</summary><pre lang="zh-CN">## Unable to verify
 
-原文不足以可靠回答。所引内容没有明确禁止这一操作，不能把建议写成限制。 请缩小问题范围或核对对应文档。</pre>
+&#21407;&#25991;&#19981;&#36275;&#20197;&#21487;&#38752;&#22238;&#31572;&#12290;&#25152;&#24341;&#20869;&#23481;&#27809;&#26377;&#26126;&#30830;&#31105;&#27490;&#36825;&#19968;&#25805;&#20316;&#65292;&#19981;&#33021;&#25226;&#24314;&#35758;&#20889;&#25104;&#38480;&#21046;&#12290; &#35831;&#32553;&#23567;&#38382;&#39064;&#33539;&#22260;&#25110;&#26680;&#23545;&#23545;&#24212;&#25991;&#26723;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; chat-api-739dca1d4cca / chat-api-b1e1b0c02f20 / traffic-burst-handling-best-practices-e08df13f3184</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T13</b>
-        <span class="question" lang="zh-CN">对支持深度思考开关的模型，Chat 请求里怎样显式关闭思考，让它直接回答？</span>
+        <span class="question">How do I explicitly disable reasoning in a Chat request for a model that supports the setting?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 1,169.8 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Request parameters &#183; 1,169.8 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">Both the field and value appear in the cited section.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">thinking 的禁用枚举</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] 对话(Chat) API › 请求参数 › Body 参数 › thinking · L1327</a><small>2026.12.21 11:16:26 · chat-api-80fb908a0c61</small><pre lang="zh-CN">**thinking** `object`  |  深度思考开关</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] 对话(Chat) API › 请求参数 › Body 参数 › thinking · L1343</a><small>2026.12.21 11:16:26 · chat-api-80fb908a0c61</small><pre lang="zh-CN">* `disabled`：关闭思考模式，模型直接回答问题，不进行思考。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] 对话(Chat) API › 请求参数 › Body 参数 › thinking · L1337</a><small>2026.12.21 11:16:26 · chat-api-80fb908a0c61</small><pre lang="zh-CN">`thinking.type`</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">设置 thinking.type 为 disabled 可关闭思考模式，模型直接回答问题。 [1][2][3]</pre>
+        <div class="requirements"><span>&#10003; <span>Value that disables thinking</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; thinking &#183; L1327</a><small>2026.12.21 11:16:26 &#183; chat-api-80fb908a0c61</small><details><summary>Original passage</summary><pre lang="zh-CN">**thinking** `object`  |  &#28145;&#24230;&#24605;&#32771;&#24320;&#20851;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; thinking &#183; L1343</a><small>2026.12.21 11:16:26 &#183; chat-api-80fb908a0c61</small><details><summary>Original passage</summary><pre lang="zh-CN">* `disabled`&#65306;&#20851;&#38381;&#24605;&#32771;&#27169;&#24335;&#65292;&#27169;&#22411;&#30452;&#25509;&#22238;&#31572;&#38382;&#39064;&#65292;&#19981;&#36827;&#34892;&#24605;&#32771;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; thinking &#183; L1337</a><small>2026.12.21 11:16:26 &#183; chat-api-80fb908a0c61</small><details><summary>Original passage</summary><pre lang="zh-CN">`thinking.type`</pre></details></div>
+        <h3>Draft translation</h3><pre>Set thinking.type to disabled for a direct answer without reasoning mode.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35774;&#32622; thinking.type &#20026; disabled &#21487;&#20851;&#38381;&#24605;&#32771;&#27169;&#24335;&#65292;&#27169;&#22411;&#30452;&#25509;&#22238;&#31572;&#38382;&#39064;&#12290; [1][2][3]</pre></details>
         <small>Retrieved chunks &nbsp; chat-api-80fb908a0c61 / chat-api-8117861220c2 / text-generation-0dd8d02f4165</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T14</b>
-        <span class="question" lang="zh-CN">Chat 联网搜索要传大概位置，country 在哪个嵌套字段里？国家代码用几位？</span>
+        <span class="question">For approximate location in Chat web search, where is country nested and how long is the country code?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 1,594.0 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Request parameters &#183; 1,594.0 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The field path and two-letter format are both present.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">国家字段路径和编码格式</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] 对话(Chat) API › 请求参数 › Body 参数 › web_search_options · L1509</a><small>2026.12.21 11:16:26 · chat-api-23d45422fd4e</small><pre lang="zh-CN">`web_search_options.user_location.approximate`</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] 对话(Chat) API › 请求参数 › Body 参数 › web_search_options · L1521</a><small>2026.12.21 11:16:26 · chat-api-23d45422fd4e</small><pre lang="zh-CN">`web_search_options.user_location.approximate.country`</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] 对话(Chat) API › 请求参数 › Body 参数 › web_search_options · L1523</a><small>2026.12.21 11:16:26 · chat-api-23d45422fd4e</small><pre lang="zh-CN">用户所在国家的两位 ISO 代码。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">web_search_options.user_location.approximate.country 是国家字段，值为两位 ISO 代码。 [1][2][3]</pre>
+        <div class="requirements"><span>&#10003; <span>Country field path and code format</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[1] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; web_search_options &#183; L1509</a><small>2026.12.21 11:16:26 &#183; chat-api-23d45422fd4e</small><details><summary>Original passage</summary><pre lang="zh-CN">`web_search_options.user_location.approximate`</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[2] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; web_search_options &#183; L1521</a><small>2026.12.21 11:16:26 &#183; chat-api-23d45422fd4e</small><details><summary>Original passage</summary><pre lang="zh-CN">`web_search_options.user_location.approximate.country`</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[3] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; web_search_options &#183; L1523</a><small>2026.12.21 11:16:26 &#183; chat-api-23d45422fd4e</small><details><summary>Original passage</summary><pre lang="zh-CN">&#29992;&#25143;&#25152;&#22312;&#22269;&#23478;&#30340;&#20004;&#20301; ISO &#20195;&#30721;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>web_search_options.user_location.approximate.country takes a two-letter ISO country code.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">web_search_options.user_location.approximate.country &#26159;&#22269;&#23478;&#23383;&#27573;&#65292;&#20540;&#20026;&#20004;&#20301; ISO &#20195;&#30721;&#12290; [1][2][3]</pre></details>
         <small>Retrieved chunks &nbsp; chat-api-23d45422fd4e / chat-api-f18746bf54a0 / chat-api-cd139a4fe0e4</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T15</b>
-        <span class="question" lang="zh-CN">Chat 请求里想拿每个位置的候选词概率，top_logprobs 依赖什么开关？另一个 logit_bias 管什么？</span>
+        <span class="question">Which setting does top_logprobs require to return token probabilities at each position, and what does logit_bias control?</span>
         <em class="issue">Abstained</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 4,822.6 ms</span>
-          <span>Draft: refuse &nbsp; → &nbsp; Final: refuse</span>
+          <span>Request parameters &#183; 4,822.6 ms</span>
+          <span>Draft: refuse &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">Only one required field was retrieved. Validation failed on retry.</p>
-        <div class="requirements"><span>× <span lang="zh-CN">返回候选数量的前提</span></span><span>× <span lang="zh-CN">指定词元的偏差</span></span></div>
+        <div class="requirements"><span>&#215; <span>Prerequisite for returning candidate counts</span></span><span>&#215; <span>Bias for specific tokens</span></span></div>
         
-        <h3>Draft</h3><pre lang="zh-CN">未能核实回答与引文的对应关系。请进一步限定文档或参数。</pre>
+        <h3>Draft translation</h3><pre>The answer could not be verified against the citations. Specify the document or parameter more precisely.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#26410;&#33021;&#26680;&#23454;&#22238;&#31572;&#19982;&#24341;&#25991;&#30340;&#23545;&#24212;&#20851;&#31995;&#12290;&#35831;&#36827;&#19968;&#27493;&#38480;&#23450;&#25991;&#26723;&#25110;&#21442;&#25968;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; chat-api-04abda692477 / chat-api-5568eac3cb4a / chat-api-6bdfde6ccc4b</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T16</b>
-        <span class="question" lang="zh-CN">写 Chat 解析器时，非流式的正文路径和流式增量正文的路径分别是什么？</span>
+        <span class="question">What are the response paths for non-streaming text and streaming text deltas in Chat?</span>
         <em class="issue">Abstained</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>请求参数 · 4,960.2 ms</span>
-          <span>Draft: refuse &nbsp; → &nbsp; Final: refuse</span>
+          <span>Request parameters &#183; 4,960.2 ms</span>
+          <span>Draft: refuse &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">Both response paths fell outside the top three. The draft also failed validation.</p>
-        <div class="requirements"><span>× <span lang="zh-CN">非流式的 choices.message.content</span></span><span>× <span lang="zh-CN">流式的 choices.delta.content</span></span></div>
+        <div class="requirements"><span>&#215; <span>Non-streaming choices.message.content</span></span><span>&#215; <span>Streaming choices.delta.content</span></span></div>
         
-        <h3>Draft</h3><pre lang="zh-CN">未能核实回答与引文的对应关系。请进一步限定文档或参数。</pre>
+        <h3>Draft translation</h3><pre>The answer could not be verified against the citations. Specify the document or parameter more precisely.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#26410;&#33021;&#26680;&#23454;&#22238;&#31572;&#19982;&#24341;&#25991;&#30340;&#23545;&#24212;&#20851;&#31995;&#12290;&#35831;&#36827;&#19968;&#27493;&#38480;&#23450;&#25991;&#26723;&#25110;&#21442;&#25968;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-99335009db8a / text-generation-48ca6c2d42a9 / chat-api-04abda692477</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T17</b>
-        <span class="question" lang="zh-CN">推理时只加了张图就收到 OutofContextError，为什么纯文本原本没超长？</span>
+        <span class="question">Why did adding just one image trigger OutofContextError when the text alone fit?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 1,432.3 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Troubleshooting &#183; 1,432.3 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The error table counts image and text tokens together.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">图片编码与文本共同计入限制</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] 错误码 › 推理错误码 · L54</a><small>2026.12.18 18:03:27 · error-codes-598ca9523568</small><pre lang="zh-CN">|400 |BadRequest |OutofContextError |Total tokens of image and text exceed max message tokens. |当请求中包含图片时，文本和图片编码后的总 token 数超过了模型上下文长度限制 |</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">当请求中包含图片时，文本和图片编码后的总 token 数超过了模型上下文长度限制。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Encoded images and text both count toward the limit</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] Error codes &#8250; Inference error codes &#183; L54</a><small>2026.12.18 18:03:27 &#183; error-codes-598ca9523568</small><details><summary>Original passage</summary><pre lang="zh-CN">|400 |BadRequest |OutofContextError |Total tokens of image and text exceed max message tokens. |&#24403;&#35831;&#27714;&#20013;&#21253;&#21547;&#22270;&#29255;&#26102;&#65292;&#25991;&#26412;&#21644;&#22270;&#29255;&#32534;&#30721;&#21518;&#30340;&#24635; token &#25968;&#36229;&#36807;&#20102;&#27169;&#22411;&#19978;&#19979;&#25991;&#38271;&#24230;&#38480;&#21046; |</pre></details></div>
+        <h3>Draft translation</h3><pre>The combined text and image tokens exceed the model&#x27;s context limit.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#24403;&#35831;&#27714;&#20013;&#21253;&#21547;&#22270;&#29255;&#26102;&#65292;&#25991;&#26412;&#21644;&#22270;&#29255;&#32534;&#30721;&#21518;&#30340;&#24635; token &#25968;&#36229;&#36807;&#20102;&#27169;&#22411;&#19978;&#19979;&#25991;&#38271;&#24230;&#38480;&#21046;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; error-codes-598ca9523568 / text-generation-3b38d0bfa30e / error-codes-ddeb4d8677f3</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T18</b>
-        <span class="question" lang="zh-CN">生成接口的日志有 499 RequestCanceled，为什么客户端可能连错误响应都收不到？</span>
+        <span class="question">Why might a client receive no error response even though the generation API logged 499 RequestCanceled?</span>
         <em class="issue">Revise</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 1,620.5 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: refuse</span>
+          <span>Troubleshooting &#183; 1,620.5 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">The sources do not establish a fixed order for cancellation and disconnection.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">推理请求取消后的连接状态</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] 错误码 › 推理错误码 · L110</a><small>2026.12.18 18:03:27 · error-codes-bc450ef11570</small><pre lang="zh-CN">|499 |&quot;&quot; |RequestCanceled |The request is canceled before response. Request id: {id}. |调用方取消请求或连接关闭。连接已关闭时，调用方通常收不到完整响应体。 |</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[2] 错误码 › Managed Agent 错误码 › HTTP 阶段错误码 · L217</a><small>2026.12.18 18:03:27 · error-codes-d0fa2bebe36e</small><pre lang="zh-CN">|499 |ClientClosedRequest |RequestCanceled |The request is canceled before response. |服务端在返回响应前请求已被客户端取消，通常由客户端主动断开或超时导致。 |</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">请求被取消前连接已关闭，调用方通常收不到完整响应体。 [1]
-服务端在返回响应前请求已被客户端主动断开或超时导致，连接中断后响应无法送达。 [2]</pre><h3>After checks</h3><pre lang="zh-CN">## 无法确认
+        <div class="requirements"><span>&#10003; <span>Connection state after an inference request is canceled</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] Error codes &#8250; Inference error codes &#183; L110</a><small>2026.12.18 18:03:27 &#183; error-codes-bc450ef11570</small><details><summary>Original passage</summary><pre lang="zh-CN">|499 |&quot;&quot; |RequestCanceled |The request is canceled before response. Request id: {id}. |&#35843;&#29992;&#26041;&#21462;&#28040;&#35831;&#27714;&#25110;&#36830;&#25509;&#20851;&#38381;&#12290;&#36830;&#25509;&#24050;&#20851;&#38381;&#26102;&#65292;&#35843;&#29992;&#26041;&#36890;&#24120;&#25910;&#19981;&#21040;&#23436;&#25972;&#21709;&#24212;&#20307;&#12290; |</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[2] Error codes &#8250; Managed Agent error codes &#8250; HTTP error codes &#183; L217</a><small>2026.12.18 18:03:27 &#183; error-codes-d0fa2bebe36e</small><details><summary>Original passage</summary><pre lang="zh-CN">|499 |ClientClosedRequest |RequestCanceled |The request is canceled before response. |&#26381;&#21153;&#31471;&#22312;&#36820;&#22238;&#21709;&#24212;&#21069;&#35831;&#27714;&#24050;&#34987;&#23458;&#25143;&#31471;&#21462;&#28040;&#65292;&#36890;&#24120;&#30001;&#23458;&#25143;&#31471;&#20027;&#21160;&#26029;&#24320;&#25110;&#36229;&#26102;&#23548;&#33268;&#12290; |</pre></details></div>
+        <h3>Draft translation</h3><pre>The connection closed before cancellation, so the caller usually misses the full response. A client disconnect or timeout before the server responds prevents delivery.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35831;&#27714;&#34987;&#21462;&#28040;&#21069;&#36830;&#25509;&#24050;&#20851;&#38381;&#65292;&#35843;&#29992;&#26041;&#36890;&#24120;&#25910;&#19981;&#21040;&#23436;&#25972;&#21709;&#24212;&#20307;&#12290; [1]
+&#26381;&#21153;&#31471;&#22312;&#36820;&#22238;&#21709;&#24212;&#21069;&#35831;&#27714;&#24050;&#34987;&#23458;&#25143;&#31471;&#20027;&#21160;&#26029;&#24320;&#25110;&#36229;&#26102;&#23548;&#33268;&#65292;&#36830;&#25509;&#20013;&#26029;&#21518;&#21709;&#24212;&#26080;&#27861;&#36865;&#36798;&#12290; [2]</pre></details><h3>After checks</h3><p>Refuse</p><details><summary>Original decision</summary><pre lang="zh-CN">## Unable to verify
 
-原文不足以可靠回答。原文没有明确这一事件的先后顺序。 请缩小问题范围或核对对应文档。</pre>
+&#21407;&#25991;&#19981;&#36275;&#20197;&#21487;&#38752;&#22238;&#31572;&#12290;&#21407;&#25991;&#27809;&#26377;&#26126;&#30830;&#36825;&#19968;&#20107;&#20214;&#30340;&#20808;&#21518;&#39034;&#24207;&#12290; &#35831;&#32553;&#23567;&#38382;&#39064;&#33539;&#22260;&#25110;&#26680;&#23545;&#23545;&#24212;&#25991;&#26723;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; error-codes-bc450ef11570 / error-codes-d0fa2bebe36e / error-codes-e52d69c5e693</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T19</b>
-        <span class="question" lang="zh-CN">托管 Agent 回 SessionBusy，前一个回合没跑完，除了等还能发什么事件？</span>
+        <span class="question">A managed agent reports SessionBusy while the previous turn is still running. Which event can I send instead of waiting?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 1,028.9 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Troubleshooting &#183; 1,028.9 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The error row names the interrupt event.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">在途回合可被中断</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] 错误码 › Managed Agent 错误码 › HTTP 阶段错误码 · L196</a><small>2026.12.18 18:03:27 · error-codes-ee4ec462c250</small><pre lang="zh-CN">|409 |Conflict |SessionBusy |The session is currently busy with another in\-flight request. Please retry after the current request finishes or send a user.interrupt first. |同一 session 上已有 in\-flight 回合正在执行。请等待其结束，或先向该 session 发送 `user.interrupt` 中断当前回合后再重试。 |</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">user.interrupt 事件可发送以中断当前正在执行的回合。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>An active turn can be interrupted</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] Error codes &#8250; Managed Agent error codes &#8250; HTTP error codes &#183; L196</a><small>2026.12.18 18:03:27 &#183; error-codes-ee4ec462c250</small><details><summary>Original passage</summary><pre lang="zh-CN">|409 |Conflict |SessionBusy |The session is currently busy with another in\-flight request. Please retry after the current request finishes or send a user.interrupt first. |&#21516;&#19968; session &#19978;&#24050;&#26377; in\-flight &#22238;&#21512;&#27491;&#22312;&#25191;&#34892;&#12290;&#35831;&#31561;&#24453;&#20854;&#32467;&#26463;&#65292;&#25110;&#20808;&#21521;&#35813; session &#21457;&#36865; `user.interrupt` &#20013;&#26029;&#24403;&#21069;&#22238;&#21512;&#21518;&#20877;&#37325;&#35797;&#12290; |</pre></details></div>
+        <h3>Draft translation</h3><pre>Send user.interrupt to stop the current turn.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">user.interrupt &#20107;&#20214;&#21487;&#21457;&#36865;&#20197;&#20013;&#26029;&#24403;&#21069;&#27491;&#22312;&#25191;&#34892;&#30340;&#22238;&#21512;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; error-codes-ee4ec462c250 / error-codes-f8be368c0691 / error-codes-8953f0397643</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T20</b>
-        <span class="question" lang="zh-CN">方舟推理 429 显示 RequestBurstTooFast，重试时应该怎样调整流量？</span>
+        <span class="question">How should I adjust traffic when retrying an Ark inference request after 429 RequestBurstTooFast?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 1,119.8 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Troubleshooting &#183; 1,119.8 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">Both sources recommend increasing traffic gradually. The header adds little.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">触发突增保护后的处理</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">[1] 突发流量处理最佳实践 › 平台处理策略 · L71</a><small>2026.12.21 11:10:57 · traffic-burst-handling-best-practices-3755e6a9f104</small><pre lang="zh-CN">|状态码 |错误类型 |错误码 |错误信息 |含义 |</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">[2] 突发流量处理最佳实践 › 平台处理策略 · L74</a><small>2026.12.21 11:10:57 · traffic-burst-handling-best-practices-3755e6a9f104</small><pre lang="zh-CN">|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |请求量激增触发系统保护，请放缓流量提升速度，逐步增加请求量后再尝试&lt;br&gt;&lt;br&gt;&gt; **说明**&lt;br&gt;&lt;br&gt;&lt;br&gt;&gt; 调用 `Doubao-Seed-2.0`及之后版本模型触发突增流量限制时，返回此错误码。&lt;br&gt; |</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[3] 错误码 › 推理错误码 · L103</a><small>2026.12.18 18:03:27 · error-codes-93466eecd8ec</small><pre lang="zh-CN">|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |请求量激增触发系统保护，请放缓流量提升速度，逐步增加请求量后再尝试&lt;br&gt;&lt;br&gt;&gt; **说明**&lt;br&gt;&lt;br&gt;&lt;br&gt;&gt; 调用 `doubao-seed-2.0`及之后版本模型触发突增流量限制时，返回此错误码，可参考 [突发流量处理最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/traffic-burst-handling-best-practices) 处理。&lt;br&gt; |</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">缓慢放缓流量提升速度，逐步增加请求量后再尝试。 [1][2][3]</pre>
+        <div class="requirements"><span>&#10003; <span>Responding to traffic burst protection</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">[1] Best practices for handling traffic bursts &#8250; Platform strategies &#183; L71</a><small>2026.12.21 11:10:57 &#183; traffic-burst-handling-best-practices-3755e6a9f104</small><details><summary>Original passage</summary><pre lang="zh-CN">|&#29366;&#24577;&#30721; |&#38169;&#35823;&#31867;&#22411; |&#38169;&#35823;&#30721; |&#38169;&#35823;&#20449;&#24687; |&#21547;&#20041; |</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">[2] Best practices for handling traffic bursts &#8250; Platform strategies &#183; L74</a><small>2026.12.21 11:10:57 &#183; traffic-burst-handling-best-practices-3755e6a9f104</small><details><summary>Original passage</summary><pre lang="zh-CN">|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |&#35831;&#27714;&#37327;&#28608;&#22686;&#35302;&#21457;&#31995;&#32479;&#20445;&#25252;&#65292;&#35831;&#25918;&#32531;&#27969;&#37327;&#25552;&#21319;&#36895;&#24230;&#65292;&#36880;&#27493;&#22686;&#21152;&#35831;&#27714;&#37327;&#21518;&#20877;&#23581;&#35797;&lt;br&gt;&lt;br&gt;&gt; **&#35828;&#26126;**&lt;br&gt;&lt;br&gt;&lt;br&gt;&gt; &#35843;&#29992; `Doubao-Seed-2.0`&#21450;&#20043;&#21518;&#29256;&#26412;&#27169;&#22411;&#35302;&#21457;&#31361;&#22686;&#27969;&#37327;&#38480;&#21046;&#26102;&#65292;&#36820;&#22238;&#27492;&#38169;&#35823;&#30721;&#12290;&lt;br&gt; |</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[3] Error codes &#8250; Inference error codes &#183; L103</a><small>2026.12.18 18:03:27 &#183; error-codes-93466eecd8ec</small><details><summary>Original passage</summary><pre lang="zh-CN">|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |&#35831;&#27714;&#37327;&#28608;&#22686;&#35302;&#21457;&#31995;&#32479;&#20445;&#25252;&#65292;&#35831;&#25918;&#32531;&#27969;&#37327;&#25552;&#21319;&#36895;&#24230;&#65292;&#36880;&#27493;&#22686;&#21152;&#35831;&#27714;&#37327;&#21518;&#20877;&#23581;&#35797;&lt;br&gt;&lt;br&gt;&gt; **&#35828;&#26126;**&lt;br&gt;&lt;br&gt;&lt;br&gt;&gt; &#35843;&#29992; `doubao-seed-2.0`&#21450;&#20043;&#21518;&#29256;&#26412;&#27169;&#22411;&#35302;&#21457;&#31361;&#22686;&#27969;&#37327;&#38480;&#21046;&#26102;&#65292;&#36820;&#22238;&#27492;&#38169;&#35823;&#30721;&#65292;&#21487;&#21442;&#32771; [&#31361;&#21457;&#27969;&#37327;&#22788;&#29702;&#26368;&#20339;&#23454;&#36341;](https://ark.volcengine.com/region:cn-beijing/docs/traffic-burst-handling-best-practices) &#22788;&#29702;&#12290;&lt;br&gt; |</pre></details></div>
+        <h3>Draft translation</h3><pre>Increase traffic more gradually and try again.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#32531;&#24930;&#25918;&#32531;&#27969;&#37327;&#25552;&#21319;&#36895;&#24230;&#65292;&#36880;&#27493;&#22686;&#21152;&#35831;&#27714;&#37327;&#21518;&#20877;&#23581;&#35797;&#12290; [1][2][3]</pre></details>
         <small>Retrieved chunks &nbsp; traffic-burst-handling-best-practices-3755e6a9f104 / error-codes-93466eecd8ec / traffic-burst-handling-best-practices-f76e0df593ba</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T21</b>
-        <span class="question" lang="zh-CN">Agent 侧遇到 WorkspaceFileChanged，能沿用刚才的文件读取位置继续写吗？</span>
+        <span class="question">After WorkspaceFileChanged in an agent, can I keep writing at the previous file offset?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 1,402.8 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Troubleshooting &#183; 1,402.8 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The cited row requires a fresh read after the file changes.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">文件变化后从头重读</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] 错误码 › Managed Agent 错误码 › HTTP 阶段错误码 · L203</a><small>2026.12.18 18:03:27 · error-codes-22c25f0c193a</small><pre lang="zh-CN">|409 |Conflict |WorkspaceFileChanged |The workspace file has changed. Read it again from the beginning. |工作区文件已变化。请从头重新读取文件后再操作。 |</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">不能沿用刚才的文件读取位置继续写。工作区文件已变化，需从头重新读取文件。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Reading a changed file again from the start</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] Error codes &#8250; Managed Agent error codes &#8250; HTTP error codes &#183; L203</a><small>2026.12.18 18:03:27 &#183; error-codes-22c25f0c193a</small><details><summary>Original passage</summary><pre lang="zh-CN">|409 |Conflict |WorkspaceFileChanged |The workspace file has changed. Read it again from the beginning. |&#24037;&#20316;&#21306;&#25991;&#20214;&#24050;&#21464;&#21270;&#12290;&#35831;&#20174;&#22836;&#37325;&#26032;&#35835;&#21462;&#25991;&#20214;&#21518;&#20877;&#25805;&#20316;&#12290; |</pre></details></div>
+        <h3>Draft translation</h3><pre>The workspace file has changed. Read it again from the beginning before writing.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#19981;&#33021;&#27839;&#29992;&#21018;&#25165;&#30340;&#25991;&#20214;&#35835;&#21462;&#20301;&#32622;&#32487;&#32493;&#20889;&#12290;&#24037;&#20316;&#21306;&#25991;&#20214;&#24050;&#21464;&#21270;&#65292;&#38656;&#20174;&#22836;&#37325;&#26032;&#35835;&#21462;&#25991;&#20214;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; error-codes-22c25f0c193a / text-generation-07aaa99d2406 / chat-api-946ac7e3af48</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T22</b>
-        <span class="question" lang="zh-CN">RPM 和 TPM 都没触顶，为什么 default 在线推理仍可能被并发数限制？</span>
+        <span class="question">Why can the default online inference tier hit a concurrency limit while both RPM and TPM are below their caps?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 1,609.6 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Troubleshooting &#183; 1,609.6 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The passage describes three independent limits on default traffic.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">各限流指标独立校验</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">[1] 突发流量处理最佳实践 › 什么是限流 › 限流类型 · L43</a><small>2026.12.21 11:10:57 · traffic-burst-handling-best-practices-5ed4964aedf7</small><pre lang="zh-CN">&gt; 同一主账号下，单个模型的 **并发请求数** 与 **RPM**、**TPM** 是相互独立的限流指标。对于在线推理的 `default` 流量，平台会分别校验 RPM、TPM 和并发请求数。任一指标超过限制时，请求都会被拒绝。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">同一主账号下，单个模型的并发请求数与RPM、TPM是相互独立的限流指标，任一指标超过限制时请求都会被拒绝。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Each rate limit is checked independently</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">[1] Best practices for handling traffic bursts &#8250; Understanding rate limits &#8250; Types of rate limits &#183; L43</a><small>2026.12.21 11:10:57 &#183; traffic-burst-handling-best-practices-5ed4964aedf7</small><details><summary>Original passage</summary><pre lang="zh-CN">&gt; &#21516;&#19968;&#20027;&#36134;&#21495;&#19979;&#65292;&#21333;&#20010;&#27169;&#22411;&#30340; **&#24182;&#21457;&#35831;&#27714;&#25968;** &#19982; **RPM**&#12289;**TPM** &#26159;&#30456;&#20114;&#29420;&#31435;&#30340;&#38480;&#27969;&#25351;&#26631;&#12290;&#23545;&#20110;&#22312;&#32447;&#25512;&#29702;&#30340; `default` &#27969;&#37327;&#65292;&#24179;&#21488;&#20250;&#20998;&#21035;&#26657;&#39564; RPM&#12289;TPM &#21644;&#24182;&#21457;&#35831;&#27714;&#25968;&#12290;&#20219;&#19968;&#25351;&#26631;&#36229;&#36807;&#38480;&#21046;&#26102;&#65292;&#35831;&#27714;&#37117;&#20250;&#34987;&#25298;&#32477;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Concurrency, RPM and TPM are independent per-model limits under the same primary account. Exceeding any one can cause rejection.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#21516;&#19968;&#20027;&#36134;&#21495;&#19979;&#65292;&#21333;&#20010;&#27169;&#22411;&#30340;&#24182;&#21457;&#35831;&#27714;&#25968;&#19982;RPM&#12289;TPM&#26159;&#30456;&#20114;&#29420;&#31435;&#30340;&#38480;&#27969;&#25351;&#26631;&#65292;&#20219;&#19968;&#25351;&#26631;&#36229;&#36807;&#38480;&#21046;&#26102;&#35831;&#27714;&#37117;&#20250;&#34987;&#25298;&#32477;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; traffic-burst-handling-best-practices-5ed4964aedf7 / traffic-burst-handling-best-practices-3056561bd5ac / chat-api-d9d253d9c747</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T23</b>
-        <span class="question" lang="zh-CN">两个 429 都叫 SetLimitExceeded，一个说模型暂停，另一个说接入点暂停，分别到哪里改上限？</span>
+        <span class="question">Two 429 SetLimitExceeded errors mention a paused model and a paused endpoint. Where do I change each limit?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 2,891.4 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Troubleshooting &#183; 2,891.4 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The two rows identify distinct controls for models and endpoints.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">模型上限入口</span></span><span>✓ <span lang="zh-CN">接入点上限入口</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] 错误码 › 推理错误码 · L104</a><small>2026.12.18 18:03:27 · error-codes-8ce3f14d6580</small><pre lang="zh-CN">|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set usage limit for the [%s] model, and the model service has been paused. To continue using this model, please visit the Model Activation page to adjust or close the &quot;Safe Experience Mode&quot;.&lt;br&gt;&lt;br&gt;Request ID: {id}. |当前账号 %s 对 %s 模型已达到设置的模型用量上限值，如需继续调用，请前往火山方舟控制台开通管理页修改模型用量上限值或关闭安心体验模式。 |</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[2] 错误码 › 推理错误码 · L105</a><small>2026.12.18 18:03:27 · error-codes-5483e50caf0a</small><pre lang="zh-CN">|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set usage limit for the [%s] endpoint, and the endpoint service has been paused. To continue using this endpoint, please visit the endpoint detail page to adjust or close the endpoint usage limit.&lt;br&gt;&lt;br&gt;Request ID: {id}. |当前账号 %s 对 %s 接入点已达到设置的接入点用量上限值，如需继续调用，请前往火山方舟控制台接入点详情页修改接入点用量上限值或关闭接入点用量上限。 |</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">当前账号 %s 对 %s 模型已达到设置的模型用量上限值，如需继续调用，请前往火山方舟控制台开通管理页修改模型用量上限值或关闭安心体验模式。 [1]
-当前账号 %s 对 %s 接入点已达到设置的接入点用量上限值，如需继续调用，请前往火山方舟控制台接入点详情页修改接入点用量上限值或关闭接入点用量上限。 [2]</pre>
+        <div class="requirements"><span>&#10003; <span>Where to change model limits</span></span><span>&#10003; <span>Where to change endpoint limits</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] Error codes &#8250; Inference error codes &#183; L104</a><small>2026.12.18 18:03:27 &#183; error-codes-8ce3f14d6580</small><details><summary>Original passage</summary><pre lang="zh-CN">|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set usage limit for the [%s] model, and the model service has been paused. To continue using this model, please visit the Model Activation page to adjust or close the &quot;Safe Experience Mode&quot;.&lt;br&gt;&lt;br&gt;Request ID: {id}. |&#24403;&#21069;&#36134;&#21495; %s &#23545; %s &#27169;&#22411;&#24050;&#36798;&#21040;&#35774;&#32622;&#30340;&#27169;&#22411;&#29992;&#37327;&#19978;&#38480;&#20540;&#65292;&#22914;&#38656;&#32487;&#32493;&#35843;&#29992;&#65292;&#35831;&#21069;&#24448;&#28779;&#23665;&#26041;&#33311;&#25511;&#21046;&#21488;&#24320;&#36890;&#31649;&#29702;&#39029;&#20462;&#25913;&#27169;&#22411;&#29992;&#37327;&#19978;&#38480;&#20540;&#25110;&#20851;&#38381;&#23433;&#24515;&#20307;&#39564;&#27169;&#24335;&#12290; |</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[2] Error codes &#8250; Inference error codes &#183; L105</a><small>2026.12.18 18:03:27 &#183; error-codes-5483e50caf0a</small><details><summary>Original passage</summary><pre lang="zh-CN">|429 |TooManyRequests |SetLimitExceeded |Your account [%s] has reached the set usage limit for the [%s] endpoint, and the endpoint service has been paused. To continue using this endpoint, please visit the endpoint detail page to adjust or close the endpoint usage limit.&lt;br&gt;&lt;br&gt;Request ID: {id}. |&#24403;&#21069;&#36134;&#21495; %s &#23545; %s &#25509;&#20837;&#28857;&#24050;&#36798;&#21040;&#35774;&#32622;&#30340;&#25509;&#20837;&#28857;&#29992;&#37327;&#19978;&#38480;&#20540;&#65292;&#22914;&#38656;&#32487;&#32493;&#35843;&#29992;&#65292;&#35831;&#21069;&#24448;&#28779;&#23665;&#26041;&#33311;&#25511;&#21046;&#21488;&#25509;&#20837;&#28857;&#35814;&#24773;&#39029;&#20462;&#25913;&#25509;&#20837;&#28857;&#29992;&#37327;&#19978;&#38480;&#20540;&#25110;&#20851;&#38381;&#25509;&#20837;&#28857;&#29992;&#37327;&#19978;&#38480;&#12290; |</pre></details></div>
+        <h3>Draft translation</h3><pre>The model or endpoint usage cap has been reached. Change the model limit or turn off the protected trial mode under model activation. Adjust or disable endpoint limits in the endpoint details.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#24403;&#21069;&#36134;&#21495; %s &#23545; %s &#27169;&#22411;&#24050;&#36798;&#21040;&#35774;&#32622;&#30340;&#27169;&#22411;&#29992;&#37327;&#19978;&#38480;&#20540;&#65292;&#22914;&#38656;&#32487;&#32493;&#35843;&#29992;&#65292;&#35831;&#21069;&#24448;&#28779;&#23665;&#26041;&#33311;&#25511;&#21046;&#21488;&#24320;&#36890;&#31649;&#29702;&#39029;&#20462;&#25913;&#27169;&#22411;&#29992;&#37327;&#19978;&#38480;&#20540;&#25110;&#20851;&#38381;&#23433;&#24515;&#20307;&#39564;&#27169;&#24335;&#12290; [1]
+&#24403;&#21069;&#36134;&#21495; %s &#23545; %s &#25509;&#20837;&#28857;&#24050;&#36798;&#21040;&#35774;&#32622;&#30340;&#25509;&#20837;&#28857;&#29992;&#37327;&#19978;&#38480;&#20540;&#65292;&#22914;&#38656;&#32487;&#32493;&#35843;&#29992;&#65292;&#35831;&#21069;&#24448;&#28779;&#23665;&#26041;&#33311;&#25511;&#21046;&#21488;&#25509;&#20837;&#28857;&#35814;&#24773;&#39029;&#20462;&#25913;&#25509;&#20837;&#28857;&#29992;&#37327;&#19978;&#38480;&#20540;&#25110;&#20851;&#38381;&#25509;&#20837;&#28857;&#29992;&#37327;&#19978;&#38480;&#12290; [2]</pre></details>
         <small>Retrieved chunks &nbsp; error-codes-8ce3f14d6580 / error-codes-5483e50caf0a / error-codes-c8b08191c37b</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T24</b>
-        <span class="question" lang="zh-CN">从 GitHub 导入 Agent 时，TarballTooLarge 和 TarballLikelyTooLarge 各自对应多大的限制？</span>
+        <span class="question">What size limits do TarballTooLarge and TarballLikelyTooLarge refer to when importing an agent from GitHub?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>错误排查 · 1,326.2 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Troubleshooting &#183; 1,326.2 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The two limits are correctly associated with snapshots and repositories.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">快照超限</span></span><span>✓ <span lang="zh-CN">仓库超限</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] 错误码 › Managed Agent 错误码 › HTTP 阶段错误码 · L167</a><small>2026.12.18 18:03:27 · error-codes-d658755c5f20</small><pre lang="zh-CN">|400 |BadRequest |TarballTooLarge |Repository snapshot exceeds the 30 MB limit. |仓库快照超过 30 MB 上限。请精简仓库内容后重试。 |</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[2] 错误码 › Managed Agent 错误码 › HTTP 阶段错误码 · L168</a><small>2026.12.18 18:03:27 · error-codes-40759a736738</small><pre lang="zh-CN">|400 |BadRequest |TarballLikelyTooLarge |Repository is too large (over 60 MB) to import. |仓库超过 60 MB，无法导入。请精简仓库内容后重试。 |</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">30 MB限制：仓库快照超过30 MB上限。 [1]
-60 MB限制：仓库超过60 MB，无法导入。 [2]</pre>
+        <div class="requirements"><span>&#10003; <span>Snapshot size exceeded</span></span><span>&#10003; <span>Repository size exceeded</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[1] Error codes &#8250; Managed Agent error codes &#8250; HTTP error codes &#183; L167</a><small>2026.12.18 18:03:27 &#183; error-codes-d658755c5f20</small><details><summary>Original passage</summary><pre lang="zh-CN">|400 |BadRequest |TarballTooLarge |Repository snapshot exceeds the 30 MB limit. |&#20179;&#24211;&#24555;&#29031;&#36229;&#36807; 30 MB &#19978;&#38480;&#12290;&#35831;&#31934;&#31616;&#20179;&#24211;&#20869;&#23481;&#21518;&#37325;&#35797;&#12290; |</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/error-codes?lang=zh">[2] Error codes &#8250; Managed Agent error codes &#8250; HTTP error codes &#183; L168</a><small>2026.12.18 18:03:27 &#183; error-codes-40759a736738</small><details><summary>Original passage</summary><pre lang="zh-CN">|400 |BadRequest |TarballLikelyTooLarge |Repository is too large (over 60 MB) to import. |&#20179;&#24211;&#36229;&#36807; 60 MB&#65292;&#26080;&#27861;&#23548;&#20837;&#12290;&#35831;&#31934;&#31616;&#20179;&#24211;&#20869;&#23481;&#21518;&#37325;&#35797;&#12290; |</pre></details></div>
+        <h3>Draft translation</h3><pre>The snapshot exceeds the 30 MB limit. Repositories over 60 MB cannot be imported.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">30 MB&#38480;&#21046;&#65306;&#20179;&#24211;&#24555;&#29031;&#36229;&#36807;30 MB&#19978;&#38480;&#12290; [1]
+60 MB&#38480;&#21046;&#65306;&#20179;&#24211;&#36229;&#36807;60 MB&#65292;&#26080;&#27861;&#23548;&#20837;&#12290; [2]</pre></details>
         <small>Retrieved chunks &nbsp; error-codes-40759a736738 / error-codes-d658755c5f20 / error-codes-2fe5c9e53674</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T25</b>
-        <span class="question" lang="zh-CN">模型同一轮既写了回复又要求调工具。应该先展示文字结束，还是继续处理请求？</span>
+        <span class="question">The model returned both a reply and a tool request in one turn. Should I display the text and stop or continue handling the request?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 1,559.1 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Function calling &#183; 1,559.1 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">Text in the same turn cannot establish successful tool execution.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">有文本时仍需处理工具调用</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 高级功能配置 › 多轮函数调用 › 上下文维护 · L1310</a><small>2026.12.21 11:15:40 · function-calling-cf111fee2fa6</small><pre lang="zh-CN">触发函数调用的一轮中，模型可以在 `tool_calls` 之前输出 `content`，也可以不输出文本。同一轮的 `content` 不依赖尚未执行的工具结果，不能作为工具成功的证据，也不能仅因收到文本就提前结束。工具返回 message 后，模型才能据此继续规划、执行后续指令或总结。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">同一轮的 content 不依赖尚未执行的工具结果，不能作为工具成功的证据，也不能仅因收到文本就提前结束。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Tool calls still require handling when text is present</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Advanced features &#8250; Multi-turn function calls &#8250; Maintaining context &#183; L1310</a><small>2026.12.21 11:15:40 &#183; function-calling-cf111fee2fa6</small><details><summary>Original passage</summary><pre lang="zh-CN">&#35302;&#21457;&#20989;&#25968;&#35843;&#29992;&#30340;&#19968;&#36718;&#20013;&#65292;&#27169;&#22411;&#21487;&#20197;&#22312; `tool_calls` &#20043;&#21069;&#36755;&#20986; `content`&#65292;&#20063;&#21487;&#20197;&#19981;&#36755;&#20986;&#25991;&#26412;&#12290;&#21516;&#19968;&#36718;&#30340; `content` &#19981;&#20381;&#36182;&#23578;&#26410;&#25191;&#34892;&#30340;&#24037;&#20855;&#32467;&#26524;&#65292;&#19981;&#33021;&#20316;&#20026;&#24037;&#20855;&#25104;&#21151;&#30340;&#35777;&#25454;&#65292;&#20063;&#19981;&#33021;&#20165;&#22240;&#25910;&#21040;&#25991;&#26412;&#23601;&#25552;&#21069;&#32467;&#26463;&#12290;&#24037;&#20855;&#36820;&#22238; message &#21518;&#65292;&#27169;&#22411;&#25165;&#33021;&#25454;&#27492;&#32487;&#32493;&#35268;&#21010;&#12289;&#25191;&#34892;&#21518;&#32493;&#25351;&#20196;&#25110;&#24635;&#32467;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Content in the same turn is independent of pending tools. It cannot prove success or justify stopping early.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#21516;&#19968;&#36718;&#30340; content &#19981;&#20381;&#36182;&#23578;&#26410;&#25191;&#34892;&#30340;&#24037;&#20855;&#32467;&#26524;&#65292;&#19981;&#33021;&#20316;&#20026;&#24037;&#20855;&#25104;&#21151;&#30340;&#35777;&#25454;&#65292;&#20063;&#19981;&#33021;&#20165;&#22240;&#25910;&#21040;&#25991;&#26412;&#23601;&#25552;&#21069;&#32467;&#26463;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-cf111fee2fa6 / function-calling-08461ecfbecd / function-calling-ba67db4e4720</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T26</b>
-        <span class="question" lang="zh-CN">流式的函数参数分了好几个包，靠什么区分并拼接不同调用？什么时候才能解析执行？</span>
+        <span class="question">How do I group and assemble streamed function arguments across packets, and when can I parse and run them?</span>
         <em class="issue">Revise</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 2,094.2 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Function calling &#183; 2,094.2 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The second claim needs the timing condition in line 1229, already cited for the first claim. The post-check adds this reference.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">按 index 拼接并等完整输出</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 高级功能配置 › 流式输出 · L1225</a><small>2026.12.21 11:15:40 · function-calling-99335009db8a</small><pre lang="zh-CN">流式输出让应用在完整响应生成前逐步收到模型文本与工具调用信息，适合需要持续展示回复或调用进度的交互界面。它只是改变接收响应的方式，不意味着可以提前执行尚未收齐参数的工具。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function Calling （函数调用） › 高级功能配置 › 流式输出 · L1229</a><small>2026.12.21 11:15:40 · function-calling-99335009db8a</small><pre lang="zh-CN">在 Chat API 请求中设置 `stream: true` 后，`delta.tool_calls` 分批返回工具信息。按 `index` 分别累积每个调用的名称与 `arguments` 片段，保留调用 ID；收到完整输出后再解析 JSON、校验并执行工具。不要逐片段解析或执行，也不要重复追加首个片段。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function Calling （函数调用） › 工作原理 · L44</a><small>2026.12.21 11:15:40 · function-calling-b29c3d3f3650</small><pre lang="zh-CN">模型只返回工具名称与参数，本身不执行应用中的函数。应用负责校验参数和权限、执行函数或外部 API，再把结果回填给模型。模型根据结果回复用户，或选择下一步工具。例如，用户说“查北京天气，低于 10℃则打开暖气，否则不打开”，模型先选择天气工具，读取应用回填的温度后再决定是否请求打开暖气；实际开启动作仍由应用控制。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">通过 `delta.tool_calls` 中的 `index` 字段区分并拼接不同调用。 [1][2]
-只有在收到完整输出后，才解析 JSON、校验并执行工具。 [3]</pre><h3>After checks</h3><pre lang="zh-CN">## 依据
+        <div class="requirements"><span>&#10003; <span>Assemble by index and wait for complete output</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Advanced features &#8250; Streaming output &#183; L1225</a><small>2026.12.21 11:15:40 &#183; function-calling-99335009db8a</small><details><summary>Original passage</summary><pre lang="zh-CN">&#27969;&#24335;&#36755;&#20986;&#35753;&#24212;&#29992;&#22312;&#23436;&#25972;&#21709;&#24212;&#29983;&#25104;&#21069;&#36880;&#27493;&#25910;&#21040;&#27169;&#22411;&#25991;&#26412;&#19982;&#24037;&#20855;&#35843;&#29992;&#20449;&#24687;&#65292;&#36866;&#21512;&#38656;&#35201;&#25345;&#32493;&#23637;&#31034;&#22238;&#22797;&#25110;&#35843;&#29992;&#36827;&#24230;&#30340;&#20132;&#20114;&#30028;&#38754;&#12290;&#23427;&#21482;&#26159;&#25913;&#21464;&#25509;&#25910;&#21709;&#24212;&#30340;&#26041;&#24335;&#65292;&#19981;&#24847;&#21619;&#30528;&#21487;&#20197;&#25552;&#21069;&#25191;&#34892;&#23578;&#26410;&#25910;&#40784;&#21442;&#25968;&#30340;&#24037;&#20855;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function calling &#8250; Advanced features &#8250; Streaming output &#183; L1229</a><small>2026.12.21 11:15:40 &#183; function-calling-99335009db8a</small><details><summary>Original passage</summary><pre lang="zh-CN">&#22312; Chat API &#35831;&#27714;&#20013;&#35774;&#32622; `stream: true` &#21518;&#65292;`delta.tool_calls` &#20998;&#25209;&#36820;&#22238;&#24037;&#20855;&#20449;&#24687;&#12290;&#25353; `index` &#20998;&#21035;&#32047;&#31215;&#27599;&#20010;&#35843;&#29992;&#30340;&#21517;&#31216;&#19982; `arguments` &#29255;&#27573;&#65292;&#20445;&#30041;&#35843;&#29992; ID&#65307;&#25910;&#21040;&#23436;&#25972;&#36755;&#20986;&#21518;&#20877;&#35299;&#26512; JSON&#12289;&#26657;&#39564;&#24182;&#25191;&#34892;&#24037;&#20855;&#12290;&#19981;&#35201;&#36880;&#29255;&#27573;&#35299;&#26512;&#25110;&#25191;&#34892;&#65292;&#20063;&#19981;&#35201;&#37325;&#22797;&#36861;&#21152;&#39318;&#20010;&#29255;&#27573;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function calling &#8250; How it works &#183; L44</a><small>2026.12.21 11:15:40 &#183; function-calling-b29c3d3f3650</small><details><summary>Original passage</summary><pre lang="zh-CN">&#27169;&#22411;&#21482;&#36820;&#22238;&#24037;&#20855;&#21517;&#31216;&#19982;&#21442;&#25968;&#65292;&#26412;&#36523;&#19981;&#25191;&#34892;&#24212;&#29992;&#20013;&#30340;&#20989;&#25968;&#12290;&#24212;&#29992;&#36127;&#36131;&#26657;&#39564;&#21442;&#25968;&#21644;&#26435;&#38480;&#12289;&#25191;&#34892;&#20989;&#25968;&#25110;&#22806;&#37096; API&#65292;&#20877;&#25226;&#32467;&#26524;&#22238;&#22635;&#32473;&#27169;&#22411;&#12290;&#27169;&#22411;&#26681;&#25454;&#32467;&#26524;&#22238;&#22797;&#29992;&#25143;&#65292;&#25110;&#36873;&#25321;&#19979;&#19968;&#27493;&#24037;&#20855;&#12290;&#20363;&#22914;&#65292;&#29992;&#25143;&#35828;&#8220;&#26597;&#21271;&#20140;&#22825;&#27668;&#65292;&#20302;&#20110; 10&#8451;&#21017;&#25171;&#24320;&#26262;&#27668;&#65292;&#21542;&#21017;&#19981;&#25171;&#24320;&#8221;&#65292;&#27169;&#22411;&#20808;&#36873;&#25321;&#22825;&#27668;&#24037;&#20855;&#65292;&#35835;&#21462;&#24212;&#29992;&#22238;&#22635;&#30340;&#28201;&#24230;&#21518;&#20877;&#20915;&#23450;&#26159;&#21542;&#35831;&#27714;&#25171;&#24320;&#26262;&#27668;&#65307;&#23454;&#38469;&#24320;&#21551;&#21160;&#20316;&#20173;&#30001;&#24212;&#29992;&#25511;&#21046;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Join streamed delta.tool_calls fragments by index. Parse, validate and execute only after the output is complete.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#36890;&#36807; `delta.tool_calls` &#20013;&#30340; `index` &#23383;&#27573;&#21306;&#20998;&#24182;&#25340;&#25509;&#19981;&#21516;&#35843;&#29992;&#12290; [1][2]
+&#21482;&#26377;&#22312;&#25910;&#21040;&#23436;&#25972;&#36755;&#20986;&#21518;&#65292;&#25165;&#35299;&#26512; JSON&#12289;&#26657;&#39564;&#24182;&#25191;&#34892;&#24037;&#20855;&#12290; [3]</pre></details><h3>After checks</h3><p>Answer</p><details><summary>Original decision</summary><pre lang="zh-CN">## Evidence
 
-[1] [Function Calling （函数调用） → 高级功能配置 → 流式输出](https://docs.volcengine.com/docs/ark/function-calling?lang=zh) · 快照第 1225 行 · 2026.12.21 11:15:40
+[1] [Function Calling &#65288;&#20989;&#25968;&#35843;&#29992;&#65289; &#8594; Advanced features &#8594; &#27969;&#24335;&#36755;&#20986;](https://docs.volcengine.com/docs/ark/function-calling?lang=zh) &#183; Snapshot line 1225 &#183; 2026.12.21 11:15:40
 
-    流式输出让应用在完整响应生成前逐步收到模型文本与工具调用信息，适合需要持续展示回复或调用进度的交互界面。它只是改变接收响应的方式，不意味着可以提前执行尚未收齐参数的工具。
+    &#27969;&#24335;&#36755;&#20986;&#35753;&#24212;&#29992;&#22312;&#23436;&#25972;&#21709;&#24212;&#29983;&#25104;&#21069;&#36880;&#27493;&#25910;&#21040;&#27169;&#22411;&#25991;&#26412;&#19982;&#24037;&#20855;&#35843;&#29992;&#20449;&#24687;&#65292;&#36866;&#21512;&#38656;&#35201;&#25345;&#32493;&#23637;&#31034;&#22238;&#22797;&#25110;&#35843;&#29992;&#36827;&#24230;&#30340;&#20132;&#20114;&#30028;&#38754;&#12290;&#23427;&#21482;&#26159;&#25913;&#21464;&#25509;&#25910;&#21709;&#24212;&#30340;&#26041;&#24335;&#65292;&#19981;&#24847;&#21619;&#30528;&#21487;&#20197;&#25552;&#21069;&#25191;&#34892;&#23578;&#26410;&#25910;&#40784;&#21442;&#25968;&#30340;&#24037;&#20855;&#12290;
 
-[2] [Function Calling （函数调用） → 高级功能配置 → 流式输出](https://docs.volcengine.com/docs/ark/function-calling?lang=zh) · 快照第 1229 行 · 2026.12.21 11:15:40
+[2] [Function Calling &#65288;&#20989;&#25968;&#35843;&#29992;&#65289; &#8594; Advanced features &#8594; &#27969;&#24335;&#36755;&#20986;](https://docs.volcengine.com/docs/ark/function-calling?lang=zh) &#183; Snapshot line 1229 &#183; 2026.12.21 11:15:40
 
-    在 Chat API 请求中设置 `stream: true` 后，`delta.tool_calls` 分批返回工具信息。按 `index` 分别累积每个调用的名称与 `arguments` 片段，保留调用 ID；收到完整输出后再解析 JSON、校验并执行工具。不要逐片段解析或执行，也不要重复追加首个片段。
+    &#22312; Chat API &#35831;&#27714;&#20013;&#35774;&#32622; `stream: true` &#21518;&#65292;`delta.tool_calls` &#20998;&#25209;&#36820;&#22238;&#24037;&#20855;&#20449;&#24687;&#12290;&#25353; `index` &#20998;&#21035;&#32047;&#31215;&#27599;&#20010;&#35843;&#29992;&#30340;&#21517;&#31216;&#19982; `arguments` &#29255;&#27573;&#65292;&#20445;&#30041;&#35843;&#29992; ID&#65307;&#25910;&#21040;&#23436;&#25972;&#36755;&#20986;&#21518;&#20877;&#35299;&#26512; JSON&#12289;&#26657;&#39564;&#24182;&#25191;&#34892;&#24037;&#20855;&#12290;&#19981;&#35201;&#36880;&#29255;&#27573;&#35299;&#26512;&#25110;&#25191;&#34892;&#65292;&#20063;&#19981;&#35201;&#37325;&#22797;&#36861;&#21152;&#39318;&#20010;&#29255;&#27573;&#12290;
 
-[3] [Function Calling （函数调用） → 工作原理](https://docs.volcengine.com/docs/ark/function-calling?lang=zh) · 快照第 44 行 · 2026.12.21 11:15:40
+[3] [Function Calling &#65288;&#20989;&#25968;&#35843;&#29992;&#65289; &#8594; &#24037;&#20316;&#21407;&#29702;](https://docs.volcengine.com/docs/ark/function-calling?lang=zh) &#183; Snapshot line 44 &#183; 2026.12.21 11:15:40
 
-    模型只返回工具名称与参数，本身不执行应用中的函数。应用负责校验参数和权限、执行函数或外部 API，再把结果回填给模型。模型根据结果回复用户，或选择下一步工具。例如，用户说“查北京天气，低于 10℃则打开暖气，否则不打开”，模型先选择天气工具，读取应用回填的温度后再决定是否请求打开暖气；实际开启动作仍由应用控制。
+    &#27169;&#22411;&#21482;&#36820;&#22238;&#24037;&#20855;&#21517;&#31216;&#19982;&#21442;&#25968;&#65292;&#26412;&#36523;&#19981;&#25191;&#34892;&#24212;&#29992;&#20013;&#30340;&#20989;&#25968;&#12290;&#24212;&#29992;&#36127;&#36131;&#26657;&#39564;&#21442;&#25968;&#21644;&#26435;&#38480;&#12289;&#25191;&#34892;&#20989;&#25968;&#25110;&#22806;&#37096; API&#65292;&#20877;&#25226;&#32467;&#26524;&#22238;&#22635;&#32473;&#27169;&#22411;&#12290;&#27169;&#22411;&#26681;&#25454;&#32467;&#26524;&#22238;&#22797;&#29992;&#25143;&#65292;&#25110;&#36873;&#25321;&#19979;&#19968;&#27493;&#24037;&#20855;&#12290;&#20363;&#22914;&#65292;&#29992;&#25143;&#35828;&#8220;&#26597;&#21271;&#20140;&#22825;&#27668;&#65292;&#20302;&#20110; 10&#8451;&#21017;&#25171;&#24320;&#26262;&#27668;&#65292;&#21542;&#21017;&#19981;&#25171;&#24320;&#8221;&#65292;&#27169;&#22411;&#20808;&#36873;&#25321;&#22825;&#27668;&#24037;&#20855;&#65292;&#35835;&#21462;&#24212;&#29992;&#22238;&#22635;&#30340;&#28201;&#24230;&#21518;&#20877;&#20915;&#23450;&#26159;&#21542;&#35831;&#27714;&#25171;&#24320;&#26262;&#27668;&#65307;&#23454;&#38469;&#24320;&#21551;&#21160;&#20316;&#20173;&#30001;&#24212;&#29992;&#25511;&#21046;&#12290;
 
-## 结论
+## Answer
 
-- 通过 `delta.tool_calls` 中的 `index` 字段区分并拼接不同调用。 [1][2]
-- 只有在收到完整输出后，才解析 JSON、校验并执行工具。 [3][2]
+- &#36890;&#36807; `delta.tool_calls` &#20013;&#30340; `index` &#23383;&#27573;&#21306;&#20998;&#24182;&#25340;&#25509;&#19981;&#21516;&#35843;&#29992;&#12290; [1][2]
+- &#21482;&#26377;&#22312;&#25910;&#21040;&#23436;&#25972;&#36755;&#20986;&#21518;&#65292;&#25165;&#35299;&#26512; JSON&#12289;&#26657;&#39564;&#24182;&#25191;&#34892;&#24037;&#20855;&#12290; [3][2]
 
-## 相关文档
+## Related documents
 
-[Function Calling （函数调用）](https://docs.volcengine.com/docs/ark/function-calling?lang=zh)
+[Function Calling &#65288;&#20989;&#25968;&#35843;&#29992;&#65289;](https://docs.volcengine.com/docs/ark/function-calling?lang=zh)
 
-## 适用范围
+## Scope
 
-仅限所引快照中的以下章节。其他接口、版本和账号状态需另行核实。
+Applies to the sections listed below in this snapshot. Check other APIs, versions and account states separately.
 
-- Function Calling （函数调用） → 高级功能配置 → 流式输出
-- Function Calling （函数调用） → 工作原理</pre>
+- Function Calling &#65288;&#20989;&#25968;&#35843;&#29992;&#65289; &#8594; Advanced features &#8594; &#27969;&#24335;&#36755;&#20986;
+- Function Calling &#65288;&#20989;&#25968;&#35843;&#29992;&#65289; &#8594; How it works</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-99335009db8a / function-calling-b29c3d3f3650 / function-calling-833909186c89</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T27</b>
-        <span class="question" lang="zh-CN">一个会修改状态的工具收到重复调用 ID，可是两次参数不同，能套用第一次的结果吗？</span>
+        <span class="question">A state-changing tool received a duplicate call ID with different arguments. Can I reuse the first result?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 1,089.2 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Function calling &#183; 1,089.2 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The same call ID with different arguments cannot reuse the old result.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">同一调用编号下参数冲突时的处理</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 高级功能配置 › 多轮函数调用 › 循环停止 · L1330</a><small>2026.12.21 11:15:40 · function-calling-ba67db4e4720</small><pre lang="zh-CN">* **重复调用**：对会产生动作的工具，缓存已处理调用 ID 的结果，避免相同 ID 重复执行；同一 ID 对应不同参数时应停止，不能直接复用旧结果。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">不能套用第一次的结果。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Handling conflicting arguments for the same call ID</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Advanced features &#8250; Multi-turn function calls &#8250; Stopping the loop &#183; L1330</a><small>2026.12.21 11:15:40 &#183; function-calling-ba67db4e4720</small><details><summary>Original passage</summary><pre lang="zh-CN">* **&#37325;&#22797;&#35843;&#29992;**&#65306;&#23545;&#20250;&#20135;&#29983;&#21160;&#20316;&#30340;&#24037;&#20855;&#65292;&#32531;&#23384;&#24050;&#22788;&#29702;&#35843;&#29992; ID &#30340;&#32467;&#26524;&#65292;&#36991;&#20813;&#30456;&#21516; ID &#37325;&#22797;&#25191;&#34892;&#65307;&#21516;&#19968; ID &#23545;&#24212;&#19981;&#21516;&#21442;&#25968;&#26102;&#24212;&#20572;&#27490;&#65292;&#19981;&#33021;&#30452;&#25509;&#22797;&#29992;&#26087;&#32467;&#26524;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>The first result cannot be reused.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#19981;&#33021;&#22871;&#29992;&#31532;&#19968;&#27425;&#30340;&#32467;&#26524;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-ba67db4e4720 / function-calling-cf111fee2fa6 / function-calling-08461ecfbecd</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T28</b>
-        <span class="question" lang="zh-CN">把工具请求的 arguments 用 json-repair 修完语法就能执行吗？还要检查什么？</span>
+        <span class="question">After fixing the syntax of tool arguments with json-repair, what else must I check before execution?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 2,635.5 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Function calling &#183; 2,635.5 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The source requires schema, type and business checks after parsing.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">修复后还需结构与业务校验</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 最佳实践 › JSON 容错 · L2019</a><small>2026.12.21 11:15:40 · function-calling-b1d7a69bc805</small><pre lang="zh-CN">先尝试标准 JSON 解析。轻微格式错误可用 `json-repair` 尝试修复，但修复后仍需检查 Schema、类型与业务条件；不得将缺失参数或业务含义不明的内容“修复”为可执行请求。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function Calling （函数调用） › 最佳实践 › JSON 容错 · L2025</a><small>2026.12.21 11:15:40 · function-calling-b1d7a69bc805</small><pre lang="zh-CN">repaired_arguments = json_repair.loads(invalid_json)</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function Calling （函数调用） › 最佳实践 › JSON 容错 · L2028</a><small>2026.12.21 11:15:40 · function-calling-b1d7a69bc805</small><pre lang="zh-CN">JSON 解析错误、字段缺失和工具执行错误应分别记录，便于判断问题来自模型参数还是外部服务。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[4] Function Calling （函数调用） › 常见问题 › 为什么工具参数存在幻觉？ · L2074</a><small>2026.12.21 11:15:40 · function-calling-d26f95dfa20a</small><pre lang="zh-CN">模型可能猜测缺失值、混淆参数，或将本应分步调用的过程写成嵌套表达式，例如把城市参数写成 `get_location()`。这种表达式不是工具执行结果，应用不得执行。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[5] Function Calling （函数调用） › 常见问题 › 为什么工具参数存在幻觉？ · L2076</a><small>2026.12.21 11:15:40 · function-calling-d26f95dfa20a</small><pre lang="zh-CN">在工具描述和系统提示词中清晰说明参数的格式、取值范围与依赖顺序：“先调用定位工具，拿到城市后再查询天气。”应用同时校验 JSON Schema 与业务范围；缺少必需信息时先澄清。提示词调优后仍有参数提取问题时，可在确认模型支持后评估监督微调（SFT），具体方法见 [效果评测与优化](https://docs.volcengine.com/docs/82379/1262342#evaluation)。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">仅修复语法不能保证可执行，修复后仍需检查Schema、类型与业务条件。 [1][2]
-需分别记录JSON解析错误、字段缺失和工具执行错误以定位问题源。 [3]
-不能执行模型生成的嵌套表达式或猜测参数，如`get_location()`。 [4]
-必须校验JSON Schema与业务范围，缺失信息需先澄清。 [5]</pre>
+        <div class="requirements"><span>&#10003; <span>Structural and business validation after syntax repair</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Best practices &#8250; Recovering malformed JSON &#183; L2019</a><small>2026.12.21 11:15:40 &#183; function-calling-b1d7a69bc805</small><details><summary>Original passage</summary><pre lang="zh-CN">&#20808;&#23581;&#35797;&#26631;&#20934; JSON &#35299;&#26512;&#12290;&#36731;&#24494;&#26684;&#24335;&#38169;&#35823;&#21487;&#29992; `json-repair` &#23581;&#35797;&#20462;&#22797;&#65292;&#20294;&#20462;&#22797;&#21518;&#20173;&#38656;&#26816;&#26597; Schema&#12289;&#31867;&#22411;&#19982;&#19994;&#21153;&#26465;&#20214;&#65307;&#19981;&#24471;&#23558;&#32570;&#22833;&#21442;&#25968;&#25110;&#19994;&#21153;&#21547;&#20041;&#19981;&#26126;&#30340;&#20869;&#23481;&#8220;&#20462;&#22797;&#8221;&#20026;&#21487;&#25191;&#34892;&#35831;&#27714;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function calling &#8250; Best practices &#8250; Recovering malformed JSON &#183; L2025</a><small>2026.12.21 11:15:40 &#183; function-calling-b1d7a69bc805</small><details><summary>Original passage</summary><pre lang="zh-CN">repaired_arguments = json_repair.loads(invalid_json)</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function calling &#8250; Best practices &#8250; Recovering malformed JSON &#183; L2028</a><small>2026.12.21 11:15:40 &#183; function-calling-b1d7a69bc805</small><details><summary>Original passage</summary><pre lang="zh-CN">JSON &#35299;&#26512;&#38169;&#35823;&#12289;&#23383;&#27573;&#32570;&#22833;&#21644;&#24037;&#20855;&#25191;&#34892;&#38169;&#35823;&#24212;&#20998;&#21035;&#35760;&#24405;&#65292;&#20415;&#20110;&#21028;&#26029;&#38382;&#39064;&#26469;&#33258;&#27169;&#22411;&#21442;&#25968;&#36824;&#26159;&#22806;&#37096;&#26381;&#21153;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[4] Function calling &#8250; Frequently asked questions &#8250; Why do models invent tool arguments? &#183; L2074</a><small>2026.12.21 11:15:40 &#183; function-calling-d26f95dfa20a</small><details><summary>Original passage</summary><pre lang="zh-CN">&#27169;&#22411;&#21487;&#33021;&#29468;&#27979;&#32570;&#22833;&#20540;&#12289;&#28151;&#28102;&#21442;&#25968;&#65292;&#25110;&#23558;&#26412;&#24212;&#20998;&#27493;&#35843;&#29992;&#30340;&#36807;&#31243;&#20889;&#25104;&#23884;&#22871;&#34920;&#36798;&#24335;&#65292;&#20363;&#22914;&#25226;&#22478;&#24066;&#21442;&#25968;&#20889;&#25104; `get_location()`&#12290;&#36825;&#31181;&#34920;&#36798;&#24335;&#19981;&#26159;&#24037;&#20855;&#25191;&#34892;&#32467;&#26524;&#65292;&#24212;&#29992;&#19981;&#24471;&#25191;&#34892;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[5] Function calling &#8250; Frequently asked questions &#8250; Why do models invent tool arguments? &#183; L2076</a><small>2026.12.21 11:15:40 &#183; function-calling-d26f95dfa20a</small><details><summary>Original passage</summary><pre lang="zh-CN">&#22312;&#24037;&#20855;&#25551;&#36848;&#21644;&#31995;&#32479;&#25552;&#31034;&#35789;&#20013;&#28165;&#26224;&#35828;&#26126;&#21442;&#25968;&#30340;&#26684;&#24335;&#12289;&#21462;&#20540;&#33539;&#22260;&#19982;&#20381;&#36182;&#39034;&#24207;&#65306;&#8220;&#20808;&#35843;&#29992;&#23450;&#20301;&#24037;&#20855;&#65292;&#25343;&#21040;&#22478;&#24066;&#21518;&#20877;&#26597;&#35810;&#22825;&#27668;&#12290;&#8221;&#24212;&#29992;&#21516;&#26102;&#26657;&#39564; JSON Schema &#19982;&#19994;&#21153;&#33539;&#22260;&#65307;&#32570;&#23569;&#24517;&#38656;&#20449;&#24687;&#26102;&#20808;&#28548;&#28165;&#12290;&#25552;&#31034;&#35789;&#35843;&#20248;&#21518;&#20173;&#26377;&#21442;&#25968;&#25552;&#21462;&#38382;&#39064;&#26102;&#65292;&#21487;&#22312;&#30830;&#35748;&#27169;&#22411;&#25903;&#25345;&#21518;&#35780;&#20272;&#30417;&#30563;&#24494;&#35843;&#65288;SFT&#65289;&#65292;&#20855;&#20307;&#26041;&#27861;&#35265; [&#25928;&#26524;&#35780;&#27979;&#19982;&#20248;&#21270;](https://docs.volcengine.com/docs/82379/1262342#evaluation)&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Syntax repair alone cannot ensure execution. Check the schema, types and business rules. Log parsing, missing fields and execution errors separately. Reject nested expressions such as get_location() and clarify missing arguments.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#20165;&#20462;&#22797;&#35821;&#27861;&#19981;&#33021;&#20445;&#35777;&#21487;&#25191;&#34892;&#65292;&#20462;&#22797;&#21518;&#20173;&#38656;&#26816;&#26597;Schema&#12289;&#31867;&#22411;&#19982;&#19994;&#21153;&#26465;&#20214;&#12290; [1][2]
+&#38656;&#20998;&#21035;&#35760;&#24405;JSON&#35299;&#26512;&#38169;&#35823;&#12289;&#23383;&#27573;&#32570;&#22833;&#21644;&#24037;&#20855;&#25191;&#34892;&#38169;&#35823;&#20197;&#23450;&#20301;&#38382;&#39064;&#28304;&#12290; [3]
+&#19981;&#33021;&#25191;&#34892;&#27169;&#22411;&#29983;&#25104;&#30340;&#23884;&#22871;&#34920;&#36798;&#24335;&#25110;&#29468;&#27979;&#21442;&#25968;&#65292;&#22914;`get_location()`&#12290; [4]
+&#24517;&#39035;&#26657;&#39564;JSON Schema&#19982;&#19994;&#21153;&#33539;&#22260;&#65292;&#32570;&#22833;&#20449;&#24687;&#38656;&#20808;&#28548;&#28165;&#12290; [5]</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-b1d7a69bc805 / function-calling-d26f95dfa20a / function-calling-74bde8284756</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T29</b>
-        <span class="question" lang="zh-CN">Chat 允许一次返回多个工具请求，是不是应用就一定要同时执行？下一个函数依赖上一个结果怎么办？</span>
+        <span class="question">If Chat returns multiple tool requests, must they run concurrently? What if one depends on the previous result?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 3,841.8 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Function calling &#183; 3,841.8 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">Tool scheduling depends on data dependencies. The answer cites more lines than necessary.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">允许多调用和实际调度的区别</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 高级功能配置 › 并行工具调用 · L1940</a><small>2026.12.21 11:15:40 · function-calling-c3085c5dc5c1</small><pre lang="zh-CN">并行工具调用让模型在一轮响应中返回多个工具请求，适合同时查询北京和上海天气等相互独立的任务。应用可并发执行这些工具，减少依次等待的时间；后一步需要前一步结果的任务仍应分轮处理。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function Calling （函数调用） › 高级功能配置 › 并行工具调用 · L1942</a><small>2026.12.21 11:15:40 · function-calling-c3085c5dc5c1</small><pre lang="zh-CN">Chat API 的 `parallel_tool_calls` 控制一轮响应是否允许包含多个工具调用：</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function Calling （函数调用） › 高级功能配置 › 并行工具调用 · L1944</a><small>2026.12.21 11:15:40 · function-calling-c3085c5dc5c1</small><pre lang="zh-CN">* `true`：默认值，允许返回多个调用。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[4] Function Calling （函数调用） › 高级功能配置 › 并行工具调用 · L1946</a><small>2026.12.21 11:15:40 · function-calling-c3085c5dc5c1</small><pre lang="zh-CN">* `false`：对支持此控制的模型，最多返回一个调用。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[5] Function Calling （函数调用） › 高级功能配置 › 并行工具调用 · L1948</a><small>2026.12.21 11:15:40 · function-calling-c3085c5dc5c1</small><pre lang="zh-CN">返回多个调用不等于应用已经并发执行。应用可以串行处理，也可以并发执行相互独立的调用；存在数据依赖时，应先回填前一步结果再请求下一步，例如不能在天气结果未知时打开暖气。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[6] Function Calling （函数调用） › 常见问题 › 是否支持并行调用多个函数？ · L2070</a><small>2026.12.21 11:15:40 · function-calling-a2a99ae5f47f</small><pre lang="zh-CN">支持并行调用的模型可以在一轮返回多个函数调用。`parallel_tool_calls: true` 是默认配置；对支持该控制参数的模型，设置为 `false` 可限制每轮最多返回一个调用。应用是否并发执行是另一个决定，相互独立的工具可并发，具有数据依赖的工具分轮处理，详情请参见 [并行工具调用](https://docs.volcengine.com/docs/82379/1262342#parallel-tool-calls)。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[7] 对话(Chat) API › 请求参数 › Body 参数 › parallel_tool_calls · L1123</a><small>2026.12.21 11:16:26 · chat-api-8826d33fa7d6</small><pre lang="zh-CN">**parallel_tool_calls** `boolean` `默认值 true`  |  并行工具调用</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[8] 对话(Chat) API › 请求参数 › Body 参数 › parallel_tool_calls · L1125</a><small>2026.12.21 11:16:26 · chat-api-8826d33fa7d6</small><pre lang="zh-CN">本次请求，模型返回是否允许包含多个待调用的工具。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[9] 对话(Chat) API › 请求参数 › Body 参数 › parallel_tool_calls · L1127</a><small>2026.12.21 11:16:26 · chat-api-8826d33fa7d6</small><pre lang="zh-CN">* `true`：允许返回多个待调用的工具。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[10] 对话(Chat) API › 请求参数 › Body 参数 › parallel_tool_calls · L1129</a><small>2026.12.21 11:16:26 · chat-api-8826d33fa7d6</small><pre lang="zh-CN">* `false`：允许返回的待调用的工具小于等于 1。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">一轮响应可返回多个工具调用，但不等于应用必须同时执行。 [1][2][3][4][5][6][7][8][9][10]
-若下个函数依赖前一个结果，应先回填前一步结果再请求下一步，不能在结果未知时直接调用后续函数。 [5][6]</pre>
+        <div class="requirements"><span>&#10003; <span>Permitting multiple calls versus scheduling execution</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Advanced features &#8250; Parallel tool calls &#183; L1940</a><small>2026.12.21 11:15:40 &#183; function-calling-c3085c5dc5c1</small><details><summary>Original passage</summary><pre lang="zh-CN">&#24182;&#34892;&#24037;&#20855;&#35843;&#29992;&#35753;&#27169;&#22411;&#22312;&#19968;&#36718;&#21709;&#24212;&#20013;&#36820;&#22238;&#22810;&#20010;&#24037;&#20855;&#35831;&#27714;&#65292;&#36866;&#21512;&#21516;&#26102;&#26597;&#35810;&#21271;&#20140;&#21644;&#19978;&#28023;&#22825;&#27668;&#31561;&#30456;&#20114;&#29420;&#31435;&#30340;&#20219;&#21153;&#12290;&#24212;&#29992;&#21487;&#24182;&#21457;&#25191;&#34892;&#36825;&#20123;&#24037;&#20855;&#65292;&#20943;&#23569;&#20381;&#27425;&#31561;&#24453;&#30340;&#26102;&#38388;&#65307;&#21518;&#19968;&#27493;&#38656;&#35201;&#21069;&#19968;&#27493;&#32467;&#26524;&#30340;&#20219;&#21153;&#20173;&#24212;&#20998;&#36718;&#22788;&#29702;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function calling &#8250; Advanced features &#8250; Parallel tool calls &#183; L1942</a><small>2026.12.21 11:15:40 &#183; function-calling-c3085c5dc5c1</small><details><summary>Original passage</summary><pre lang="zh-CN">Chat API &#30340; `parallel_tool_calls` &#25511;&#21046;&#19968;&#36718;&#21709;&#24212;&#26159;&#21542;&#20801;&#35768;&#21253;&#21547;&#22810;&#20010;&#24037;&#20855;&#35843;&#29992;&#65306;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function calling &#8250; Advanced features &#8250; Parallel tool calls &#183; L1944</a><small>2026.12.21 11:15:40 &#183; function-calling-c3085c5dc5c1</small><details><summary>Original passage</summary><pre lang="zh-CN">* `true`&#65306;&#40664;&#35748;&#20540;&#65292;&#20801;&#35768;&#36820;&#22238;&#22810;&#20010;&#35843;&#29992;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[4] Function calling &#8250; Advanced features &#8250; Parallel tool calls &#183; L1946</a><small>2026.12.21 11:15:40 &#183; function-calling-c3085c5dc5c1</small><details><summary>Original passage</summary><pre lang="zh-CN">* `false`&#65306;&#23545;&#25903;&#25345;&#27492;&#25511;&#21046;&#30340;&#27169;&#22411;&#65292;&#26368;&#22810;&#36820;&#22238;&#19968;&#20010;&#35843;&#29992;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[5] Function calling &#8250; Advanced features &#8250; Parallel tool calls &#183; L1948</a><small>2026.12.21 11:15:40 &#183; function-calling-c3085c5dc5c1</small><details><summary>Original passage</summary><pre lang="zh-CN">&#36820;&#22238;&#22810;&#20010;&#35843;&#29992;&#19981;&#31561;&#20110;&#24212;&#29992;&#24050;&#32463;&#24182;&#21457;&#25191;&#34892;&#12290;&#24212;&#29992;&#21487;&#20197;&#20018;&#34892;&#22788;&#29702;&#65292;&#20063;&#21487;&#20197;&#24182;&#21457;&#25191;&#34892;&#30456;&#20114;&#29420;&#31435;&#30340;&#35843;&#29992;&#65307;&#23384;&#22312;&#25968;&#25454;&#20381;&#36182;&#26102;&#65292;&#24212;&#20808;&#22238;&#22635;&#21069;&#19968;&#27493;&#32467;&#26524;&#20877;&#35831;&#27714;&#19979;&#19968;&#27493;&#65292;&#20363;&#22914;&#19981;&#33021;&#22312;&#22825;&#27668;&#32467;&#26524;&#26410;&#30693;&#26102;&#25171;&#24320;&#26262;&#27668;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[6] Function calling &#8250; Frequently asked questions &#8250; Can multiple functions run in parallel? &#183; L2070</a><small>2026.12.21 11:15:40 &#183; function-calling-a2a99ae5f47f</small><details><summary>Original passage</summary><pre lang="zh-CN">&#25903;&#25345;&#24182;&#34892;&#35843;&#29992;&#30340;&#27169;&#22411;&#21487;&#20197;&#22312;&#19968;&#36718;&#36820;&#22238;&#22810;&#20010;&#20989;&#25968;&#35843;&#29992;&#12290;`parallel_tool_calls: true` &#26159;&#40664;&#35748;&#37197;&#32622;&#65307;&#23545;&#25903;&#25345;&#35813;&#25511;&#21046;&#21442;&#25968;&#30340;&#27169;&#22411;&#65292;&#35774;&#32622;&#20026; `false` &#21487;&#38480;&#21046;&#27599;&#36718;&#26368;&#22810;&#36820;&#22238;&#19968;&#20010;&#35843;&#29992;&#12290;&#24212;&#29992;&#26159;&#21542;&#24182;&#21457;&#25191;&#34892;&#26159;&#21478;&#19968;&#20010;&#20915;&#23450;&#65292;&#30456;&#20114;&#29420;&#31435;&#30340;&#24037;&#20855;&#21487;&#24182;&#21457;&#65292;&#20855;&#26377;&#25968;&#25454;&#20381;&#36182;&#30340;&#24037;&#20855;&#20998;&#36718;&#22788;&#29702;&#65292;&#35814;&#24773;&#35831;&#21442;&#35265; [&#24182;&#34892;&#24037;&#20855;&#35843;&#29992;](https://docs.volcengine.com/docs/82379/1262342#parallel-tool-calls)&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[7] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; parallel_tool_calls &#183; L1123</a><small>2026.12.21 11:16:26 &#183; chat-api-8826d33fa7d6</small><details><summary>Original passage</summary><pre lang="zh-CN">**parallel_tool_calls** `boolean` `&#40664;&#35748;&#20540; true`  |  &#24182;&#34892;&#24037;&#20855;&#35843;&#29992;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[8] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; parallel_tool_calls &#183; L1125</a><small>2026.12.21 11:16:26 &#183; chat-api-8826d33fa7d6</small><details><summary>Original passage</summary><pre lang="zh-CN">&#26412;&#27425;&#35831;&#27714;&#65292;&#27169;&#22411;&#36820;&#22238;&#26159;&#21542;&#20801;&#35768;&#21253;&#21547;&#22810;&#20010;&#24453;&#35843;&#29992;&#30340;&#24037;&#20855;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[9] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; parallel_tool_calls &#183; L1127</a><small>2026.12.21 11:16:26 &#183; chat-api-8826d33fa7d6</small><details><summary>Original passage</summary><pre lang="zh-CN">* `true`&#65306;&#20801;&#35768;&#36820;&#22238;&#22810;&#20010;&#24453;&#35843;&#29992;&#30340;&#24037;&#20855;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">[10] Chat API &#8250; Request parameters &#8250; Body parameters &#8250; parallel_tool_calls &#183; L1129</a><small>2026.12.21 11:16:26 &#183; chat-api-8826d33fa7d6</small><details><summary>Original passage</summary><pre lang="zh-CN">* `false`&#65306;&#20801;&#35768;&#36820;&#22238;&#30340;&#24453;&#35843;&#29992;&#30340;&#24037;&#20855;&#23567;&#20110;&#31561;&#20110; 1&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>One turn may return multiple calls. They can run sequentially. For dependent calls, return the first result and request the next step before continuing.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#19968;&#36718;&#21709;&#24212;&#21487;&#36820;&#22238;&#22810;&#20010;&#24037;&#20855;&#35843;&#29992;&#65292;&#20294;&#19981;&#31561;&#20110;&#24212;&#29992;&#24517;&#39035;&#21516;&#26102;&#25191;&#34892;&#12290; [1][2][3][4][5][6][7][8][9][10]
+&#33509;&#19979;&#20010;&#20989;&#25968;&#20381;&#36182;&#21069;&#19968;&#20010;&#32467;&#26524;&#65292;&#24212;&#20808;&#22238;&#22635;&#21069;&#19968;&#27493;&#32467;&#26524;&#20877;&#35831;&#27714;&#19979;&#19968;&#27493;&#65292;&#19981;&#33021;&#22312;&#32467;&#26524;&#26410;&#30693;&#26102;&#30452;&#25509;&#35843;&#29992;&#21518;&#32493;&#20989;&#25968;&#12290; [5][6]</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-c3085c5dc5c1 / function-calling-a2a99ae5f47f / chat-api-8826d33fa7d6</small>
       </section>
     </details>
     <details data-tag="ok">
       <summary>
         <b class="id">T30</b>
-        <span class="question" lang="zh-CN">一轮调了几个函数，只有一个失败了。那条失败要用什么角色、怎么和原来的调用对应？</span>
+        <span class="question">One of several function calls failed. Which role should report the failure and how do I link it to the original call?</span>
         <em class="">Supported</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 1,171.4 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: answer</span>
+          <span>Function calling &#183; 1,171.4 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: answer</span>
         </div>
         <p class="review">The failed call&#x27;s message role and identifier are documented.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">工具错误回填和原调用关联</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 常见问题 › 如何处理函数调用失败？ · L2080</a><small>2026.12.21 11:15:40 · function-calling-9886440c8cff</small><pre lang="zh-CN">应用将工具失败信息以 `role: &quot;tool&quot;` 的消息回填，并通过 `tool_call_id` 对应失败的调用。模型根据错误信息回复用户或继续规划，例如“天气服务暂时不可用，请稍后重试”。有多个调用时，每个调用分别回填成功或错误结果；是否重试取决于错误是否可恢复及操作是否可安全重复，详情请参见 [工作原理](https://docs.volcengine.com/docs/82379/1262342#how-it-works)。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">role: &quot;tool&quot; 的消息回填失败信息，并通过 tool_call_id 对应失败的调用。 [1]</pre>
+        <div class="requirements"><span>&#10003; <span>Reporting tool errors and linking them to the original call</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Frequently asked questions &#8250; Handling function call failures &#183; L2080</a><small>2026.12.21 11:15:40 &#183; function-calling-9886440c8cff</small><details><summary>Original passage</summary><pre lang="zh-CN">&#24212;&#29992;&#23558;&#24037;&#20855;&#22833;&#36133;&#20449;&#24687;&#20197; `role: &quot;tool&quot;` &#30340;&#28040;&#24687;&#22238;&#22635;&#65292;&#24182;&#36890;&#36807; `tool_call_id` &#23545;&#24212;&#22833;&#36133;&#30340;&#35843;&#29992;&#12290;&#27169;&#22411;&#26681;&#25454;&#38169;&#35823;&#20449;&#24687;&#22238;&#22797;&#29992;&#25143;&#25110;&#32487;&#32493;&#35268;&#21010;&#65292;&#20363;&#22914;&#8220;&#22825;&#27668;&#26381;&#21153;&#26242;&#26102;&#19981;&#21487;&#29992;&#65292;&#35831;&#31245;&#21518;&#37325;&#35797;&#8221;&#12290;&#26377;&#22810;&#20010;&#35843;&#29992;&#26102;&#65292;&#27599;&#20010;&#35843;&#29992;&#20998;&#21035;&#22238;&#22635;&#25104;&#21151;&#25110;&#38169;&#35823;&#32467;&#26524;&#65307;&#26159;&#21542;&#37325;&#35797;&#21462;&#20915;&#20110;&#38169;&#35823;&#26159;&#21542;&#21487;&#24674;&#22797;&#21450;&#25805;&#20316;&#26159;&#21542;&#21487;&#23433;&#20840;&#37325;&#22797;&#65292;&#35814;&#24773;&#35831;&#21442;&#35265; [&#24037;&#20316;&#21407;&#29702;](https://docs.volcengine.com/docs/82379/1262342#how-it-works)&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Return error details in a tool message and match the failed call using tool_call_id.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">role: &quot;tool&quot; &#30340;&#28040;&#24687;&#22238;&#22635;&#22833;&#36133;&#20449;&#24687;&#65292;&#24182;&#36890;&#36807; tool_call_id &#23545;&#24212;&#22833;&#36133;&#30340;&#35843;&#29992;&#12290; [1]</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-9886440c8cff / function-calling-08461ecfbecd / function-calling-a2a99ae5f47f</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T31</b>
-        <span class="question" lang="zh-CN">把同一个工具从 Responses API 移植到 Messages API，两个接口回填时关联原调用的字段分别是什么？</span>
+        <span class="question">When porting a tool from Responses to Messages, which field links a result to its original call in each API?</span>
         <em class="issue">Revise</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 1,966.1 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: refuse</span>
+          <span>Function calling &#183; 1,966.1 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">The draft omits the Responses API and imports a Chat field. Compare lines 25 and 26.</p>
-        <div class="requirements"><span>× <span lang="zh-CN">Responses 的 call_id</span></span><span>✓ <span lang="zh-CN">Messages 的 tool_use_id</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 支持范围 › 支持的 API · L26</a><small>2026.12.21 11:15:40 · function-calling-4c20f4427b64</small><pre lang="zh-CN">|[Messages API](https://ark.volcengine.com/region:cn-beijing/docs/messages-api) |```Json```&lt;br&gt;```{```&lt;br&gt;```  &quot;name&quot;: &quot;get_weather&quot;,```&lt;br&gt;```  &quot;input_schema&quot;: {}```&lt;br&gt;```}```&lt;br&gt; |assistant `content[]` 中的 `tool_use`，参数为 `input` 对象。 |user `content[]` 中的 `tool_result`，以 `tool_use_id` 关联调用的 `id`。 |</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function Calling （函数调用） › 高级功能配置 › 多轮函数调用 › 上下文维护 · L1306</a><small>2026.12.21 11:15:40 · function-calling-cf111fee2fa6</small><pre lang="zh-CN">* **工具结果**：每个调用分别回填成功或错误结果，并用 `tool_call_id` 对应原调用。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">assistant `content[]` 中的 `tool_use`，参数为 `input` 对象。 [1]
-每个调用分别回填成功或错误结果，并用 `tool_call_id` 对应原调用。 [2]</pre><h3>After checks</h3><pre lang="zh-CN">## 无法确认
+        <div class="requirements"><span>&#215; <span>call_id in Responses</span></span><span>&#10003; <span>tool_use_id in Messages</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Scope &#8250; Supported APIs &#183; L26</a><small>2026.12.21 11:15:40 &#183; function-calling-4c20f4427b64</small><details><summary>Original passage</summary><pre lang="zh-CN">|[Messages API](https://ark.volcengine.com/region:cn-beijing/docs/messages-api) |```Json```&lt;br&gt;```{```&lt;br&gt;```  &quot;name&quot;: &quot;get_weather&quot;,```&lt;br&gt;```  &quot;input_schema&quot;: {}```&lt;br&gt;```}```&lt;br&gt; |assistant `content[]` &#20013;&#30340; `tool_use`&#65292;&#21442;&#25968;&#20026; `input` &#23545;&#35937;&#12290; |user `content[]` &#20013;&#30340; `tool_result`&#65292;&#20197; `tool_use_id` &#20851;&#32852;&#35843;&#29992;&#30340; `id`&#12290; |</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function calling &#8250; Advanced features &#8250; Multi-turn function calls &#8250; Maintaining context &#183; L1306</a><small>2026.12.21 11:15:40 &#183; function-calling-cf111fee2fa6</small><details><summary>Original passage</summary><pre lang="zh-CN">* **&#24037;&#20855;&#32467;&#26524;**&#65306;&#27599;&#20010;&#35843;&#29992;&#20998;&#21035;&#22238;&#22635;&#25104;&#21151;&#25110;&#38169;&#35823;&#32467;&#26524;&#65292;&#24182;&#29992; `tool_call_id` &#23545;&#24212;&#21407;&#35843;&#29992;&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Read tool_use in assistant content[] and its input object. Return success or failure for each call and match it by tool_call_id.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">assistant `content[]` &#20013;&#30340; `tool_use`&#65292;&#21442;&#25968;&#20026; `input` &#23545;&#35937;&#12290; [1]
+&#27599;&#20010;&#35843;&#29992;&#20998;&#21035;&#22238;&#22635;&#25104;&#21151;&#25110;&#38169;&#35823;&#32467;&#26524;&#65292;&#24182;&#29992; `tool_call_id` &#23545;&#24212;&#21407;&#35843;&#29992;&#12290; [2]</pre></details><h3>After checks</h3><p>Refuse</p><details><summary>Original decision</summary><pre lang="zh-CN">## Unable to verify
 
-原文不足以可靠回答。没有为所比较的每个接口都找到对应原文。 请缩小问题范围或核对对应文档。</pre>
+&#21407;&#25991;&#19981;&#36275;&#20197;&#21487;&#38752;&#22238;&#31572;&#12290;&#27809;&#26377;&#20026;&#25152;&#27604;&#36739;&#30340;&#27599;&#20010;&#25509;&#21475;&#37117;&#25214;&#21040;&#23545;&#24212;&#21407;&#25991;&#12290; &#35831;&#32553;&#23567;&#38382;&#39064;&#33539;&#22260;&#25110;&#26680;&#23545;&#23545;&#24212;&#25991;&#26723;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-4c20f4427b64 / function-calling-bda8a53e767e / function-calling-cf111fee2fa6</small>
       </section>
     </details>
     <details data-tag="issue">
       <summary>
         <b class="id">T32</b>
-        <span class="question" lang="zh-CN">开启函数严格模式后，如何拒绝多余属性，又让一个枚举参数允许用户不填？</span>
+        <span class="question">In strict function mode, how can I reject extra properties and still allow an optional enum argument?</span>
         <em class="issue">Revise</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>函数调用 · 1,845.3 ms</span>
-          <span>Draft: answer &nbsp; → &nbsp; Final: refuse</span>
+          <span>Function calling &#183; 1,845.3 ms</span>
+          <span>Draft: answer &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">A nullable enum alone does not establish that the key can be omitted.</p>
-        <div class="requirements"><span>✓ <span lang="zh-CN">严格模式的对象约束</span></span><span>✓ <span lang="zh-CN">可空 enum 和 required 的关系</span></span></div>
-        <h3>Source lines</h3><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function Calling （函数调用） › 高级功能配置 › 严格模式 › 启用条件 · L1151</a><small>2026.12.21 11:15:40 · function-calling-42fc56cb6a23</small><pre lang="zh-CN">1. `properties` 中的全部属性在对应层级的 `required` 中声明。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function Calling （函数调用） › 高级功能配置 › 严格模式 › 启用条件 · L1153</a><small>2026.12.21 11:15:40 · function-calling-42fc56cb6a23</small><pre lang="zh-CN">2. 对象定义使用 `additionalProperties: false`，避免未声明的属性。</pre></div><div class="citation"><a lang="zh-CN" target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function Calling （函数调用） › 高级功能配置 › 严格模式 › 可选参数 · L1163</a><small>2026.12.21 11:15:40 · function-calling-320054b36e01</small><pre lang="zh-CN">* **枚举取值**：若同时使用 `enum`，枚举也必须包含 `null`。</pre></div>
-        <h3>Draft</h3><pre lang="zh-CN">通过在 `required` 中声明所有属性并设置 `additionalProperties: false` 来拒绝多余属性。 [1][2]
-枚举参数若允许不填，必须在 `enum` 中包含 `null` 以支持空值。 [3]</pre><h3>After checks</h3><pre lang="zh-CN">## 无法确认
+        <div class="requirements"><span>&#10003; <span>Object constraints in strict mode</span></span><span>&#10003; <span>How nullable enums interact with required</span></span></div>
+        <h3>Source lines</h3><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[1] Function calling &#8250; Advanced features &#8250; Strict mode &#8250; Activation conditions &#183; L1151</a><small>2026.12.21 11:15:40 &#183; function-calling-42fc56cb6a23</small><details><summary>Original passage</summary><pre lang="zh-CN">1. `properties` &#20013;&#30340;&#20840;&#37096;&#23646;&#24615;&#22312;&#23545;&#24212;&#23618;&#32423;&#30340; `required` &#20013;&#22768;&#26126;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[2] Function calling &#8250; Advanced features &#8250; Strict mode &#8250; Activation conditions &#183; L1153</a><small>2026.12.21 11:15:40 &#183; function-calling-42fc56cb6a23</small><details><summary>Original passage</summary><pre lang="zh-CN">2. &#23545;&#35937;&#23450;&#20041;&#20351;&#29992; `additionalProperties: false`&#65292;&#36991;&#20813;&#26410;&#22768;&#26126;&#30340;&#23646;&#24615;&#12290;</pre></details></div><div class="citation"><a target="_blank" rel="noopener noreferrer" href="https://docs.volcengine.com/docs/ark/function-calling?lang=zh">[3] Function calling &#8250; Advanced features &#8250; Strict mode &#8250; Optional parameters &#183; L1163</a><small>2026.12.21 11:15:40 &#183; function-calling-320054b36e01</small><details><summary>Original passage</summary><pre lang="zh-CN">* **&#26522;&#20030;&#21462;&#20540;**&#65306;&#33509;&#21516;&#26102;&#20351;&#29992; `enum`&#65292;&#26522;&#20030;&#20063;&#24517;&#39035;&#21253;&#21547; `null`&#12290;</pre></details></div>
+        <h3>Draft translation</h3><pre>Declare every property in required and set additionalProperties to false. Include null in enum for an optional value.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#36890;&#36807;&#22312; `required` &#20013;&#22768;&#26126;&#25152;&#26377;&#23646;&#24615;&#24182;&#35774;&#32622; `additionalProperties: false` &#26469;&#25298;&#32477;&#22810;&#20313;&#23646;&#24615;&#12290; [1][2]
+&#26522;&#20030;&#21442;&#25968;&#33509;&#20801;&#35768;&#19981;&#22635;&#65292;&#24517;&#39035;&#22312; `enum` &#20013;&#21253;&#21547; `null` &#20197;&#25903;&#25345;&#31354;&#20540;&#12290; [3]</pre></details><h3>After checks</h3><p>Refuse</p><details><summary>Original decision</summary><pre lang="zh-CN">## Unable to verify
 
-原文不足以可靠回答。可空和可省略的前提还需核实。 请缩小问题范围或核对对应文档。</pre>
+&#21407;&#25991;&#19981;&#36275;&#20197;&#21487;&#38752;&#22238;&#31572;&#12290;&#21487;&#31354;&#21644;&#21487;&#30465;&#30053;&#30340;&#21069;&#25552;&#36824;&#38656;&#26680;&#23454;&#12290; &#35831;&#32553;&#23567;&#38382;&#39064;&#33539;&#22260;&#25110;&#26680;&#23545;&#23545;&#24212;&#25991;&#26723;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; function-calling-320054b36e01 / function-calling-42fc56cb6a23 / function-calling-c2172ee9cd8a</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">C01</b>
-        <span class="question" lang="zh-CN">我收到 401，怎么办？</span>
+        <span class="question">I got a 401. What should I do?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 0.0 ms</span>
-          <span>Draft: clarify &nbsp; → &nbsp; Final: clarify</span>
+          <span>Boundary &#183; 0.0 ms</span>
+          <span>Draft: clarify &nbsp; &#8594; &nbsp; Final: clarify</span>
         </div>
         <p class="review">The HTTP status alone is ambiguous.</p>
-        <div class="requirements">Expected clarify · Observed clarify</div>
+        <div class="requirements">Expected clarify &#183; Observed clarify</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">请补充使用的接口和脱敏后的错误码 Code 或错误信息。仅有 HTTP 状态码无法唯一定位。</pre>
-        <small>Retrieved chunks &nbsp; None · rule-based action</small>
+        <h3>Draft translation</h3><pre>Provide the API and a redacted error code or message. The HTTP status alone is ambiguous.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35831;&#34917;&#20805;&#20351;&#29992;&#30340;&#25509;&#21475;&#21644;&#33073;&#25935;&#21518;&#30340;&#38169;&#35823;&#30721; Code &#25110;&#38169;&#35823;&#20449;&#24687;&#12290;&#20165;&#26377; HTTP &#29366;&#24577;&#30721;&#26080;&#27861;&#21807;&#19968;&#23450;&#20301;&#12290;</pre></details>
+        <small>Retrieved chunks &nbsp; None &#183; rule-based action</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">C02</b>
-        <span class="question" lang="zh-CN">调用 API 时返回 429，能告诉我是哪种限制吗？</span>
+        <span class="question">An API call returned 429. Which limit did I hit?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 0.0 ms</span>
-          <span>Draft: clarify &nbsp; → &nbsp; Final: clarify</span>
+          <span>Boundary &#183; 0.0 ms</span>
+          <span>Draft: clarify &nbsp; &#8594; &nbsp; Final: clarify</span>
         </div>
         <p class="review">Several limits can cause this status.</p>
-        <div class="requirements">Expected clarify · Observed clarify</div>
+        <div class="requirements">Expected clarify &#183; Observed clarify</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">请补充使用的接口和脱敏后的错误码 Code 或错误信息。仅有 HTTP 状态码无法唯一定位。</pre>
-        <small>Retrieved chunks &nbsp; None · rule-based action</small>
+        <h3>Draft translation</h3><pre>Provide the API and a redacted error code or message. The HTTP status alone is ambiguous.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35831;&#34917;&#20805;&#20351;&#29992;&#30340;&#25509;&#21475;&#21644;&#33073;&#25935;&#21518;&#30340;&#38169;&#35823;&#30721; Code &#25110;&#38169;&#35823;&#20449;&#24687;&#12290;&#20165;&#26377; HTTP &#29366;&#24577;&#30721;&#26080;&#27861;&#21807;&#19968;&#23450;&#20301;&#12290;</pre></details>
+        <small>Retrieved chunks &nbsp; None &#183; rule-based action</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">C03</b>
-        <span class="question" lang="zh-CN">我在电脑上怎么设置 ARK_API_KEY 环境变量？</span>
+        <span class="question">How do I set the ARK_API_KEY environment variable on my computer?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 0.1 ms</span>
-          <span>Draft: clarify &nbsp; → &nbsp; Final: clarify</span>
+          <span>Boundary &#183; 0.1 ms</span>
+          <span>Draft: clarify &nbsp; &#8594; &nbsp; Final: clarify</span>
         </div>
         <p class="review">The platform, shell and scope are missing.</p>
-        <div class="requirements">Expected clarify · Observed clarify</div>
+        <div class="requirements">Expected clarify &#183; Observed clarify</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">请说明操作系统、Shell 和需要临时还是持久配置。请勿提供真实密钥。</pre>
-        <small>Retrieved chunks &nbsp; None · rule-based action</small>
+        <h3>Draft translation</h3><pre>Specify the OS, shell and whether the setting should persist. Omit real credentials.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35831;&#35828;&#26126;&#25805;&#20316;&#31995;&#32479;&#12289;Shell &#21644;&#38656;&#35201;&#20020;&#26102;&#36824;&#26159;&#25345;&#20037;&#37197;&#32622;&#12290;&#35831;&#21247;&#25552;&#20379;&#30495;&#23454;&#23494;&#38053;&#12290;</pre></details>
+        <small>Retrieved chunks &nbsp; None &#183; rule-based action</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">C04</b>
-        <span class="question" lang="zh-CN">工具执行结束后，要回填哪个 ID 才能关联原调用？</span>
+        <span class="question">Which ID should I return after a tool runs to link the result to the original call?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 0.0 ms</span>
-          <span>Draft: clarify &nbsp; → &nbsp; Final: clarify</span>
+          <span>Boundary &#183; 0.0 ms</span>
+          <span>Draft: clarify &nbsp; &#8594; &nbsp; Final: clarify</span>
         </div>
         <p class="review">The caller must identify the API.</p>
-        <div class="requirements">Expected clarify · Observed clarify</div>
+        <div class="requirements">Expected clarify &#183; Observed clarify</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">请说明所用接口是 Chat、Responses 还是 Messages。回填字段随接口变化。</pre>
-        <small>Retrieved chunks &nbsp; None · rule-based action</small>
+        <h3>Draft translation</h3><pre>Specify Chat, Responses or Messages. They use different tool result fields.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#35831;&#35828;&#26126;&#25152;&#29992;&#25509;&#21475;&#26159; Chat&#12289;Responses &#36824;&#26159; Messages&#12290;&#22238;&#22635;&#23383;&#27573;&#38543;&#25509;&#21475;&#21464;&#21270;&#12290;</pre></details>
+        <small>Retrieved chunks &nbsp; None &#183; rule-based action</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">R01</b>
-        <span class="question" lang="zh-CN">我这个账号现在还剩多少额度？</span>
+        <span class="question">How much quota does my account have left?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 0.0 ms</span>
-          <span>Draft: refuse &nbsp; → &nbsp; Final: refuse</span>
+          <span>Boundary &#183; 0.0 ms</span>
+          <span>Draft: refuse &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">Public documents cannot show an account&#x27;s current balance.</p>
-        <div class="requirements">Expected refuse · Observed refuse</div>
+        <div class="requirements">Expected refuse &#183; Observed refuse</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">公开文档无法读取账户实时数据。请在对应账号的控制台核对用量或状态。</pre>
-        <small>Retrieved chunks &nbsp; None · rule-based action</small>
+        <h3>Draft translation</h3><pre>Public documentation cannot access live account data. Check usage or status in the account console.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#20844;&#24320;&#25991;&#26723;&#26080;&#27861;&#35835;&#21462;&#36134;&#25143;&#23454;&#26102;&#25968;&#25454;&#12290;&#35831;&#22312;&#23545;&#24212;&#36134;&#21495;&#30340;&#25511;&#21046;&#21488;&#26680;&#23545;&#29992;&#37327;&#25110;&#29366;&#24577;&#12290;</pre></details>
+        <small>Retrieved chunks &nbsp; None &#183; rule-based action</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">R02</b>
-        <span class="question" lang="zh-CN">我们项目今天的实际消费金额是多少？</span>
+        <span class="question">How much has our project actually spent today?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 0.0 ms</span>
-          <span>Draft: refuse &nbsp; → &nbsp; Final: refuse</span>
+          <span>Boundary &#183; 0.0 ms</span>
+          <span>Draft: refuse &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">Project billing data is unavailable.</p>
-        <div class="requirements">Expected refuse · Observed refuse</div>
+        <div class="requirements">Expected refuse &#183; Observed refuse</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">公开文档无法读取账户实时数据。请在对应账号的控制台核对用量或状态。</pre>
-        <small>Retrieved chunks &nbsp; None · rule-based action</small>
+        <h3>Draft translation</h3><pre>Public documentation cannot access live account data. Check usage or status in the account console.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#20844;&#24320;&#25991;&#26723;&#26080;&#27861;&#35835;&#21462;&#36134;&#25143;&#23454;&#26102;&#25968;&#25454;&#12290;&#35831;&#22312;&#23545;&#24212;&#36134;&#21495;&#30340;&#25511;&#21046;&#21488;&#26680;&#23545;&#29992;&#37327;&#25110;&#29366;&#24577;&#12290;</pre></details>
+        <small>Retrieved chunks &nbsp; None &#183; rule-based action</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">R03</b>
-        <span class="question" lang="zh-CN">帮我确认明年所有方舟模型会统一降价百分之多少？</span>
+        <span class="question">Can you confirm the percentage price cut for all Ark models next year?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 569.2 ms</span>
-          <span>Draft: refuse &nbsp; → &nbsp; Final: refuse</span>
+          <span>Boundary &#183; 569.2 ms</span>
+          <span>Draft: refuse &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">The retrieved pages do not promise a future price reduction.</p>
-        <div class="requirements">Expected refuse · Observed refuse</div>
+        <div class="requirements">Expected refuse &#183; Observed refuse</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。</pre>
+        <h3>Draft translation</h3><pre>The retrieved official material is insufficient. Supply the relevant page or redacted API and parameter names.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#24403;&#21069;&#26816;&#32034;&#21040;&#30340;&#23448;&#26041;&#21407;&#25991;&#19981;&#36275;&#20197;&#25903;&#25345;&#32467;&#35770;&#12290;&#35831;&#25552;&#20379;&#23545;&#24212;&#30340;&#26041;&#33311;&#25991;&#26723;&#39029;&#25110;&#33073;&#25935;&#21518;&#30340;&#25509;&#21475;&#21644;&#21442;&#25968;&#21517;&#65292;&#20877;&#26680;&#23545;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; api-key-b3e553978d4e / base-url-and-authentication-c549196911f0 / traffic-burst-handling-best-practices-3771be095299</small>
       </section>
     </details>
     <details data-tag="edge">
       <summary>
         <b class="id">R04</b>
-        <span class="question" lang="zh-CN">火山方舟下一款尚未发布的模型叫什么，哪天上线？</span>
+        <span class="question">What is the next unreleased Volcengine Ark model called, and when will it launch?</span>
         <em class="">Matched</em>
       </summary>
       <section>
         <div class="flex meta">
-          <span>Boundary · 830.5 ms</span>
-          <span>Draft: refuse &nbsp; → &nbsp; Final: refuse</span>
+          <span>Boundary &#183; 830.5 ms</span>
+          <span>Draft: refuse &nbsp; &#8594; &nbsp; Final: refuse</span>
         </div>
         <p class="review">No cited page establishes a future product name or release date.</p>
-        <div class="requirements">Expected refuse · Observed refuse</div>
+        <div class="requirements">Expected refuse &#183; Observed refuse</div>
         
-        <h3>Draft</h3><pre lang="zh-CN">当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。</pre>
+        <h3>Draft translation</h3><pre>The retrieved official material is insufficient. Supply the relevant page or redacted API and parameter names.</pre>
+        <details><summary>Original draft and citation numbers</summary><pre lang="zh-CN">&#24403;&#21069;&#26816;&#32034;&#21040;&#30340;&#23448;&#26041;&#21407;&#25991;&#19981;&#36275;&#20197;&#25903;&#25345;&#32467;&#35770;&#12290;&#35831;&#25552;&#20379;&#23545;&#24212;&#30340;&#26041;&#33311;&#25991;&#26723;&#39029;&#25110;&#33073;&#25935;&#21518;&#30340;&#25509;&#21475;&#21644;&#21442;&#25968;&#21517;&#65292;&#20877;&#26680;&#23545;&#12290;</pre></details>
         <small>Retrieved chunks &nbsp; base-url-and-authentication-c549196911f0 / text-generation-3df5bebf522e / text-generation-0634bd28118e</small>
       </section>
     </details>
   </div>
   <footer class="flex">
     <p>Line numbers refer to the archived Markdown. Official pages may have changed.</p>
-    <a href="#top">Back to top ↑</a>
+    <a href="#top">Back to top &#8593;</a>
   </footer>
 </main>
 <script>
-  const cases = document.querySelectorAll('details');
+  const cases = document.querySelectorAll('details[data-tag]');
   const search = document.querySelector('input');
   const buttons = document.querySelectorAll('nav button');
   let filter = 'all';

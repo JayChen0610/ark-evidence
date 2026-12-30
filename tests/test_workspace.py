@@ -29,7 +29,10 @@ class WorkspaceTests(unittest.TestCase):
 
     @patch("ark_evidence.web.__main__.load_pipeline")
     def test_local_actions_skip_model(self, pipeline):
-        self.assertEqual(process_request({"question": "我收到 401，怎么办？"})["action"], "clarify")
+        self.assertEqual(
+            process_request({"question": "I received HTTP 401. What should I do?"})["action"],
+            "clarify",
+        )
         self.assertEqual(process_request({"tool": "preview"})["action"], "clarify")
         with self.assertRaises(ValueError):
             process_request({"tool": "unknown"})

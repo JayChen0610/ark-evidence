@@ -22,9 +22,9 @@
     "support": 0.9230769230769231,
     "intact": 26,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 4,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 4,
+      "expression": 0
     }
   },
   {
@@ -50,9 +50,9 @@
     "support": 0.96,
     "intact": 25,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 3,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 3,
+      "expression": 0
     }
   },
   {
@@ -78,9 +78,9 @@
     "support": 0.96,
     "intact": 25,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 2,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 2,
+      "expression": 0
     }
   },
   {
@@ -106,9 +106,9 @@
     "support": 0.96,
     "intact": 25,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 2,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 2,
+      "expression": 0
     }
   },
   {
@@ -134,9 +134,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -162,9 +162,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -190,9 +190,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -218,9 +218,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -246,9 +246,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -274,9 +274,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -302,9 +302,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -330,9 +330,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -358,9 +358,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -386,9 +386,9 @@
     "support": 1.0,
     "intact": 23,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -414,9 +414,9 @@
     "support": 1.0,
     "intact": 23,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -442,9 +442,9 @@
     "support": 1.0,
     "intact": 23,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -470,9 +470,9 @@
     "support": 1.0,
     "intact": 21,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 3,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 3,
+      "expression": 0
     }
   },
   {
@@ -498,9 +498,9 @@
     "support": 1.0,
     "intact": 16,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 8,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 8,
+      "expression": 0
     }
   },
   {
@@ -526,9 +526,9 @@
     "support": null,
     "intact": 0,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 24,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 24,
+      "expression": 0
     }
   },
   {
@@ -554,9 +554,9 @@
     "support": 0.9230769230769231,
     "intact": 26,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 4,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 4,
+      "expression": 0
     }
   },
   {
@@ -582,9 +582,9 @@
     "support": 0.96,
     "intact": 25,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 3,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 3,
+      "expression": 0
     }
   },
   {
@@ -610,9 +610,9 @@
     "support": 0.96,
     "intact": 25,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 2,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 2,
+      "expression": 0
     }
   },
   {
@@ -638,9 +638,9 @@
     "support": 0.96,
     "intact": 25,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 2,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 2,
+      "expression": 0
     }
   },
   {
@@ -666,9 +666,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -694,9 +694,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -722,9 +722,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -750,9 +750,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -778,9 +778,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -806,9 +806,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -834,9 +834,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -862,9 +862,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -890,9 +890,9 @@
     "support": 1.0,
     "intact": 24,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 0,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 0,
+      "expression": 0
     }
   },
   {
@@ -918,9 +918,9 @@
     "support": 1.0,
     "intact": 23,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -946,9 +946,9 @@
     "support": 1.0,
     "intact": 23,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -974,9 +974,9 @@
     "support": 1.0,
     "intact": 23,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 1,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 1,
+      "expression": 0
     }
   },
   {
@@ -1002,9 +1002,9 @@
     "support": 1.0,
     "intact": 21,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 3,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 3,
+      "expression": 0
     }
   },
   {
@@ -1030,9 +1030,9 @@
     "support": 1.0,
     "intact": 16,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 8,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 8,
+      "expression": 0
     }
   },
   {
@@ -1058,9 +1058,9 @@
     "support": null,
     "intact": 0,
     "failures": {
-      "检索失败": 0,
-      "理解失败": 24,
-      "表达失败": 0
+      "retrieval": 0,
+      "interpretation": 24,
+      "expression": 0
     }
   }
 ]

@@ -81,16 +81,18 @@ class CalibrationTests(unittest.TestCase):
                 extract(rows, json.dumps(dict(backup, **wrong)).encode())
 
     def test_csv_keeps_review_and_final_separate(self):
-        with (OUT / "人工抽检对照.csv").open(encoding="utf-8-sig") as f:
+        with (OUT / "review-comparison.csv").open(encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual([x["编号"] for x in rows], [r["id"] for r in self.rows])
+        self.assertEqual([x["ID"] for x in rows], [r["id"] for r in self.rows])
         for item, vote, row in zip(rows, self.record["reviews"], self.rows, strict=True):
-            self.assertEqual(item["人工评分"], ["不合格", "合格"][vote["score"]])
-            self.assertEqual(item["模型初筛"], ["不合格", "合格"][row["judge"]["score"]])
-            if item["对照"] != "一致":
-                self.assertEqual((item["抽检动作"], item["最终动作"]), ("回答", "拒答"))
+            self.assertEqual(item["Human"], ["Fail", "Pass"][vote["score"]])
+            self.assertEqual(item["Model"], ["Fail", "Pass"][row["judge"]["score"]])
+            if item["Comparison"] != "Agree":
+                self.assertEqual(
+                    (item["Reviewed action"], item["Final action"]), ("Answer", "Refuse")
+                )
         self.assertEqual(
-            sorted(x["编号"] for x in rows if x["最终评测"] == "未通过"), ["H17", "H20"]
+            sorted(x["ID"] for x in rows if x["Final verdict"] == "Fail"), ["H17", "H20"]
         )
 
     @unittest.skipUnless(shutil.which("node"), "Optional report smoke test requires Node.js")

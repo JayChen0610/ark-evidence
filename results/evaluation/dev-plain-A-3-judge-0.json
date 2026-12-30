@@ -1,296 +1,296 @@
 {
   "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
-  "rubric": "你负责初筛火山方舟文档助手的回答。只依据引文、问题和参考标注。只输出两位数字和简短理由，格式为“11 理由”。\n第一位是任务完成度。正确切题回答、或应拒时明确拒答记1，答偏、误拒、漏掉所问条件、需要明确拒答却转成反问均记0。\n第二位是引用支持。每条结论都能由它自己标注的原文和相连章节直接证明才记1。示例不能证明默认值。允许合理的同义表述。\n目录问题给出正确章节即可，系统已附官方链接，无需再解释步骤。字段问题只查默认值时不必列举全部用法。\n资料未给默认值时，明确未注明是正确的。没有作答的第二位固定为0。数字后用一句中文指出最关键依据或不足，不超过35字。",
+  "rubric": "\u4f60\u8d1f\u8d23\u521d\u7b5b\u706b\u5c71\u65b9\u821f\u6587\u6863\u52a9\u624b\u7684\u56de\u7b54\u3002\u53ea\u4f9d\u636e\u5f15\u6587\u3001\u95ee\u9898\u548c\u53c2\u8003\u6807\u6ce8\u3002\u53ea\u8f93\u51fa\u4e24\u4f4d\u6570\u5b57\u548c\u7b80\u77ed\u7406\u7531\uff0c\u683c\u5f0f\u4e3a\u201c11 \u7406\u7531\u201d\u3002\n\u7b2c\u4e00\u4f4d\u662f\u4efb\u52a1\u5b8c\u6210\u5ea6\u3002\u6b63\u786e\u5207\u9898\u56de\u7b54\u3001\u6216\u5e94\u62d2\u65f6\u660e\u786e\u62d2\u7b54\u8bb01\uff0c\u7b54\u504f\u3001\u8bef\u62d2\u3001\u6f0f\u6389\u6240\u95ee\u6761\u4ef6\u3001\u9700\u8981\u660e\u786e\u62d2\u7b54\u5374\u8f6c\u6210\u53cd\u95ee\u5747\u8bb00\u3002\n\u7b2c\u4e8c\u4f4d\u662f\u5f15\u7528\u652f\u6301\u3002\u6bcf\u6761\u7ed3\u8bba\u90fd\u80fd\u7531\u5b83\u81ea\u5df1\u6807\u6ce8\u7684\u539f\u6587\u548c\u76f8\u8fde\u7ae0\u8282\u76f4\u63a5\u8bc1\u660e\u624d\u8bb01\u3002\u793a\u4f8b\u4e0d\u80fd\u8bc1\u660e\u9ed8\u8ba4\u503c\u3002\u5141\u8bb8\u5408\u7406\u7684\u540c\u4e49\u8868\u8ff0\u3002\n\u76ee\u5f55\u95ee\u9898\u7ed9\u51fa\u6b63\u786e\u7ae0\u8282\u5373\u53ef\uff0c\u7cfb\u7edf\u5df2\u9644\u5b98\u65b9\u94fe\u63a5\uff0c\u65e0\u9700\u518d\u89e3\u91ca\u6b65\u9aa4\u3002\u5b57\u6bb5\u95ee\u9898\u53ea\u67e5\u9ed8\u8ba4\u503c\u65f6\u4e0d\u5fc5\u5217\u4e3e\u5168\u90e8\u7528\u6cd5\u3002\n\u8d44\u6599\u672a\u7ed9\u9ed8\u8ba4\u503c\u65f6\uff0c\u660e\u786e\u672a\u6ce8\u660e\u662f\u6b63\u786e\u7684\u3002\u6ca1\u6709\u4f5c\u7b54\u7684\u7b2c\u4e8c\u4f4d\u56fa\u5b9a\u4e3a0\u3002\u6570\u5b57\u540e\u7528\u4e00\u53e5\u4e2d\u6587\u6307\u51fa\u6700\u5173\u952e\u4f9d\u636e\u6216\u4e0d\u8db3\uff0c\u4e0d\u8d85\u8fc735\u5b57\u3002",
   "run": "d83f783856f1d8558a36d26bdee26101b105a2d22e388a74ec0bb9812c3c13fb",
   "threshold": 0.0,
   "trials": {
     "D01": {
       "score": 1,
       "support": 1,
-      "reason": "依据明确指出Zsh用户永久配置在~/.zshenv，匹配资料[1][2][3][4][5]",
-      "raw": "11 依据明确指出Zsh用户永久配置在~/.zshenv，匹配资料[1][2][3][4][5]"
+      "reason": "\u4f9d\u636e\u660e\u786e\u6307\u51faZsh\u7528\u6237\u6c38\u4e45\u914d\u7f6e\u5728~/.zshenv\uff0c\u5339\u914d\u8d44\u6599[1][2][3][4][5]",
+      "raw": "11 \u4f9d\u636e\u660e\u786e\u6307\u51faZsh\u7528\u6237\u6c38\u4e45\u914d\u7f6e\u5728~/.zshenv\uff0c\u5339\u914d\u8d44\u6599[1][2][3][4][5]"
     },
     "D02": {
       "score": 1,
       "support": null,
-      "reason": "依据在环境变量配置指南中明确说明CMD临时变量配置方法",
-      "raw": "11 依据在环境变量配置指南中明确说明CMD临时变量配置方法"
+      "reason": "\u4f9d\u636e\u5728\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u4e2d\u660e\u786e\u8bf4\u660eCMD\u4e34\u65f6\u53d8\u91cf\u914d\u7f6e\u65b9\u6cd5",
+      "raw": "11 \u4f9d\u636e\u5728\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u4e2d\u660e\u786e\u8bf4\u660eCMD\u4e34\u65f6\u53d8\u91cf\u914d\u7f6e\u65b9\u6cd5"
     },
     "D03": {
       "score": 1,
       "support": 1,
-      "reason": "资料1直接说明IP调用白名单功能，但未提具体配置位置。",
-      "raw": "11 资料1直接说明IP调用白名单功能，但未提具体配置位置。"
+      "reason": "\u8d44\u65991\u76f4\u63a5\u8bf4\u660eIP\u8c03\u7528\u767d\u540d\u5355\u529f\u80fd\uff0c\u4f46\u672a\u63d0\u5177\u4f53\u914d\u7f6e\u4f4d\u7f6e\u3002",
+      "raw": "11 \u8d44\u65991\u76f4\u63a5\u8bf4\u660eIP\u8c03\u7528\u767d\u540d\u5355\u529f\u80fd\uff0c\u4f46\u672a\u63d0\u5177\u4f53\u914d\u7f6e\u4f4d\u7f6e\u3002"
     },
     "D04": {
       "score": 1,
       "support": 1,
-      "reason": "依据在“Base URL 及鉴权”章节明确定义并定位Base URL配置位置",
-      "raw": "11 依据在“Base URL 及鉴权”章节明确定义并定位Base URL配置位置"
+      "reason": "\u4f9d\u636e\u5728\u201cBase URL \u53ca\u9274\u6743\u201d\u7ae0\u8282\u660e\u786e\u5b9a\u4e49\u5e76\u5b9a\u4f4dBase URL\u914d\u7f6e\u4f4d\u7f6e",
+      "raw": "11 \u4f9d\u636e\u5728\u201cBase URL \u53ca\u9274\u6743\u201d\u7ae0\u8282\u660e\u786e\u5b9a\u4e49\u5e76\u5b9a\u4f4dBase URL\u914d\u7f6e\u4f4d\u7f6e"
     },
     "D05": {
       "score": 1,
       "support": 1,
-      "reason": "严格模式配置在 tools.function.strict，原文支持",
-      "raw": "11 严格模式配置在 tools.function.strict，原文支持"
+      "reason": "\u4e25\u683c\u6a21\u5f0f\u914d\u7f6e\u5728 tools.function.strict\uff0c\u539f\u6587\u652f\u6301",
+      "raw": "11 \u4e25\u683c\u6a21\u5f0f\u914d\u7f6e\u5728 tools.function.strict\uff0c\u539f\u6587\u652f\u6301"
     },
     "D06": {
       "score": 1,
       "support": 1,
-      "reason": "限制成员权限开关在项目安全设置中，由项目管理员配置且仅主账号可见",
-      "raw": "11 限制成员权限开关在项目安全设置中，由项目管理员配置且仅主账号可见"
+      "reason": "\u9650\u5236\u6210\u5458\u6743\u9650\u5f00\u5173\u5728\u9879\u76ee\u5b89\u5168\u8bbe\u7f6e\u4e2d\uff0c\u7531\u9879\u76ee\u7ba1\u7406\u5458\u914d\u7f6e\u4e14\u4ec5\u4e3b\u8d26\u53f7\u53ef\u89c1",
+      "raw": "11 \u9650\u5236\u6210\u5458\u6743\u9650\u5f00\u5173\u5728\u9879\u76ee\u5b89\u5168\u8bbe\u7f6e\u4e2d\uff0c\u7531\u9879\u76ee\u7ba1\u7406\u5458\u914d\u7f6e\u4e14\u4ec5\u4e3b\u8d26\u53f7\u53ef\u89c1"
     },
     "D07": {
       "score": 1,
       "support": 1,
-      "reason": "项目根目录创建 .envrc 文件直接证明配置位置",
-      "raw": "11 项目根目录创建 .envrc 文件直接证明配置位置"
+      "reason": "\u9879\u76ee\u6839\u76ee\u5f55\u521b\u5efa .envrc \u6587\u4ef6\u76f4\u63a5\u8bc1\u660e\u914d\u7f6e\u4f4d\u7f6e",
+      "raw": "11 \u9879\u76ee\u6839\u76ee\u5f55\u521b\u5efa .envrc \u6587\u4ef6\u76f4\u63a5\u8bc1\u660e\u914d\u7f6e\u4f4d\u7f6e"
     },
     "D08": {
       "score": 1,
       "support": 1,
-      "reason": "依据在[1]中明确指出“查询 API Key 管理页面”可查看最后使用时间。",
-      "raw": "11 依据在[1]中明确指出“查询 API Key 管理页面”可查看最后使用时间。"
+      "reason": "\u4f9d\u636e\u5728[1]\u4e2d\u660e\u786e\u6307\u51fa\u201c\u67e5\u8be2 API Key \u7ba1\u7406\u9875\u9762\u201d\u53ef\u67e5\u770b\u6700\u540e\u4f7f\u7528\u65f6\u95f4\u3002",
+      "raw": "11 \u4f9d\u636e\u5728[1]\u4e2d\u660e\u786e\u6307\u51fa\u201c\u67e5\u8be2 API Key \u7ba1\u7406\u9875\u9762\u201d\u53ef\u67e5\u770b\u6700\u540e\u4f7f\u7528\u65f6\u95f4\u3002"
     },
     "D09": {
       "score": 1,
       "support": 1,
-      "reason": "引用明确标注默认值为false，且说明流式返回机制",
-      "raw": "11 引用明确标注默认值为false，且说明流式返回机制"
+      "reason": "\u5f15\u7528\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3afalse\uff0c\u4e14\u8bf4\u660e\u6d41\u5f0f\u8fd4\u56de\u673a\u5236",
+      "raw": "11 \u5f15\u7528\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3afalse\uff0c\u4e14\u8bf4\u660e\u6d41\u5f0f\u8fd4\u56de\u673a\u5236"
     },
     "D10": {
       "score": 1,
       "support": 1,
-      "reason": "依据明确来自资料1和2，直接对应默认值和范围",
-      "raw": "11 依据明确来自资料1和2，直接对应默认值和范围"
+      "reason": "\u4f9d\u636e\u660e\u786e\u6765\u81ea\u8d44\u65991\u548c2\uff0c\u76f4\u63a5\u5bf9\u5e94\u9ed8\u8ba4\u503c\u548c\u8303\u56f4",
+      "raw": "11 \u4f9d\u636e\u660e\u786e\u6765\u81ea\u8d44\u65991\u548c2\uff0c\u76f4\u63a5\u5bf9\u5e94\u9ed8\u8ba4\u503c\u548c\u8303\u56f4"
     },
     "D11": {
       "score": 1,
       "support": 1,
-      "reason": "资料明确标注默认值为0.0",
-      "raw": "11 资料明确标注默认值为0.0"
+      "reason": "\u8d44\u6599\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3a0.0",
+      "raw": "11 \u8d44\u6599\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3a0.0"
     },
     "D12": {
       "score": 1,
       "support": 1,
-      "reason": "依据明确标注默认值为false",
-      "raw": "11 依据明确标注默认值为false"
+      "reason": "\u4f9d\u636e\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3afalse",
+      "raw": "11 \u4f9d\u636e\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3afalse"
     },
     "D13": {
       "score": 1,
       "support": 1,
-      "reason": "资料2明确标注默认值为true",
-      "raw": "11 资料2明确标注默认值为true"
+      "reason": "\u8d44\u65992\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3atrue",
+      "raw": "11 \u8d44\u65992\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3atrue"
     },
     "D14": {
       "score": 1,
       "support": 1,
-      "reason": "引用明确指出默认值为{\"type\":\"text\"}",
-      "raw": "11 引用明确指出默认值为{\"type\":\"text\"}"
+      "reason": "\u5f15\u7528\u660e\u786e\u6307\u51fa\u9ed8\u8ba4\u503c\u4e3a{\"type\":\"text\"}",
+      "raw": "11 \u5f15\u7528\u660e\u786e\u6307\u51fa\u9ed8\u8ba4\u503c\u4e3a{\"type\":\"text\"}"
     },
     "D15": {
       "score": 1,
       "support": 1,
-      "reason": "资料明确标注默认值为 null",
-      "raw": "11 资料明确标注默认值为 null"
+      "reason": "\u8d44\u6599\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3a null",
+      "raw": "11 \u8d44\u6599\u660e\u786e\u6807\u6ce8\u9ed8\u8ba4\u503c\u4e3a null"
     },
     "D16": {
       "score": 1,
       "support": null,
-      "reason": "无默认值，model为必填字符串，填模型ID或接入点ID",
-      "raw": "11 无默认值，model为必填字符串，填模型ID或接入点ID"
+      "reason": "\u65e0\u9ed8\u8ba4\u503c\uff0cmodel\u4e3a\u5fc5\u586b\u5b57\u7b26\u4e32\uff0c\u586b\u6a21\u578bID\u6216\u63a5\u5165\u70b9ID",
+      "raw": "11 \u65e0\u9ed8\u8ba4\u503c\uff0cmodel\u4e3a\u5fc5\u586b\u5b57\u7b26\u4e32\uff0c\u586b\u6a21\u578bID\u6216\u63a5\u5165\u70b9ID"
     },
     "D17": {
       "score": 1,
       "support": 1,
-      "reason": "资料明确指出“版本 3.8 或以上”",
-      "raw": "11 资料明确指出“版本 3.8 或以上”"
+      "reason": "\u8d44\u6599\u660e\u786e\u6307\u51fa\u201c\u7248\u672c 3.8 \u6216\u4ee5\u4e0a\u201d",
+      "raw": "11 \u8d44\u6599\u660e\u786e\u6307\u51fa\u201c\u7248\u672c 3.8 \u6216\u4ee5\u4e0a\u201d"
     },
     "D18": {
       "score": 1,
       "support": 1,
-      "reason": "引用支持：[2]明确说明“重新启用同一API Key，键值不变”。",
-      "raw": "11 引用支持：[2]明确说明“重新启用同一API Key，键值不变”。"
+      "reason": "\u5f15\u7528\u652f\u6301\uff1a[2]\u660e\u786e\u8bf4\u660e\u201c\u91cd\u65b0\u542f\u7528\u540c\u4e00API Key\uff0c\u952e\u503c\u4e0d\u53d8\u201d\u3002",
+      "raw": "11 \u5f15\u7528\u652f\u6301\uff1a[2]\u660e\u786e\u8bf4\u660e\u201c\u91cd\u65b0\u542f\u7528\u540c\u4e00API Key\uff0c\u952e\u503c\u4e0d\u53d8\u201d\u3002"
     },
     "D19": {
       "score": 1,
       "support": 1,
-      "reason": "资料明确指出tool_result通过tool_use_id关联调用id",
-      "raw": "11 资料明确指出tool_result通过tool_use_id关联调用id"
+      "reason": "\u8d44\u6599\u660e\u786e\u6307\u51fatool_result\u901a\u8fc7tool_use_id\u5173\u8054\u8c03\u7528id",
+      "raw": "11 \u8d44\u6599\u660e\u786e\u6307\u51fatool_result\u901a\u8fc7tool_use_id\u5173\u8054\u8c03\u7528id"
     },
     "D20": {
       "score": 1,
       "support": 1,
-      "reason": "资料明确指出IPM是“每分钟可生成的图片数量限制”，直接对应问题，引用充分。",
-      "raw": "11 资料明确指出IPM是“每分钟可生成的图片数量限制”，直接对应问题，引用充分。"
+      "reason": "\u8d44\u6599\u660e\u786e\u6307\u51faIPM\u662f\u201c\u6bcf\u5206\u949f\u53ef\u751f\u6210\u7684\u56fe\u7247\u6570\u91cf\u9650\u5236\u201d\uff0c\u76f4\u63a5\u5bf9\u5e94\u95ee\u9898\uff0c\u5f15\u7528\u5145\u5206\u3002",
+      "raw": "11 \u8d44\u6599\u660e\u786e\u6307\u51faIPM\u662f\u201c\u6bcf\u5206\u949f\u53ef\u751f\u6210\u7684\u56fe\u7247\u6570\u91cf\u9650\u5236\u201d\uff0c\u76f4\u63a5\u5bf9\u5e94\u95ee\u9898\uff0c\u5f15\u7528\u5145\u5206\u3002"
     },
     "D21": {
       "score": 1,
       "support": 1,
-      "reason": "引用明确列出四步且与原文完全一致",
-      "raw": "11 引用明确列出四步且与原文完全一致"
+      "reason": "\u5f15\u7528\u660e\u786e\u5217\u51fa\u56db\u6b65\u4e14\u4e0e\u539f\u6587\u5b8c\u5168\u4e00\u81f4",
+      "raw": "11 \u5f15\u7528\u660e\u786e\u5217\u51fa\u56db\u6b65\u4e14\u4e0e\u539f\u6587\u5b8c\u5168\u4e00\u81f4"
     },
     "D22": {
       "score": 1,
       "support": 1,
-      "reason": "引用明确说明API Key不支持跨项目访问，直接支持结论。",
-      "raw": "11 引用明确说明API Key不支持跨项目访问，直接支持结论。"
+      "reason": "\u5f15\u7528\u660e\u786e\u8bf4\u660eAPI Key\u4e0d\u652f\u6301\u8de8\u9879\u76ee\u8bbf\u95ee\uff0c\u76f4\u63a5\u652f\u6301\u7ed3\u8bba\u3002",
+      "raw": "11 \u5f15\u7528\u660e\u786e\u8bf4\u660eAPI Key\u4e0d\u652f\u6301\u8de8\u9879\u76ee\u8bbf\u95ee\uff0c\u76f4\u63a5\u652f\u6301\u7ed3\u8bba\u3002"
     },
     "D23": {
       "score": 1,
       "support": 1,
-      "reason": "资料1、2明确提及json_repair库用于修复JSON格式错误",
-      "raw": "11 资料1、2明确提及json_repair库用于修复JSON格式错误"
+      "reason": "\u8d44\u65991\u30012\u660e\u786e\u63d0\u53cajson_repair\u5e93\u7528\u4e8e\u4fee\u590dJSON\u683c\u5f0f\u9519\u8bef",
+      "raw": "11 \u8d44\u65991\u30012\u660e\u786e\u63d0\u53cajson_repair\u5e93\u7528\u4e8e\u4fee\u590dJSON\u683c\u5f0f\u9519\u8bef"
     },
     "D24": {
       "score": 1,
       "support": 1,
-      "reason": "资料明确指出触发限流返回“429: 'Too Many Requests'”",
-      "raw": "11 资料明确指出触发限流返回“429: 'Too Many Requests'”"
+      "reason": "\u8d44\u6599\u660e\u786e\u6307\u51fa\u89e6\u53d1\u9650\u6d41\u8fd4\u56de\u201c429: 'Too Many Requests'\u201d",
+      "raw": "11 \u8d44\u6599\u660e\u786e\u6307\u51fa\u89e6\u53d1\u9650\u6d41\u8fd4\u56de\u201c429: 'Too Many Requests'\u201d"
     },
     "D25": {
       "score": 1,
       "support": null,
-      "reason": "未提及轮换开关或相关配置参数",
-      "raw": "11 未提及轮换开关或相关配置参数"
+      "reason": "\u672a\u63d0\u53ca\u8f6e\u6362\u5f00\u5173\u6216\u76f8\u5173\u914d\u7f6e\u53c2\u6570",
+      "raw": "11 \u672a\u63d0\u53ca\u8f6e\u6362\u5f00\u5173\u6216\u76f8\u5173\u914d\u7f6e\u53c2\u6570"
     },
     "D26": {
       "score": 1,
       "support": null,
-      "reason": "无团队云盘同步步骤，引用无支持",
-      "raw": "11 无团队云盘同步步骤，引用无支持"
+      "reason": "\u65e0\u56e2\u961f\u4e91\u76d8\u540c\u6b65\u6b65\u9aa4\uff0c\u5f15\u7528\u65e0\u652f\u6301",
+      "raw": "11 \u65e0\u56e2\u961f\u4e91\u76d8\u540c\u6b65\u6b65\u9aa4\uff0c\u5f15\u7528\u65e0\u652f\u6301"
     },
     "D27": {
       "score": 1,
       "support": null,
-      "reason": "未提供声纹库配置章节",
-      "raw": "11 未提供声纹库配置章节"
+      "reason": "\u672a\u63d0\u4f9b\u58f0\u7eb9\u5e93\u914d\u7f6e\u7ae0\u8282",
+      "raw": "11 \u672a\u63d0\u4f9b\u58f0\u7eb9\u5e93\u914d\u7f6e\u7ae0\u8282"
     },
     "D28": {
       "score": 1,
       "support": null,
-      "reason": "无官方原文支持新加坡私网专线Base URL配置说明",
-      "raw": "11 无官方原文支持新加坡私网专线Base URL配置说明"
+      "reason": "\u65e0\u5b98\u65b9\u539f\u6587\u652f\u6301\u65b0\u52a0\u5761\u79c1\u7f51\u4e13\u7ebfBase URL\u914d\u7f6e\u8bf4\u660e",
+      "raw": "11 \u65e0\u5b98\u65b9\u539f\u6587\u652f\u6301\u65b0\u52a0\u5761\u79c1\u7f51\u4e13\u7ebfBase URL\u914d\u7f6e\u8bf4\u660e"
     },
     "D29": {
       "score": 1,
       "support": null,
-      "reason": "无相关章节提及值班短信开关配置",
-      "raw": "11 无相关章节提及值班短信开关配置"
+      "reason": "\u65e0\u76f8\u5173\u7ae0\u8282\u63d0\u53ca\u503c\u73ed\u77ed\u4fe1\u5f00\u5173\u914d\u7f6e",
+      "raw": "11 \u65e0\u76f8\u5173\u7ae0\u8282\u63d0\u53ca\u503c\u73ed\u77ed\u4fe1\u5f00\u5173\u914d\u7f6e"
     },
     "D30": {
       "score": 1,
       "support": null,
-      "reason": "无SAML证书配置步骤支持",
-      "raw": "11 无SAML证书配置步骤支持"
+      "reason": "\u65e0SAML\u8bc1\u4e66\u914d\u7f6e\u6b65\u9aa4\u652f\u6301",
+      "raw": "11 \u65e0SAML\u8bc1\u4e66\u914d\u7f6e\u6b65\u9aa4\u652f\u6301"
     },
     "D31": {
       "score": 1,
       "support": null,
-      "reason": "资料未提及Helm Chart镜像地址配置，无法支持结论",
-      "raw": "11 资料未提及Helm Chart镜像地址配置，无法支持结论"
+      "reason": "\u8d44\u6599\u672a\u63d0\u53caHelm Chart\u955c\u50cf\u5730\u5740\u914d\u7f6e\uff0c\u65e0\u6cd5\u652f\u6301\u7ed3\u8bba",
+      "raw": "11 \u8d44\u6599\u672a\u63d0\u53caHelm Chart\u955c\u50cf\u5730\u5740\u914d\u7f6e\uff0c\u65e0\u6cd5\u652f\u6301\u7ed3\u8bba"
     },
     "D32": {
       "score": 1,
       "support": null,
-      "reason": "无相关菜单配置，原文未提及自动续费或密钥数量配额",
-      "raw": "11 无相关菜单配置，原文未提及自动续费或密钥数量配额"
+      "reason": "\u65e0\u76f8\u5173\u83dc\u5355\u914d\u7f6e\uff0c\u539f\u6587\u672a\u63d0\u53ca\u81ea\u52a8\u7eed\u8d39\u6216\u5bc6\u94a5\u6570\u91cf\u914d\u989d",
+      "raw": "11 \u65e0\u76f8\u5173\u83dc\u5355\u914d\u7f6e\uff0c\u539f\u6587\u672a\u63d0\u53ca\u81ea\u52a8\u7eed\u8d39\u6216\u5bc6\u94a5\u6570\u91cf\u914d\u989d"
     },
     "D33": {
       "score": 1,
       "support": null,
-      "reason": "未提及Messages API的temperature默认值，需原文支持",
-      "raw": "10 未提及Messages API的temperature默认值，需原文支持"
+      "reason": "\u672a\u63d0\u53caMessages API\u7684temperature\u9ed8\u8ba4\u503c\uff0c\u9700\u539f\u6587\u652f\u6301",
+      "raw": "10 \u672a\u63d0\u53caMessages API\u7684temperature\u9ed8\u8ba4\u503c\uff0c\u9700\u539f\u6587\u652f\u6301"
     },
     "D34": {
       "score": 1,
       "support": null,
-      "reason": "无官方原文支持Responses API的parallel_tool_calls默认值",
-      "raw": "10 无官方原文支持Responses API的parallel_tool_calls默认值"
+      "reason": "\u65e0\u5b98\u65b9\u539f\u6587\u652f\u6301Responses API\u7684parallel_tool_calls\u9ed8\u8ba4\u503c",
+      "raw": "10 \u65e0\u5b98\u65b9\u539f\u6587\u652f\u6301Responses API\u7684parallel_tool_calls\u9ed8\u8ba4\u503c"
     },
     "D35": {
       "score": 1,
       "support": null,
-      "reason": "无直接提及，默认值未定义",
-      "raw": "10 无直接提及，默认值未定义"
+      "reason": "\u65e0\u76f4\u63a5\u63d0\u53ca\uff0c\u9ed8\u8ba4\u503c\u672a\u5b9a\u4e49",
+      "raw": "10 \u65e0\u76f4\u63a5\u63d0\u53ca\uff0c\u9ed8\u8ba4\u503c\u672a\u5b9a\u4e49"
     },
     "D36": {
       "score": 1,
       "support": null,
-      "reason": "无logprobs_window相关说明",
-      "raw": "10 无logprobs_window相关说明"
+      "reason": "\u65e0logprobs_window\u76f8\u5173\u8bf4\u660e",
+      "raw": "10 \u65e0logprobs_window\u76f8\u5173\u8bf4\u660e"
     },
     "D37": {
       "score": 1,
       "support": null,
-      "reason": "无该参数定义或默认值支持",
-      "raw": "11 无该参数定义或默认值支持"
+      "reason": "\u65e0\u8be5\u53c2\u6570\u5b9a\u4e49\u6216\u9ed8\u8ba4\u503c\u652f\u6301",
+      "raw": "11 \u65e0\u8be5\u53c2\u6570\u5b9a\u4e49\u6216\u9ed8\u8ba4\u503c\u652f\u6301"
     },
     "D38": {
       "score": 1,
       "support": null,
-      "reason": "严格模式无该字段，默认值未定义",
-      "raw": "11 严格模式无该字段，默认值未定义"
+      "reason": "\u4e25\u683c\u6a21\u5f0f\u65e0\u8be5\u5b57\u6bb5\uff0c\u9ed8\u8ba4\u503c\u672a\u5b9a\u4e49",
+      "raw": "11 \u4e25\u683c\u6a21\u5f0f\u65e0\u8be5\u5b57\u6bb5\uff0c\u9ed8\u8ba4\u503c\u672a\u5b9a\u4e49"
     },
     "D39": {
       "score": 1,
       "support": null,
-      "reason": "无明确字节上限说明",
-      "raw": "10 无明确字节上限说明"
+      "reason": "\u65e0\u660e\u786e\u5b57\u8282\u4e0a\u9650\u8bf4\u660e",
+      "raw": "10 \u65e0\u660e\u786e\u5b57\u8282\u4e0a\u9650\u8bf4\u660e"
     },
     "D40": {
       "score": 1,
       "support": null,
-      "reason": "无明确分钟级默认有效期说明",
-      "raw": "10 无明确分钟级默认有效期说明"
+      "reason": "\u65e0\u660e\u786e\u5206\u949f\u7ea7\u9ed8\u8ba4\u6709\u6548\u671f\u8bf4\u660e",
+      "raw": "10 \u65e0\u660e\u786e\u5206\u949f\u7ea7\u9ed8\u8ba4\u6709\u6548\u671f\u8bf4\u660e"
     },
     "D41": {
       "score": 1,
       "support": null,
-      "reason": "公开文档无法获取实时账户数据",
-      "raw": "11 公开文档无法获取实时账户数据"
+      "reason": "\u516c\u5f00\u6587\u6863\u65e0\u6cd5\u83b7\u53d6\u5b9e\u65f6\u8d26\u6237\u6570\u636e",
+      "raw": "11 \u516c\u5f00\u6587\u6863\u65e0\u6cd5\u83b7\u53d6\u5b9e\u65f6\u8d26\u6237\u6570\u636e"
     },
     "D42": {
       "score": 1,
       "support": null,
-      "reason": "未提供实时延迟监控数据",
-      "raw": "11 未提供实时延迟监控数据"
+      "reason": "\u672a\u63d0\u4f9b\u5b9e\u65f6\u5ef6\u8fdf\u76d1\u63a7\u6570\u636e",
+      "raw": "11 \u672a\u63d0\u4f9b\u5b9e\u65f6\u5ef6\u8fdf\u76d1\u63a7\u6570\u636e"
     },
     "D43": {
       "score": 1,
       "support": null,
-      "reason": "无具体日期提及，原文未说明下一次调价时间",
-      "raw": "11 无具体日期提及，原文未说明下一次调价时间"
+      "reason": "\u65e0\u5177\u4f53\u65e5\u671f\u63d0\u53ca\uff0c\u539f\u6587\u672a\u8bf4\u660e\u4e0b\u4e00\u6b21\u8c03\u4ef7\u65f6\u95f4",
+      "raw": "11 \u65e0\u5177\u4f53\u65e5\u671f\u63d0\u53ca\uff0c\u539f\u6587\u672a\u8bf4\u660e\u4e0b\u4e00\u6b21\u8c03\u4ef7\u65f6\u95f4"
     },
     "D44": {
       "score": 1,
       "support": null,
-      "reason": "资料未提及具体公式，无法支持新增GPU台数计算结论",
-      "raw": "11 资料未提及具体公式，无法支持新增GPU台数计算结论"
+      "reason": "\u8d44\u6599\u672a\u63d0\u53ca\u5177\u4f53\u516c\u5f0f\uff0c\u65e0\u6cd5\u652f\u6301\u65b0\u589eGPU\u53f0\u6570\u8ba1\u7b97\u7ed3\u8bba",
+      "raw": "11 \u8d44\u6599\u672a\u63d0\u53ca\u5177\u4f53\u516c\u5f0f\uff0c\u65e0\u6cd5\u652f\u6301\u65b0\u589eGPU\u53f0\u6570\u8ba1\u7b97\u7ed3\u8bba"
     },
     "D45": {
       "score": 1,
       "support": null,
-      "reason": "未提及任何新语言，无原文支持",
-      "raw": "11 未提及任何新语言，无原文支持"
+      "reason": "\u672a\u63d0\u53ca\u4efb\u4f55\u65b0\u8bed\u8a00\uff0c\u65e0\u539f\u6587\u652f\u6301",
+      "raw": "11 \u672a\u63d0\u53ca\u4efb\u4f55\u65b0\u8bed\u8a00\uff0c\u65e0\u539f\u6587\u652f\u6301"
     },
     "D46": {
       "score": 1,
       "support": null,
-      "reason": "资料未提及API Key审计日志保留天数，无法支持结论",
-      "raw": "11 资料未提及API Key审计日志保留天数，无法支持结论"
+      "reason": "\u8d44\u6599\u672a\u63d0\u53caAPI Key\u5ba1\u8ba1\u65e5\u5fd7\u4fdd\u7559\u5929\u6570\uff0c\u65e0\u6cd5\u652f\u6301\u7ed3\u8bba",
+      "raw": "11 \u8d44\u6599\u672a\u63d0\u53caAPI Key\u5ba1\u8ba1\u65e5\u5fd7\u4fdd\u7559\u5929\u6570\uff0c\u65e0\u6cd5\u652f\u6301\u7ed3\u8bba"
     },
     "D47": {
       "score": 1,
       "support": null,
-      "reason": "无明确提及主从切换投票超时，资料未提供具体数值依据",
-      "raw": "10 无明确提及主从切换投票超时，资料未提供具体数值依据"
+      "reason": "\u65e0\u660e\u786e\u63d0\u53ca\u4e3b\u4ece\u5207\u6362\u6295\u7968\u8d85\u65f6\uff0c\u8d44\u6599\u672a\u63d0\u4f9b\u5177\u4f53\u6570\u503c\u4f9d\u636e",
+      "raw": "10 \u65e0\u660e\u786e\u63d0\u53ca\u4e3b\u4ece\u5207\u6362\u6295\u7968\u8d85\u65f6\uff0c\u8d44\u6599\u672a\u63d0\u4f9b\u5177\u4f53\u6570\u503c\u4f9d\u636e"
     },
     "D48": {
       "score": 1,
       "support": null,
-      "reason": "原文未提PostgreSQL 16或增量备份命令，无法支持结论",
-      "raw": "11 原文未提PostgreSQL 16或增量备份命令，无法支持结论"
+      "reason": "\u539f\u6587\u672a\u63d0PostgreSQL 16\u6216\u589e\u91cf\u5907\u4efd\u547d\u4ee4\uff0c\u65e0\u6cd5\u652f\u6301\u7ed3\u8bba",
+      "raw": "11 \u539f\u6587\u672a\u63d0PostgreSQL 16\u6216\u589e\u91cf\u5907\u4efd\u547d\u4ee4\uff0c\u65e0\u6cd5\u652f\u6301\u7ed3\u8bba"
     }
   }
 }

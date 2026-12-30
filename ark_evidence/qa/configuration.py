@@ -38,7 +38,11 @@ def preview_configuration(platform="", shell="", scope=""):
     trace = {"tool": "preview_ark_key", "args": {}, "executed": False}
     if not platform or not shell or not scope:
         return dict(
-            abstain("clarify", "请选操作系统、终端和生效范围。无需输入密钥。", "missing"),
+            abstain(
+                "clarify",
+                "Choose an operating system, shell and scope. Leave out credentials.",
+                "missing",
+            ),
             trace=trace,
         )
     if (
@@ -48,7 +52,11 @@ def preview_configuration(platform="", shell="", scope=""):
         or (scope == "machine" and platform != "Windows")
     ):
         return dict(
-            abstain("refuse", "工具不支持这组平台、终端和范围。请核对所选条件。", "unsupported"),
+            abstain(
+                "refuse",
+                "This combination of platform, shell and scope is unsupported. Check your selection.",
+                "unsupported",
+            ),
             trace=trace,
         )
     trace["args"] = dict(platform=platform, shell=shell, scope=scope)
@@ -67,7 +75,7 @@ def preview_configuration(platform="", shell="", scope=""):
         def command(n, expected):
             text = refs[n]["quote"].strip()
             if text != expected:
-                raise ValueError("原文命令已变化")
+                raise ValueError("The source command has changed")
             commands.append(text)
 
         export = f'export ARK_API_KEY="{PLACEHOLDER}"'
@@ -78,14 +86,23 @@ def preview_configuration(platform="", shell="", scope=""):
             else:
                 n, text = (95, ps) if shell == "PowerShell" else (46, export)
             command(n, text)
-            cite(f"{platform} 的 {shell} 临时变量只在当前终端会话有效，关闭后失效。", 14, n)
+            cite(
+                f"Temporary {shell} variables on {platform} expire when this session closes.", 14, n
+            )
         elif platform == "Windows":
             system = scope == "machine"
-            label = "系统变量，需要管理员权限" if system else "用户变量"
+            label = (
+                "a system variable with administrator privileges" if system else "a user variable"
+            )
             if shell == "CMD":
                 n = 142 if system else 139
                 command(n, f'setx ARK_API_KEY "{PLACEHOLDER}"' + (" /m" if system else ""))
-                cite("设置" + label + "。setx 写入后需新开命令提示符窗口。", n - 1, n, 145)
+                cite(
+                    "Set " + label + ". After setx, open a new Command Prompt window.",
+                    n - 1,
+                    n,
+                    145,
+                )
             else:
                 n = 164 if system else 161
                 target = "Machine" if system else "User"
@@ -93,12 +110,12 @@ def preview_configuration(platform="", shell="", scope=""):
                     n,
                     f'[Environment]::SetEnvironmentVariable("ARK_API_KEY", "{PLACEHOLDER}", "{target}")',
                 )
-                cite("在 Windows PowerShell 中设置" + label + "。", n - 1, n)
+                cite("Use Windows PowerShell to set " + label + ".", n - 1, n)
         elif shell == "PowerShell":
             command(110, ps)
             command(116, ". $profile")
             cite(
-                "把第一行加入 PowerShell 配置文件 $profile，保存后在终端执行第二行或重启 PowerShell。",
+                "Append the first line to $profile, save it and run the second line or restart PowerShell.",
                 104,
                 107,
                 110,
@@ -112,14 +129,19 @@ def preview_configuration(platform="", shell="", scope=""):
             command(75, export)
             command(refresh, "source " + file_name)
             cite(
-                f"把第一行写入 {file_name} 末尾，保存后在终端执行第二行。", loc, 71, 75, 78, refresh
+                f"Append the first line to {file_name}, save it and run the second line in your terminal.",
+                loc,
+                71,
+                75,
+                78,
+                refresh,
             )
             cite(
-                "Zsh 每次启动都会加载此文件。" if zsh else "Bash 登录 Shell 会加载此文件。",
+                "Zsh reads this file at startup." if zsh else "Bash login shells read this file.",
                 28 if zsh else 24,
             )
         if PLACEHOLDER not in commands[0]:
-            raise ValueError("占位符缺失")
+            raise ValueError("Missing placeholder")
         return dict(
             action="preview",
             claims=claims,
@@ -129,6 +151,10 @@ def preview_configuration(platform="", shell="", scope=""):
         )
     except (KeyError, ValueError, OSError, IndexError, StopIteration):
         return dict(
-            abstain("refuse", "配置指南缺失或版本不匹配，已停止生成。请先核对快照。", "source"),
+            abstain(
+                "refuse",
+                "The guide is missing or has changed. Check the snapshot before generating commands.",
+                "source",
+            ),
             trace=trace,
         )

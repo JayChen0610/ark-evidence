@@ -25,4 +25,4 @@ results/tool-examples.md
 results/evaluation/human*.json
 results/evaluation/files.sha256
 *.log
-人工抽检-*.json
+human-review-*.json

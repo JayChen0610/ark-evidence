@@ -1,32 +1,41 @@
-# 目录、参数和常规问答评测题集
+# Section lookup, parameter lookup and general questions
 
-[lookup.json](lookup.json) 收录 96 道模拟提问。依据为 2026 年 12 月 22 日归档的 10 篇文档和 430 个切片，范围由 [snapshot.json](../snapshot.json) 确定。拒答标签仅说明这批材料不能证明用户所问的具体结论，不据此断言线上产品不支持相关能力。
+[lookup.json](lookup.json) contains 96 simulated requests grounded in 430 passages from the [December 22, 2026 snapshot](../snapshot.json) of 10 documents. A refusal label means the snapshot lacks evidence for the specific claim. The product may still support the feature.
 
-## 先固定题目，再比较方案
+## Split design
 
-每套前 24 题有答案，后 24 题无答案。开发集用于调阈值、改提示词和分析失败。锁定方案后再看留出集。同一套内每个场景各有 8 道有答案题和 8 道无答案题。
+The first 24 questions in each split have documented answers. The last 24 require a refusal. Each task contributes eight questions to each half. The development split supported prompt comparisons, threshold selection and error analysis. We examined the holdout after fixing the initial policy.
 
-| 场景 | 开发集有答案 | 开发集无答案 | 留出集有答案 | 留出集无答案 |
-|---|---|---|---|---|
-| 查目录 | D01–08 | D25–32 | H01–08 | H25–32 |
-| 查参数 | D09–16 | D33–40 | H09–16 | H33–40 |
-| 普通问答 | D17–24 | D41–48 | H17–24 | H41–48 |
+| Task | Development, answer | Development, refuse | Holdout, answer | Holdout, refuse |
+| --- | --- | --- | --- | --- |
+| Section lookup | D01–08 | D25–32 | H01–08 | H25–32 |
+| Parameter lookup | D09–16 | D33–40 | H09–16 | H33–40 |
+| General questions | D17–24 | D41–48 | H17–24 | H41–48 |
 
-题目和参考判断由 AI 根据本地原文与切片编写，未依据助手输出调整。两个集合中的题干均唯一，开发集 29 个可接受证据切片与留出集 30 个切片没有重叠。两套仍共用同一批文档，部分证据也在检索基准中使用过，结果适合衡量同一文档集上的表现。抽检时应关注同一文档中不同接口或模型的适用范围。
+AI generated the questions and reference judgments from the local documents and passages before collecting assistant outputs. The 96 questions are distinct. The development set accepts 29 evidence passages and the holdout accepts 30, with no overlap. Both sets use the same documents and share some evidence with the retrieval benchmark. During review, check whether each passage applies to the precise interface or model in the question.
 
-## 怎么读标注
+## Reading the labels
 
-- `split` 是分组，`route` 是预期场景，`expected` 是应回答或应拒答。在线问答时只传 `question`，其余字段留给评测端。
-- `gold` 是可替代的证据切片 ID 列表。任一命中即可算检索命中。核验引用时还要逐条比对回答内容、实际引用行和 `point`。只引对了章节，答案仍可能错误。
-- `point` 给出应答要点或拒答理由，`category` 用于分组。模型专属默认值、通用默认值和示例值需分开。支持多个来源时，按实际出处核实。若发现列表外的有效证据，保留原分数并登记复核结果。
-- 无答案题的 `gold` 为空。48 题包括虚构能力 8 题、虚构字段 8 题、虚构限定 6 题、未公开信息 6 题、其他主题 6 题、错接口 4 题、实时数据 4 题、跨产品 3 题、地域限定 2 题、环境限定 1 题。
-- 误答与拒答须区分。比如 D39 问单个停止词的字节上限，引用支持的停止词个数不能回答这个问题。H37 问 token ID 数量上限，偏差值范围不能作为依据。答非所问也要记为失误。
+| Field | Meaning |
+| --- | --- |
+| `question` | The only value sent to the live assistant. JSON Unicode escapes preserve the original Chinese input. |
+| `split`, `route`, `expected` | Dataset split, intended task and expected action (answer or refuse). |
+| `gold` | Alternative evidence passage IDs. One match counts as a retrieval hit. For unanswerable questions the list is empty. |
+| `point`, `category` | The expected answer or reason to decline, plus a category for analysis. |
 
-## 数据核查
+For citation review, compare every claim with the exact lines cited and the reference point. Finding the right section alone is insufficient. Distinguish general defaults, model-specific defaults and example values. If a valid passage is missing from the accepted list, preserve the original score and record the additional evidence separately.
 
-已检查原始文件哈希、行数、证据 ID、来源地址、行号范围、题干去重和样本分布。普通问答的金标通常可从一个切片直接得到。缺条件追问、多候选选择、故障注入另测，以便这里的两类问题有明确预期。两组各 24 个正例和 24 个反例，单题会改变对应比例约 4.17 个百分点。该样本量下，留出集至少要明确拒答 22 道无答案题，且可回答问题被误拒不超过 2 道。
+The 48 unanswerable questions cover invented features (8), invented fields (8), unsupported conditions (6), undisclosed information (6), unrelated topics (6), wrong interfaces (4), live data (4), other products (3), regional restrictions (2) and environment restrictions (1).
 
-| 对象 | 版本标识 |
-|---|---|
-| 题集文件 SHA-256 | `efe20237f88d6a40beb6bfffd4d96446d36b41200f6157dd118a6989e43de2d2` |
-| 文档切片指纹 | `87faa8ad70b616d54a1c107d4c5dd7aa2fa4c4d8051139d22a28baef6ed45816` |
+D39 asks for a byte limit on one stop sequence. A limit on the number of sequences answers a different question. H37 asks how many token IDs a request can contain. A range of bias values provides no evidence for that count. Answering either question with the related fact counts as an error.
+
+## Data checks
+
+Validation covers file hashes, line counts, passage IDs, source URLs, line ranges, question uniqueness and class balance. Most general questions can be answered from one passage. Missing details, multiple matches and injected failures are tested in a separate [tool replay](../../results/evaluation/tool-replay.csv) so the expected action remains unambiguous here.
+
+With 24 positive and 24 negative cases per split, one decision changes the relevant rate by about 4.17 percentage points. Meeting the refusal targets on H requires at least 22 explicit refusals on unanswerable questions and at most two false refusals on answerable ones.
+
+| Artifact | Identifier |
+| --- | --- |
+| Original UTF-8 question file, SHA-256 before JSON escaping | `efe20237f88d6a40beb6bfffd4d96446d36b41200f6157dd118a6989e43de2d2` |
+| Passage fingerprint | `87faa8ad70b616d54a1c107d4c5dd7aa2fa4c4d8051139d22a28baef6ed45816` |

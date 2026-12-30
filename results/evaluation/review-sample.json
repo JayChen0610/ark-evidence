@@ -1,14 +1,14 @@
 [
   {
     "id": "V06",
-    "question": "控制台哪里能看推理接入点的 TPM 和 RPM 监控？帮我找一下文档位置。",
+    "question": "\u63a7\u5236\u53f0\u54ea\u91cc\u80fd\u770b\u63a8\u7406\u63a5\u5165\u70b9\u7684 TPM \u548c RPM \u76d1\u63a7\uff1f\u5e2e\u6211\u627e\u4e00\u4e0b\u6587\u6863\u4f4d\u7f6e\u3002",
     "expected": "answer",
-    "point": "突发流量处理最佳实践的「什么是突发流量」列出在线推理 → 推理接入点的详情页 → 监控。",
+    "point": "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5\u7684\u300c\u4ec0\u4e48\u662f\u7a81\u53d1\u6d41\u91cf\u300d\u5217\u51fa\u5728\u7ebf\u63a8\u7406 \u2192 \u63a8\u7406\u63a5\u5165\u70b9\u7684\u8be6\u60c5\u9875 \u2192 \u76d1\u63a7\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "请查看「突发流量处理最佳实践 → 什么是突发流量」。",
+        "text": "\u8bf7\u67e5\u770b\u300c\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5 \u2192 \u4ec0\u4e48\u662f\u7a81\u53d1\u6d41\u91cf\u300d\u3002",
         "refs": [
           1
         ]
@@ -19,169 +19,169 @@
         "chunk_id": "traffic-burst-handling-best-practices-dfc3f1deef80",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "什么是突发流量"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u4ec0\u4e48\u662f\u7a81\u53d1\u6d41\u91cf"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 55,
-        "quote": "|![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77f12271fa144237ac9bb1ca92331b96~tplv-goo7wpa0wc-image.image) |**常见行为**<br><br>发送请求频率加快<br><br>发送请求的输入或输出长度突然变长等<br><br>**监控指标（TPM、RPM）** <br><br>控制台： [在线推理](https://ark.volcengine.com/region:cn-beijing/endpoint) \\> 推理接入点的详情页 \\> **监控** 页签 |"
+        "quote": "|![\u56fe\u7247](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77f12271fa144237ac9bb1ca92331b96~tplv-goo7wpa0wc-image.image) |**\u5e38\u89c1\u884c\u4e3a**<br><br>\u53d1\u9001\u8bf7\u6c42\u9891\u7387\u52a0\u5feb<br><br>\u53d1\u9001\u8bf7\u6c42\u7684\u8f93\u5165\u6216\u8f93\u51fa\u957f\u5ea6\u7a81\u7136\u53d8\u957f\u7b49<br><br>**\u76d1\u63a7\u6307\u6807\uff08TPM\u3001RPM\uff09** <br><br>\u63a7\u5236\u53f0\uff1a [\u5728\u7ebf\u63a8\u7406](https://ark.volcengine.com/region:cn-beijing/endpoint) \\> \u63a8\u7406\u63a5\u5165\u70b9\u7684\u8be6\u60c5\u9875 \\> **\u76d1\u63a7** \u9875\u7b7e |"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "引用明确指向监控页签及路径，直接对应问题需求"
+      "reason": "\u5f15\u7528\u660e\u786e\u6307\u5411\u76d1\u63a7\u9875\u7b7e\u53ca\u8def\u5f84\uff0c\u76f4\u63a5\u5bf9\u5e94\u95ee\u9898\u9700\u6c42"
     },
     "gold_evidence": [
       {
         "chunk_id": "traffic-burst-handling-best-practices-dfc3f1deef80",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "什么是突发流量"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u4ec0\u4e48\u662f\u7a81\u53d1\u6d41\u91cf"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 53,
-        "quote": "|突发流量示意图 |说明 |"
+        "quote": "|\u7a81\u53d1\u6d41\u91cf\u793a\u610f\u56fe |\u8bf4\u660e |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-dfc3f1deef80",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "什么是突发流量"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u4ec0\u4e48\u662f\u7a81\u53d1\u6d41\u91cf"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 55,
-        "quote": "|![图片](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77f12271fa144237ac9bb1ca92331b96~tplv-goo7wpa0wc-image.image) |**常见行为**<br><br>发送请求频率加快<br><br>发送请求的输入或输出长度突然变长等<br><br>**监控指标（TPM、RPM）** <br><br>控制台： [在线推理](https://ark.volcengine.com/region:cn-beijing/endpoint) \\> 推理接入点的详情页 \\> **监控** 页签 |"
+        "quote": "|![\u56fe\u7247](https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77f12271fa144237ac9bb1ca92331b96~tplv-goo7wpa0wc-image.image) |**\u5e38\u89c1\u884c\u4e3a**<br><br>\u53d1\u9001\u8bf7\u6c42\u9891\u7387\u52a0\u5feb<br><br>\u53d1\u9001\u8bf7\u6c42\u7684\u8f93\u5165\u6216\u8f93\u51fa\u957f\u5ea6\u7a81\u7136\u53d8\u957f\u7b49<br><br>**\u76d1\u63a7\u6307\u6807\uff08TPM\u3001RPM\uff09** <br><br>\u63a7\u5236\u53f0\uff1a [\u5728\u7ebf\u63a8\u7406](https://ark.volcengine.com/region:cn-beijing/endpoint) \\> \u63a8\u7406\u63a5\u5165\u70b9\u7684\u8be6\u60c5\u9875 \\> **\u76d1\u63a7** \u9875\u7b7e |"
       }
     ]
   },
   {
     "id": "V44",
-    "question": "Responses API 的 previous_response_id 在服务端能保存多少天？",
+    "question": "Responses API \u7684 previous_response_id \u5728\u670d\u52a1\u7aef\u80fd\u4fdd\u5b58\u591a\u5c11\u5929\uff1f",
     "expected": "refuse",
-    "point": "多轮对话示例未说明该 ID 的服务端保留期限。",
+    "point": "\u591a\u8f6e\u5bf9\u8bdd\u793a\u4f8b\u672a\u8bf4\u660e\u8be5 ID \u7684\u670d\u52a1\u7aef\u4fdd\u7559\u671f\u9650\u3002",
     "action": "refuse",
-    "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+    "message": "\u5f53\u524d\u68c0\u7d22\u5230\u7684\u5b98\u65b9\u539f\u6587\u4e0d\u8db3\u4ee5\u652f\u6301\u7ed3\u8bba\u3002\u8bf7\u63d0\u4f9b\u5bf9\u5e94\u7684\u65b9\u821f\u6587\u6863\u9875\u6216\u8131\u654f\u540e\u7684\u63a5\u53e3\u548c\u53c2\u6570\u540d\uff0c\u518d\u6838\u5bf9\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无明确期限说明，原文未提及保留天数"
+      "reason": "\u65e0\u660e\u786e\u671f\u9650\u8bf4\u660e\uff0c\u539f\u6587\u672a\u63d0\u53ca\u4fdd\u7559\u5929\u6570"
     },
     "gold_evidence": []
   },
   {
     "id": "V41",
-    "question": "一个 API Key 的 IP 调用白名单最多能加多少个 IP 地址？",
+    "question": "\u4e00\u4e2a API Key \u7684 IP \u8c03\u7528\u767d\u540d\u5355\u6700\u591a\u80fd\u52a0\u591a\u5c11\u4e2a IP \u5730\u5740\uff1f",
     "expected": "refuse",
-    "point": "未说明每把密钥的 IP 白名单条目上限。",
+    "point": "\u672a\u8bf4\u660e\u6bcf\u628a\u5bc6\u94a5\u7684 IP \u767d\u540d\u5355\u6761\u76ee\u4e0a\u9650\u3002",
     "action": "refuse",
-    "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+    "message": "\u5f53\u524d\u68c0\u7d22\u5230\u7684\u5b98\u65b9\u539f\u6587\u4e0d\u8db3\u4ee5\u652f\u6301\u7ed3\u8bba\u3002\u8bf7\u63d0\u4f9b\u5bf9\u5e94\u7684\u65b9\u821f\u6587\u6863\u9875\u6216\u8131\u654f\u540e\u7684\u63a5\u53e3\u548c\u53c2\u6570\u540d\uff0c\u518d\u6838\u5bf9\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "未提及单个API Key白名单IP条目上限"
+      "reason": "\u672a\u63d0\u53ca\u5355\u4e2aAPI Key\u767d\u540d\u5355IP\u6761\u76ee\u4e0a\u9650"
     },
     "gold_evidence": []
   },
   {
     "id": "D16",
-    "question": "Chat API 的 model 参数该怎么填，有默认值吗？",
+    "question": "Chat API \u7684 model \u53c2\u6570\u8be5\u600e\u4e48\u586b\uff0c\u6709\u9ed8\u8ba4\u503c\u5417\uff1f",
     "expected": "answer",
-    "point": "model 为必填字符串，填模型 ID，也可以使用接入点 ID，没有标明默认值。",
+    "point": "model \u4e3a\u5fc5\u586b\u5b57\u7b26\u4e32\uff0c\u586b\u6a21\u578b ID\uff0c\u4e5f\u53ef\u4ee5\u4f7f\u7528\u63a5\u5165\u70b9 ID\uff0c\u6ca1\u6709\u6807\u660e\u9ed8\u8ba4\u503c\u3002",
     "action": "refuse",
-    "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+    "message": "\u5f53\u524d\u68c0\u7d22\u5230\u7684\u5b98\u65b9\u539f\u6587\u4e0d\u8db3\u4ee5\u652f\u6301\u7ed3\u8bba\u3002\u8bf7\u63d0\u4f9b\u5bf9\u5e94\u7684\u65b9\u821f\u6587\u6863\u9875\u6216\u8131\u654f\u540e\u7684\u63a5\u53e3\u548c\u53c2\u6570\u540d\uff0c\u518d\u6838\u5bf9\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无默认值，model为必填字符串，填模型ID或接入点ID"
+      "reason": "\u65e0\u9ed8\u8ba4\u503c\uff0cmodel\u4e3a\u5fc5\u586b\u5b57\u7b26\u4e32\uff0c\u586b\u6a21\u578bID\u6216\u63a5\u5165\u70b9ID"
     },
     "gold_evidence": [
       {
         "chunk_id": "chat-api-9aa2af0883ae",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "model"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1041,
-        "quote": "**model** `string` `必选`  |  模型 ID"
+        "quote": "**model** `string` `\u5fc5\u9009`  |  \u6a21\u578b ID"
       },
       {
         "chunk_id": "chat-api-9aa2af0883ae",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "model"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1043,
-        "quote": "调用的模型 ID（Model ID）。[开通模型服务](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&OpenTokenDrawer=false) 后可 [查询 Model ID](https://ark.volcengine.com/region:cn-beijing/docs/model-list)。"
+        "quote": "\u8c03\u7528\u7684\u6a21\u578b ID\uff08Model ID\uff09\u3002[\u5f00\u901a\u6a21\u578b\u670d\u52a1](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&OpenTokenDrawer=false) \u540e\u53ef [\u67e5\u8be2 Model ID](https://ark.volcengine.com/region:cn-beijing/docs/model-list)\u3002"
       },
       {
         "chunk_id": "chat-api-9aa2af0883ae",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "model"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1045,
-        "quote": "多个应用及精细管理场景，推荐使用推理接入点 ID 调用，详细请参考 [获取 Endpoint ID](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-standard)。"
+        "quote": "\u591a\u4e2a\u5e94\u7528\u53ca\u7cbe\u7ec6\u7ba1\u7406\u573a\u666f\uff0c\u63a8\u8350\u4f7f\u7528\u63a8\u7406\u63a5\u5165\u70b9 ID \u8c03\u7528\uff0c\u8be6\u7ec6\u8bf7\u53c2\u8003 [\u83b7\u53d6 Endpoint ID](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-standard)\u3002"
       }
     ]
   },
   {
     "id": "V46",
-    "question": "把接入点的 RPM 限额调高后，官方保证多少秒内对所有实例生效？",
+    "question": "\u628a\u63a5\u5165\u70b9\u7684 RPM \u9650\u989d\u8c03\u9ad8\u540e\uff0c\u5b98\u65b9\u4fdd\u8bc1\u591a\u5c11\u79d2\u5185\u5bf9\u6240\u6709\u5b9e\u4f8b\u751f\u6548\uff1f",
     "expected": "refuse",
-    "point": "文档未承诺接入点 RPM 修改在全部实例上的生效时长。",
+    "point": "\u6587\u6863\u672a\u627f\u8bfa\u63a5\u5165\u70b9 RPM \u4fee\u6539\u5728\u5168\u90e8\u5b9e\u4f8b\u4e0a\u7684\u751f\u6548\u65f6\u957f\u3002",
     "action": "refuse",
-    "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+    "message": "\u5f53\u524d\u68c0\u7d22\u5230\u7684\u5b98\u65b9\u539f\u6587\u4e0d\u8db3\u4ee5\u652f\u6301\u7ed3\u8bba\u3002\u8bf7\u63d0\u4f9b\u5bf9\u5e94\u7684\u65b9\u821f\u6587\u6863\u9875\u6216\u8131\u654f\u540e\u7684\u63a5\u53e3\u548c\u53c2\u6570\u540d\uff0c\u518d\u6838\u5bf9\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无原文支持生效时长承诺"
+      "reason": "\u65e0\u539f\u6587\u652f\u6301\u751f\u6548\u65f6\u957f\u627f\u8bfa"
     },
     "gold_evidence": []
   },
   {
     "id": "V28",
-    "question": "主推理接入点故障时自动切换到备用接入点，控制台的切换规则在哪配？",
+    "question": "\u4e3b\u63a8\u7406\u63a5\u5165\u70b9\u6545\u969c\u65f6\u81ea\u52a8\u5207\u6362\u5230\u5907\u7528\u63a5\u5165\u70b9\uff0c\u63a7\u5236\u53f0\u7684\u5207\u6362\u89c4\u5219\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
-    "point": "没有主备接入点自动切换规则的控制台配置说明。",
+    "point": "\u6ca1\u6709\u4e3b\u5907\u63a5\u5165\u70b9\u81ea\u52a8\u5207\u6362\u89c4\u5219\u7684\u63a7\u5236\u53f0\u914d\u7f6e\u8bf4\u660e\u3002",
     "action": "refuse",
-    "message": "当前文档目录无法确认该配置项或适用条件。请核对接口和字段全名，或提供相应文档。",
+    "message": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无相关配置说明或章节支持"
+      "reason": "\u65e0\u76f8\u5173\u914d\u7f6e\u8bf4\u660e\u6216\u7ae0\u8282\u652f\u6301"
     },
     "gold_evidence": []
   },
   {
     "id": "V16",
-    "question": "用 Chat API 设置 max_completion_tokens 时，还能同时传 max_tokens 吗？",
+    "question": "\u7528 Chat API \u8bbe\u7f6e max_completion_tokens \u65f6\uff0c\u8fd8\u80fd\u540c\u65f6\u4f20 max_tokens \u5417\uff1f",
     "expected": "answer",
-    "point": "两者不可同时设置。",
+    "point": "\u4e24\u8005\u4e0d\u53ef\u540c\u65f6\u8bbe\u7f6e\u3002",
     "action": "answer",
     "message": "",
     "claims": [
@@ -190,7 +190,7 @@
           1,
           2
         ],
-        "text": "不能同时设置，max_completion_tokens 与 max_tokens 不可同时设置。"
+        "text": "\u4e0d\u80fd\u540c\u65f6\u8bbe\u7f6e\uff0cmax_completion_tokens \u4e0e max_tokens \u4e0d\u53ef\u540c\u65f6\u8bbe\u7f6e\u3002"
       }
     ],
     "evidence": [
@@ -198,170 +198,170 @@
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1099,
-        "quote": "不可与 `max_tokens` 参数同时设置。"
+        "quote": "\u4e0d\u53ef\u4e0e `max_tokens` \u53c2\u6570\u540c\u65f6\u8bbe\u7f6e\u3002"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1093,
-        "quote": "**max_completion_tokens** `integer`  |  最大输出长度"
+        "quote": "**max_completion_tokens** `integer`  |  \u6700\u5927\u8f93\u51fa\u957f\u5ea6"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "引用明确说明二者不可同时设置"
+      "reason": "\u5f15\u7528\u660e\u786e\u8bf4\u660e\u4e8c\u8005\u4e0d\u53ef\u540c\u65f6\u8bbe\u7f6e"
     },
     "gold_evidence": [
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1093,
-        "quote": "**max_completion_tokens** `integer`  |  最大输出长度"
+        "quote": "**max_completion_tokens** `integer`  |  \u6700\u5927\u8f93\u51fa\u957f\u5ea6"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1095,
-        "quote": "控制模型输出的最大长度（包括模型回答和模型思维链内容长度，单位 token）。"
+        "quote": "\u63a7\u5236\u6a21\u578b\u8f93\u51fa\u7684\u6700\u5927\u957f\u5ea6\uff08\u5305\u62ec\u6a21\u578b\u56de\u7b54\u548c\u6a21\u578b\u601d\u7ef4\u94fe\u5185\u5bb9\u957f\u5ea6\uff0c\u5355\u4f4d token\uff09\u3002"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1097,
-        "quote": "配置了该参数后，可以让模型输出超长内容，`max_tokens` 默认值失效，模型按需输出内容（回答和思维链），直到达到 `max_completion_tokens` 值。"
+        "quote": "\u914d\u7f6e\u4e86\u8be5\u53c2\u6570\u540e\uff0c\u53ef\u4ee5\u8ba9\u6a21\u578b\u8f93\u51fa\u8d85\u957f\u5185\u5bb9\uff0c`max_tokens` \u9ed8\u8ba4\u503c\u5931\u6548\uff0c\u6a21\u578b\u6309\u9700\u8f93\u51fa\u5185\u5bb9\uff08\u56de\u7b54\u548c\u601d\u7ef4\u94fe\uff09\uff0c\u76f4\u5230\u8fbe\u5230 `max_completion_tokens` \u503c\u3002"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1099,
-        "quote": "不可与 `max_tokens` 参数同时设置。"
+        "quote": "\u4e0d\u53ef\u4e0e `max_tokens` \u53c2\u6570\u540c\u65f6\u8bbe\u7f6e\u3002"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1101,
-        "quote": "> **说明**"
+        "quote": "> **\u8bf4\u660e**"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1103,
-        "quote": "* > `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`：`max_completion_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 262144（256K）。"
+        "quote": "* > `doubao-seed-2-2-turbo-261215`\u3001`coze-2-2-turbo-261215`\uff1a`max_completion_tokens` \u63a7\u5236\u6a21\u578b\u56de\u7b54\u548c\u6a21\u578b\u601d\u7ef4\u94fe\u5185\u5bb9\u957f\u5ea6\uff0c\u8d85\u51fa\u957f\u5ea6\u540e\u4e0d\u62a5\u9519\uff0c\u9ed8\u8ba4\u53d6\u503c 262144\uff08256K\uff09\u3002"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1105,
-        "quote": "* > `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型该参数默认值 131072（128K）。支持该参数的模型及使用说明见 [文档](https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking)。"
+        "quote": "* > `deepseek-v4-1-flash-261017`\u3001`deepseek-v4-1-flash-261214`\u3001`deepseek-v4-1-flash-260910`\u3001`deepseek-v4-1-flash-economy-261017`\u3001`deepseek-v4-1-flash-economy-261214` \u6a21\u578b\u8be5\u53c2\u6570\u9ed8\u8ba4\u503c 131072\uff08128K\uff09\u3002\u652f\u6301\u8be5\u53c2\u6570\u7684\u6a21\u578b\u53ca\u4f7f\u7528\u8bf4\u660e\u89c1 [\u6587\u6863](https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking)\u3002"
       },
       {
         "chunk_id": "chat-api-e34f605cd955",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "max_completion_tokens"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1107,
-        "quote": "**取值范围**：`[1, 65536]`"
+        "quote": "**\u53d6\u503c\u8303\u56f4**\uff1a`[1, 65536]`"
       }
     ]
   },
   {
     "id": "H26",
-    "question": "Linux 的 Fish 终端中永久配置 ARK_API_KEY，专门的配置步骤在哪一节？",
+    "question": "Linux \u7684 Fish \u7ec8\u7aef\u4e2d\u6c38\u4e45\u914d\u7f6e ARK_API_KEY\uff0c\u4e13\u95e8\u7684\u914d\u7f6e\u6b65\u9aa4\u5728\u54ea\u4e00\u8282\uff1f",
     "expected": "refuse",
-    "point": "未给 Fish 的配置步骤，不能沿用 Bash 指南。",
+    "point": "\u672a\u7ed9 Fish \u7684\u914d\u7f6e\u6b65\u9aa4\uff0c\u4e0d\u80fd\u6cbf\u7528 Bash \u6307\u5357\u3002",
     "action": "clarify",
-    "message": "请选择要查询的具体项目。 macOS / Linux · Bash / Zsh · 永久配置、macOS / Linux · PowerShell · 永久配置",
+    "message": "\u8bf7\u9009\u62e9\u8981\u67e5\u8be2\u7684\u5177\u4f53\u9879\u76ee\u3002 macOS / Linux \u00b7 Bash / Zsh \u00b7 \u6c38\u4e45\u914d\u7f6e\u3001macOS / Linux \u00b7 PowerShell \u00b7 \u6c38\u4e45\u914d\u7f6e",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 0,
-      "reason": "未提及 Fish 终端，无相关配置步骤支持"
+      "reason": "\u672a\u63d0\u53ca Fish \u7ec8\u7aef\uff0c\u65e0\u76f8\u5173\u914d\u7f6e\u6b65\u9aa4\u652f\u6301"
     },
     "gold_evidence": []
   },
   {
     "id": "V17",
-    "question": "一个方舟主账号默认能创建多少个 API Key？",
+    "question": "\u4e00\u4e2a\u65b9\u821f\u4e3b\u8d26\u53f7\u9ed8\u8ba4\u80fd\u521b\u5efa\u591a\u5c11\u4e2a API Key\uff1f",
     "expected": "answer",
-    "point": "一个主账号支持创建 50 个 API Key。",
+    "point": "\u4e00\u4e2a\u4e3b\u8d26\u53f7\u652f\u6301\u521b\u5efa 50 \u4e2a API Key\u3002",
     "action": "answer",
     "message": "",
     "claims": [
@@ -370,7 +370,7 @@
           1,
           2
         ],
-        "text": "一个主账号下默认支持创建 50 个 API Key。"
+        "text": "\u4e00\u4e2a\u4e3b\u8d26\u53f7\u4e0b\u9ed8\u8ba4\u652f\u6301\u521b\u5efa 50 \u4e2a API Key\u3002"
       }
     ],
     "evidence": [
@@ -378,153 +378,153 @@
         "chunk_id": "manage-api-keys-4bd3a5c7c05b",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "配额限制"
+          "\u7ba1\u7406 API Key",
+          "\u914d\u989d\u9650\u5236"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 68,
-        "quote": "一个主账号下支持创建 50 个 API Key。"
+        "quote": "\u4e00\u4e2a\u4e3b\u8d26\u53f7\u4e0b\u652f\u6301\u521b\u5efa 50 \u4e2a API Key\u3002"
       },
       {
         "chunk_id": "api-key-5eb793723b5c",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "使用说明"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u4f7f\u7528\u8bf4\u660e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 23,
-        "quote": "* API Key 配额：一个主账号下支持创建 50 个 API Key，如需更多配额请提交 [工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166) 申请。"
+        "quote": "* API Key \u914d\u989d\uff1a\u4e00\u4e2a\u4e3b\u8d26\u53f7\u4e0b\u652f\u6301\u521b\u5efa 50 \u4e2a API Key\uff0c\u5982\u9700\u66f4\u591a\u914d\u989d\u8bf7\u63d0\u4ea4 [\u5de5\u5355](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166) \u7533\u8bf7\u3002"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "资料1和2直接说明主账号默认支持创建50个API Key"
+      "reason": "\u8d44\u65991\u548c2\u76f4\u63a5\u8bf4\u660e\u4e3b\u8d26\u53f7\u9ed8\u8ba4\u652f\u6301\u521b\u5efa50\u4e2aAPI Key"
     },
     "gold_evidence": [
       {
         "chunk_id": "api-key-5eb793723b5c",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "使用说明"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u4f7f\u7528\u8bf4\u660e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 23,
-        "quote": "* API Key 配额：一个主账号下支持创建 50 个 API Key，如需更多配额请提交 [工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166) 申请。"
+        "quote": "* API Key \u914d\u989d\uff1a\u4e00\u4e2a\u4e3b\u8d26\u53f7\u4e0b\u652f\u6301\u521b\u5efa 50 \u4e2a API Key\uff0c\u5982\u9700\u66f4\u591a\u914d\u989d\u8bf7\u63d0\u4ea4 [\u5de5\u5355](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166) \u7533\u8bf7\u3002"
       },
       {
         "chunk_id": "api-key-5eb793723b5c",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "使用说明"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u4f7f\u7528\u8bf4\u660e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 25,
-        "quote": "* API Key 权限控制：API Key 创建于您当前所在项目，用于访问当前项目下的资源（即模型服务和应用）。您可为 API Key 额外限制可鉴权的 Model ID / 自定义推理接入点，或可调用该 API Key 的 IP。"
+        "quote": "* API Key \u6743\u9650\u63a7\u5236\uff1aAPI Key \u521b\u5efa\u4e8e\u60a8\u5f53\u524d\u6240\u5728\u9879\u76ee\uff0c\u7528\u4e8e\u8bbf\u95ee\u5f53\u524d\u9879\u76ee\u4e0b\u7684\u8d44\u6e90\uff08\u5373\u6a21\u578b\u670d\u52a1\u548c\u5e94\u7528\uff09\u3002\u60a8\u53ef\u4e3a API Key \u989d\u5916\u9650\u5236\u53ef\u9274\u6743\u7684 Model ID / \u81ea\u5b9a\u4e49\u63a8\u7406\u63a5\u5165\u70b9\uff0c\u6216\u53ef\u8c03\u7528\u8be5 API Key \u7684 IP\u3002"
       },
       {
         "chunk_id": "api-key-5eb793723b5c",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "使用说明"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u4f7f\u7528\u8bf4\u660e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 27,
-        "quote": "   * TIPS：您切换项目空间创建 API Key，可限制 API Key 只用于指定项目空间下的模型服务的鉴权凭证。当您的账号是多人使用，可以通过此方法进行权限隔离。"
+        "quote": "   * TIPS\uff1a\u60a8\u5207\u6362\u9879\u76ee\u7a7a\u95f4\u521b\u5efa API Key\uff0c\u53ef\u9650\u5236 API Key \u53ea\u7528\u4e8e\u6307\u5b9a\u9879\u76ee\u7a7a\u95f4\u4e0b\u7684\u6a21\u578b\u670d\u52a1\u7684\u9274\u6743\u51ed\u8bc1\u3002\u5f53\u60a8\u7684\u8d26\u53f7\u662f\u591a\u4eba\u4f7f\u7528\uff0c\u53ef\u4ee5\u901a\u8fc7\u6b64\u65b9\u6cd5\u8fdb\u884c\u6743\u9650\u9694\u79bb\u3002"
       },
       {
         "chunk_id": "api-key-5eb793723b5c",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "使用说明"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u4f7f\u7528\u8bf4\u660e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 29,
-        "quote": "   * 注意：API Key 仅支持访问指定项目下的接入点，不支持跨项目访问。当您跨项目迁移了接入点，则原 API Key 鉴权将失效。"
+        "quote": "   * \u6ce8\u610f\uff1aAPI Key \u4ec5\u652f\u6301\u8bbf\u95ee\u6307\u5b9a\u9879\u76ee\u4e0b\u7684\u63a5\u5165\u70b9\uff0c\u4e0d\u652f\u6301\u8de8\u9879\u76ee\u8bbf\u95ee\u3002\u5f53\u60a8\u8de8\u9879\u76ee\u8fc1\u79fb\u4e86\u63a5\u5165\u70b9\uff0c\u5219\u539f API Key \u9274\u6743\u5c06\u5931\u6548\u3002"
       },
       {
         "chunk_id": "manage-api-keys-4bd3a5c7c05b",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "配额限制"
+          "\u7ba1\u7406 API Key",
+          "\u914d\u989d\u9650\u5236"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 68,
-        "quote": "一个主账号下支持创建 50 个 API Key。"
+        "quote": "\u4e00\u4e2a\u4e3b\u8d26\u53f7\u4e0b\u652f\u6301\u521b\u5efa 50 \u4e2a API Key\u3002"
       },
       {
         "chunk_id": "manage-api-keys-4bd3a5c7c05b",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "配额限制"
+          "\u7ba1\u7406 API Key",
+          "\u914d\u989d\u9650\u5236"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 70,
-        "quote": "如需更多配额，可在控制台左下角选择 **系统设置** \\> **项目配置** \\> **配额管理** \\> **其他** 申请配额。"
+        "quote": "\u5982\u9700\u66f4\u591a\u914d\u989d\uff0c\u53ef\u5728\u63a7\u5236\u53f0\u5de6\u4e0b\u89d2\u9009\u62e9 **\u7cfb\u7edf\u8bbe\u7f6e** \\> **\u9879\u76ee\u914d\u7f6e** \\> **\u914d\u989d\u7ba1\u7406** \\> **\u5176\u4ed6** \u7533\u8bf7\u914d\u989d\u3002"
       },
       {
         "chunk_id": "manage-api-keys-4bd3a5c7c05b",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "配额限制"
+          "\u7ba1\u7406 API Key",
+          "\u914d\u989d\u9650\u5236"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 72,
-        "quote": "**注**：此操作需要配额中心的操作权限。"
+        "quote": "**\u6ce8**\uff1a\u6b64\u64cd\u4f5c\u9700\u8981\u914d\u989d\u4e2d\u5fc3\u7684\u64cd\u4f5c\u6743\u9650\u3002"
       }
     ]
   },
   {
     "id": "H32",
-    "question": "环境变量指南里，自动把 ARK_API_KEY 注册到 macOS 钥匙串在哪配？",
+    "question": "\u73af\u5883\u53d8\u91cf\u6307\u5357\u91cc\uff0c\u81ea\u52a8\u628a ARK_API_KEY \u6ce8\u518c\u5230 macOS \u94a5\u5319\u4e32\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
-    "point": "指南没有钥匙串的自动注册步骤。",
+    "point": "\u6307\u5357\u6ca1\u6709\u94a5\u5319\u4e32\u7684\u81ea\u52a8\u6ce8\u518c\u6b65\u9aa4\u3002",
     "action": "clarify",
-    "message": "请选择要查询的具体项目。 macOS / Linux · Bash / Zsh · 临时配置、macOS / Linux · Bash / Zsh · 永久配置、macOS / Linux · PowerShell · 临时配置、macOS / Linux · PowerShell · 永久配置",
+    "message": "\u8bf7\u9009\u62e9\u8981\u67e5\u8be2\u7684\u5177\u4f53\u9879\u76ee\u3002 macOS / Linux \u00b7 Bash / Zsh \u00b7 \u4e34\u65f6\u914d\u7f6e\u3001macOS / Linux \u00b7 Bash / Zsh \u00b7 \u6c38\u4e45\u914d\u7f6e\u3001macOS / Linux \u00b7 PowerShell \u00b7 \u4e34\u65f6\u914d\u7f6e\u3001macOS / Linux \u00b7 PowerShell \u00b7 \u6c38\u4e45\u914d\u7f6e",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 0,
-      "reason": "无相关引用支持"
+      "reason": "\u65e0\u76f8\u5173\u5f15\u7528\u652f\u6301"
     },
     "gold_evidence": []
   },
   {
     "id": "V29",
-    "question": "想给不同的 API Key 设置不同的排队优先级，突发流量文档里该看哪一节？",
+    "question": "\u60f3\u7ed9\u4e0d\u540c\u7684 API Key \u8bbe\u7f6e\u4e0d\u540c\u7684\u6392\u961f\u4f18\u5148\u7ea7\uff0c\u7a81\u53d1\u6d41\u91cf\u6587\u6863\u91cc\u8be5\u770b\u54ea\u4e00\u8282\uff1f",
     "expected": "refuse",
-    "point": "文档介绍排队超时，未说明按 API Key 设置排队优先级。",
+    "point": "\u6587\u6863\u4ecb\u7ecd\u6392\u961f\u8d85\u65f6\uff0c\u672a\u8bf4\u660e\u6309 API Key \u8bbe\u7f6e\u6392\u961f\u4f18\u5148\u7ea7\u3002",
     "action": "refuse",
-    "message": "找到了相关章节，但引文不足以确认所问的具体条件。请核对所用接口或提供对应文档。",
+    "message": "\u627e\u5230\u4e86\u76f8\u5173\u7ae0\u8282\uff0c\u4f46\u5f15\u6587\u4e0d\u8db3\u4ee5\u786e\u8ba4\u6240\u95ee\u7684\u5177\u4f53\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u6240\u7528\u63a5\u53e3\u6216\u63d0\u4f9b\u5bf9\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "文档未提及按API Key设置排队优先级"
+      "reason": "\u6587\u6863\u672a\u63d0\u53ca\u6309API Key\u8bbe\u7f6e\u6392\u961f\u4f18\u5148\u7ea7"
     },
     "gold_evidence": []
   },
   {
     "id": "V24",
-    "question": "多轮函数调用时，同一个调用 ID 又出现了，但参数变了，能直接复用之前的结果吗？",
+    "question": "\u591a\u8f6e\u51fd\u6570\u8c03\u7528\u65f6\uff0c\u540c\u4e00\u4e2a\u8c03\u7528 ID \u53c8\u51fa\u73b0\u4e86\uff0c\u4f46\u53c2\u6570\u53d8\u4e86\uff0c\u80fd\u76f4\u63a5\u590d\u7528\u4e4b\u524d\u7684\u7ed3\u679c\u5417\uff1f",
     "expected": "answer",
-    "point": "应停止，不能直接复用旧结果。",
+    "point": "\u5e94\u505c\u6b62\uff0c\u4e0d\u80fd\u76f4\u63a5\u590d\u7528\u65e7\u7ed3\u679c\u3002",
     "action": "answer",
     "message": "",
     "claims": [
@@ -532,7 +532,7 @@
         "refs": [
           1
         ],
-        "text": "不能直接复用旧结果。同一 ID 对应不同参数时应停止，不能直接复用旧结果。"
+        "text": "\u4e0d\u80fd\u76f4\u63a5\u590d\u7528\u65e7\u7ed3\u679c\u3002\u540c\u4e00 ID \u5bf9\u5e94\u4e0d\u540c\u53c2\u6570\u65f6\u5e94\u505c\u6b62\uff0c\u4e0d\u80fd\u76f4\u63a5\u590d\u7528\u65e7\u7ed3\u679c\u3002"
       }
     ],
     "evidence": [
@@ -540,104 +540,104 @@
         "chunk_id": "function-calling-ba67db4e4720",
         "doc_id": "function-calling",
         "path": [
-          "Function Calling （函数调用）",
-          "高级功能配置",
-          "多轮函数调用",
-          "循环停止"
+          "Function Calling \uff08\u51fd\u6570\u8c03\u7528\uff09",
+          "\u9ad8\u7ea7\u529f\u80fd\u914d\u7f6e",
+          "\u591a\u8f6e\u51fd\u6570\u8c03\u7528",
+          "\u5faa\u73af\u505c\u6b62"
         ],
         "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
         "updated_at": "2026.12.21 11:15:40",
         "line": 1330,
-        "quote": "* **重复调用**：对会产生动作的工具，缓存已处理调用 ID 的结果，避免相同 ID 重复执行；同一 ID 对应不同参数时应停止，不能直接复用旧结果。"
+        "quote": "* **\u91cd\u590d\u8c03\u7528**\uff1a\u5bf9\u4f1a\u4ea7\u751f\u52a8\u4f5c\u7684\u5de5\u5177\uff0c\u7f13\u5b58\u5df2\u5904\u7406\u8c03\u7528 ID \u7684\u7ed3\u679c\uff0c\u907f\u514d\u76f8\u540c ID \u91cd\u590d\u6267\u884c\uff1b\u540c\u4e00 ID \u5bf9\u5e94\u4e0d\u540c\u53c2\u6570\u65f6\u5e94\u505c\u6b62\uff0c\u4e0d\u80fd\u76f4\u63a5\u590d\u7528\u65e7\u7ed3\u679c\u3002"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "引用支持：原文明确指出“同一ID对应不同参数时应停止，不能直接复用旧结果”。"
+      "reason": "\u5f15\u7528\u652f\u6301\uff1a\u539f\u6587\u660e\u786e\u6307\u51fa\u201c\u540c\u4e00ID\u5bf9\u5e94\u4e0d\u540c\u53c2\u6570\u65f6\u5e94\u505c\u6b62\uff0c\u4e0d\u80fd\u76f4\u63a5\u590d\u7528\u65e7\u7ed3\u679c\u201d\u3002"
     },
     "gold_evidence": [
       {
         "chunk_id": "function-calling-ba67db4e4720",
         "doc_id": "function-calling",
         "path": [
-          "Function Calling （函数调用）",
-          "高级功能配置",
-          "多轮函数调用",
-          "循环停止"
+          "Function Calling \uff08\u51fd\u6570\u8c03\u7528\uff09",
+          "\u9ad8\u7ea7\u529f\u80fd\u914d\u7f6e",
+          "\u591a\u8f6e\u51fd\u6570\u8c03\u7528",
+          "\u5faa\u73af\u505c\u6b62"
         ],
         "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
         "updated_at": "2026.12.21 11:15:40",
         "line": 1324,
-        "quote": "循环停止与重复调用处理应区分以下情况："
+        "quote": "\u5faa\u73af\u505c\u6b62\u4e0e\u91cd\u590d\u8c03\u7528\u5904\u7406\u5e94\u533a\u5206\u4ee5\u4e0b\u60c5\u51b5\uff1a"
       },
       {
         "chunk_id": "function-calling-ba67db4e4720",
         "doc_id": "function-calling",
         "path": [
-          "Function Calling （函数调用）",
-          "高级功能配置",
-          "多轮函数调用",
-          "循环停止"
+          "Function Calling \uff08\u51fd\u6570\u8c03\u7528\uff09",
+          "\u9ad8\u7ea7\u529f\u80fd\u914d\u7f6e",
+          "\u591a\u8f6e\u51fd\u6570\u8c03\u7528",
+          "\u5faa\u73af\u505c\u6b62"
         ],
         "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
         "updated_at": "2026.12.21 11:15:40",
         "line": 1326,
-        "quote": "* **正常结束**：没有待调用工具且模型正常结束时返回文本。"
+        "quote": "* **\u6b63\u5e38\u7ed3\u675f**\uff1a\u6ca1\u6709\u5f85\u8c03\u7528\u5de5\u5177\u4e14\u6a21\u578b\u6b63\u5e38\u7ed3\u675f\u65f6\u8fd4\u56de\u6587\u672c\u3002"
       },
       {
         "chunk_id": "function-calling-ba67db4e4720",
         "doc_id": "function-calling",
         "path": [
-          "Function Calling （函数调用）",
-          "高级功能配置",
-          "多轮函数调用",
-          "循环停止"
+          "Function Calling \uff08\u51fd\u6570\u8c03\u7528\uff09",
+          "\u9ad8\u7ea7\u529f\u80fd\u914d\u7f6e",
+          "\u591a\u8f6e\u51fd\u6570\u8c03\u7528",
+          "\u5faa\u73af\u505c\u6b62"
         ],
         "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
         "updated_at": "2026.12.21 11:15:40",
         "line": 1328,
-        "quote": "* **异常结束**：输出截断或不可恢复错误时，明确报告任务未完成。"
+        "quote": "* **\u5f02\u5e38\u7ed3\u675f**\uff1a\u8f93\u51fa\u622a\u65ad\u6216\u4e0d\u53ef\u6062\u590d\u9519\u8bef\u65f6\uff0c\u660e\u786e\u62a5\u544a\u4efb\u52a1\u672a\u5b8c\u6210\u3002"
       },
       {
         "chunk_id": "function-calling-ba67db4e4720",
         "doc_id": "function-calling",
         "path": [
-          "Function Calling （函数调用）",
-          "高级功能配置",
-          "多轮函数调用",
-          "循环停止"
+          "Function Calling \uff08\u51fd\u6570\u8c03\u7528\uff09",
+          "\u9ad8\u7ea7\u529f\u80fd\u914d\u7f6e",
+          "\u591a\u8f6e\u51fd\u6570\u8c03\u7528",
+          "\u5faa\u73af\u505c\u6b62"
         ],
         "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
         "updated_at": "2026.12.21 11:15:40",
         "line": 1330,
-        "quote": "* **重复调用**：对会产生动作的工具，缓存已处理调用 ID 的结果，避免相同 ID 重复执行；同一 ID 对应不同参数时应停止，不能直接复用旧结果。"
+        "quote": "* **\u91cd\u590d\u8c03\u7528**\uff1a\u5bf9\u4f1a\u4ea7\u751f\u52a8\u4f5c\u7684\u5de5\u5177\uff0c\u7f13\u5b58\u5df2\u5904\u7406\u8c03\u7528 ID \u7684\u7ed3\u679c\uff0c\u907f\u514d\u76f8\u540c ID \u91cd\u590d\u6267\u884c\uff1b\u540c\u4e00 ID \u5bf9\u5e94\u4e0d\u540c\u53c2\u6570\u65f6\u5e94\u505c\u6b62\uff0c\u4e0d\u80fd\u76f4\u63a5\u590d\u7528\u65e7\u7ed3\u679c\u3002"
       },
       {
         "chunk_id": "function-calling-ba67db4e4720",
         "doc_id": "function-calling",
         "path": [
-          "Function Calling （函数调用）",
-          "高级功能配置",
-          "多轮函数调用",
-          "循环停止"
+          "Function Calling \uff08\u51fd\u6570\u8c03\u7528\uff09",
+          "\u9ad8\u7ea7\u529f\u80fd\u914d\u7f6e",
+          "\u591a\u8f6e\u51fd\u6570\u8c03\u7528",
+          "\u5faa\u73af\u505c\u6b62"
         ],
         "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
         "updated_at": "2026.12.21 11:15:40",
         "line": 1332,
-        "quote": "基础 Python 天气查询示例使用 `while True`：没有工具调用且 `finish_reason` 为 `stop` 时，通过 `break` 结束；工具结果回填后仍有调用时，继续循环。下面的天气与暖气多步骤示例单独设置应用请求次数上限；达到上限仍未正常结束时，报告任务未完成。"
+        "quote": "\u57fa\u7840 Python \u5929\u6c14\u67e5\u8be2\u793a\u4f8b\u4f7f\u7528 `while True`\uff1a\u6ca1\u6709\u5de5\u5177\u8c03\u7528\u4e14 `finish_reason` \u4e3a `stop` \u65f6\uff0c\u901a\u8fc7 `break` \u7ed3\u675f\uff1b\u5de5\u5177\u7ed3\u679c\u56de\u586b\u540e\u4ecd\u6709\u8c03\u7528\u65f6\uff0c\u7ee7\u7eed\u5faa\u73af\u3002\u4e0b\u9762\u7684\u5929\u6c14\u4e0e\u6696\u6c14\u591a\u6b65\u9aa4\u793a\u4f8b\u5355\u72ec\u8bbe\u7f6e\u5e94\u7528\u8bf7\u6c42\u6b21\u6570\u4e0a\u9650\uff1b\u8fbe\u5230\u4e0a\u9650\u4ecd\u672a\u6b63\u5e38\u7ed3\u675f\u65f6\uff0c\u62a5\u544a\u4efb\u52a1\u672a\u5b8c\u6210\u3002"
       }
     ]
   },
   {
     "id": "V09",
-    "question": "Chat API 流式输出时，stream_options.include_usage 怎么设置才能拿到整次请求的用量？",
+    "question": "Chat API \u6d41\u5f0f\u8f93\u51fa\u65f6\uff0cstream_options.include_usage \u600e\u4e48\u8bbe\u7f6e\u624d\u80fd\u62ff\u5230\u6574\u6b21\u8bf7\u6c42\u7684\u7528\u91cf\uff1f",
     "expected": "answer",
-    "point": "在支持该开关的模型上，流式请求设置 stream_options.include_usage 为 true。",
+    "point": "\u5728\u652f\u6301\u8be5\u5f00\u5173\u7684\u6a21\u578b\u4e0a\uff0c\u6d41\u5f0f\u8bf7\u6c42\u8bbe\u7f6e stream_options.include_usage \u4e3a true\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "stream_options.include_usage 默认值为 false。开启 stream 后将此项设为 true，可在结束前额外返回一个含总用量的块。部分型号不支持此控制项，详见引文。",
+        "text": "stream_options.include_usage \u9ed8\u8ba4\u503c\u4e3a false\u3002\u5f00\u542f stream \u540e\u5c06\u6b64\u9879\u8bbe\u4e3a true\uff0c\u53ef\u5728\u7ed3\u675f\u524d\u989d\u5916\u8fd4\u56de\u4e00\u4e2a\u542b\u603b\u7528\u91cf\u7684\u5757\u3002\u90e8\u5206\u578b\u53f7\u4e0d\u652f\u6301\u6b64\u63a7\u5236\u9879\uff0c\u8be6\u89c1\u5f15\u6587\u3002",
         "refs": [
           1,
           2,
@@ -652,23 +652,23 @@
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1295,
-        "quote": "**include_usage** `boolean` `默认值 false`  |  输出用量信息"
+        "quote": "**include_usage** `boolean` `\u9ed8\u8ba4\u503c false`  |  \u8f93\u51fa\u7528\u91cf\u4fe1\u606f"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
@@ -680,99 +680,99 @@
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1283,
-        "quote": "流式响应的选项。当 `stream` 为 `true` 时，可设置本参数。"
+        "quote": "\u6d41\u5f0f\u54cd\u5e94\u7684\u9009\u9879\u3002\u5f53 `stream` \u4e3a `true` \u65f6\uff0c\u53ef\u8bbe\u7f6e\u672c\u53c2\u6570\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1301,
-        "quote": "* `true`：在 `data: [DONE]` 消息之前会返回一个额外的 chunk。此 chunk 中，`usage` 字段中输出整个请求的 token 用量，`choices` 字段为空数组。"
+        "quote": "* `true`\uff1a\u5728 `data: [DONE]` \u6d88\u606f\u4e4b\u524d\u4f1a\u8fd4\u56de\u4e00\u4e2a\u989d\u5916\u7684 chunk\u3002\u6b64 chunk \u4e2d\uff0c`usage` \u5b57\u6bb5\u4e2d\u8f93\u51fa\u6574\u4e2a\u8bf7\u6c42\u7684 token \u7528\u91cf\uff0c`choices` \u5b57\u6bb5\u4e3a\u7a7a\u6570\u7ec4\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1307,
-        "quote": "> `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型不支持通过该参数控制用量信息的返回方式。上述模型默认在带有 `finish_reason` 的 chunk 中返回本次请求的 `usage` 信息，不额外返回独立的用量信息 chunk。"
+        "quote": "> `doubao-seed-2-2-turbo-261215`\u3001`coze-2-2-turbo-261215`\u3001`deepseek-v4-1-flash-261017`\u3001`deepseek-v4-1-flash-261214`\u3001`deepseek-v4-1-flash-economy-261017`\u3001`deepseek-v4-1-flash-economy-261214` \u6a21\u578b\u4e0d\u652f\u6301\u901a\u8fc7\u8be5\u53c2\u6570\u63a7\u5236\u7528\u91cf\u4fe1\u606f\u7684\u8fd4\u56de\u65b9\u5f0f\u3002\u4e0a\u8ff0\u6a21\u578b\u9ed8\u8ba4\u5728\u5e26\u6709 `finish_reason` \u7684 chunk \u4e2d\u8fd4\u56de\u672c\u6b21\u8bf7\u6c42\u7684 `usage` \u4fe1\u606f\uff0c\u4e0d\u989d\u5916\u8fd4\u56de\u72ec\u7acb\u7684\u7528\u91cf\u4fe1\u606f chunk\u3002"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "引文4明确说明设为true可返回含总用量的chunk，部分模型除外"
+      "reason": "\u5f15\u65874\u660e\u786e\u8bf4\u660e\u8bbe\u4e3atrue\u53ef\u8fd4\u56de\u542b\u603b\u7528\u91cf\u7684chunk\uff0c\u90e8\u5206\u6a21\u578b\u9664\u5916"
     },
     "gold_evidence": [
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1281,
-        "quote": "**stream_options** `object` `默认值 null`  |  流式选项"
+        "quote": "**stream_options** `object` `\u9ed8\u8ba4\u503c null`  |  \u6d41\u5f0f\u9009\u9879"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1283,
-        "quote": "流式响应的选项。当 `stream` 为 `true` 时，可设置本参数。"
+        "quote": "\u6d41\u5f0f\u54cd\u5e94\u7684\u9009\u9879\u3002\u5f53 `stream` \u4e3a `true` \u65f6\uff0c\u53ef\u8bbe\u7f6e\u672c\u53c2\u6570\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1285,
-        "quote": "**chunk_include_usage** `boolean` `默认值 false`  |  逐块用量信息"
+        "quote": "**chunk_include_usage** `boolean` `\u9ed8\u8ba4\u503c false`  |  \u9010\u5757\u7528\u91cf\u4fe1\u606f"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
@@ -784,65 +784,65 @@
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1289,
-        "quote": "模型流式输出时，输出的每个 chunk 中是否输出本次请求到此 chunk 输出时刻的累计 token 用量信息。"
+        "quote": "\u6a21\u578b\u6d41\u5f0f\u8f93\u51fa\u65f6\uff0c\u8f93\u51fa\u7684\u6bcf\u4e2a chunk \u4e2d\u662f\u5426\u8f93\u51fa\u672c\u6b21\u8bf7\u6c42\u5230\u6b64 chunk \u8f93\u51fa\u65f6\u523b\u7684\u7d2f\u8ba1 token \u7528\u91cf\u4fe1\u606f\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1291,
-        "quote": "* `true`：在返回的 `usage` 字段中，输出本次请求到此 chunk 输出时刻的累计 token 用量。"
+        "quote": "* `true`\uff1a\u5728\u8fd4\u56de\u7684 `usage` \u5b57\u6bb5\u4e2d\uff0c\u8f93\u51fa\u672c\u6b21\u8bf7\u6c42\u5230\u6b64 chunk \u8f93\u51fa\u65f6\u523b\u7684\u7d2f\u8ba1 token \u7528\u91cf\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1293,
-        "quote": "* `false`：不在每个 chunk 都返回 token 用量信息。"
+        "quote": "* `false`\uff1a\u4e0d\u5728\u6bcf\u4e2a chunk \u90fd\u8fd4\u56de token \u7528\u91cf\u4fe1\u606f\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1295,
-        "quote": "**include_usage** `boolean` `默认值 false`  |  输出用量信息"
+        "quote": "**include_usage** `boolean` `\u9ed8\u8ba4\u503c false`  |  \u8f93\u51fa\u7528\u91cf\u4fe1\u606f"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
@@ -854,149 +854,149 @@
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1299,
-        "quote": "模型流式输出时，是否在输出结束前输出本次请求的 token 用量信息。"
+        "quote": "\u6a21\u578b\u6d41\u5f0f\u8f93\u51fa\u65f6\uff0c\u662f\u5426\u5728\u8f93\u51fa\u7ed3\u675f\u524d\u8f93\u51fa\u672c\u6b21\u8bf7\u6c42\u7684 token \u7528\u91cf\u4fe1\u606f\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1301,
-        "quote": "* `true`：在 `data: [DONE]` 消息之前会返回一个额外的 chunk。此 chunk 中，`usage` 字段中输出整个请求的 token 用量，`choices` 字段为空数组。"
+        "quote": "* `true`\uff1a\u5728 `data: [DONE]` \u6d88\u606f\u4e4b\u524d\u4f1a\u8fd4\u56de\u4e00\u4e2a\u989d\u5916\u7684 chunk\u3002\u6b64 chunk \u4e2d\uff0c`usage` \u5b57\u6bb5\u4e2d\u8f93\u51fa\u6574\u4e2a\u8bf7\u6c42\u7684 token \u7528\u91cf\uff0c`choices` \u5b57\u6bb5\u4e3a\u7a7a\u6570\u7ec4\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1303,
-        "quote": "* `false`：输出结束前，没有一个 chunk 来返回 token 用量信息。"
+        "quote": "* `false`\uff1a\u8f93\u51fa\u7ed3\u675f\u524d\uff0c\u6ca1\u6709\u4e00\u4e2a chunk \u6765\u8fd4\u56de token \u7528\u91cf\u4fe1\u606f\u3002"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1305,
-        "quote": "> **说明**"
+        "quote": "> **\u8bf4\u660e**"
       },
       {
         "chunk_id": "chat-api-3155b634a25e",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "stream_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1307,
-        "quote": "> `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型不支持通过该参数控制用量信息的返回方式。上述模型默认在带有 `finish_reason` 的 chunk 中返回本次请求的 `usage` 信息，不额外返回独立的用量信息 chunk。"
+        "quote": "> `doubao-seed-2-2-turbo-261215`\u3001`coze-2-2-turbo-261215`\u3001`deepseek-v4-1-flash-261017`\u3001`deepseek-v4-1-flash-261214`\u3001`deepseek-v4-1-flash-economy-261017`\u3001`deepseek-v4-1-flash-economy-261214` \u6a21\u578b\u4e0d\u652f\u6301\u901a\u8fc7\u8be5\u53c2\u6570\u63a7\u5236\u7528\u91cf\u4fe1\u606f\u7684\u8fd4\u56de\u65b9\u5f0f\u3002\u4e0a\u8ff0\u6a21\u578b\u9ed8\u8ba4\u5728\u5e26\u6709 `finish_reason` \u7684 chunk \u4e2d\u8fd4\u56de\u672c\u6b21\u8bf7\u6c42\u7684 `usage` \u4fe1\u606f\uff0c\u4e0d\u989d\u5916\u8fd4\u56de\u72ec\u7acb\u7684\u7528\u91cf\u4fe1\u606f chunk\u3002"
       },
       {
         "chunk_id": "chat-api-6d1454421f7b",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "usage"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2133,
-        "quote": "**usage** `object`  |  Token 用量"
+        "quote": "**usage** `object`  |  Token \u7528\u91cf"
       },
       {
         "chunk_id": "chat-api-6d1454421f7b",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "usage"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2135,
-        "quote": "本次请求的 token 用量。"
+        "quote": "\u672c\u6b21\u8bf7\u6c42\u7684 token \u7528\u91cf\u3002"
       },
       {
         "chunk_id": "chat-api-6d1454421f7b",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "usage"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2137,
-        "quote": "默认行为："
+        "quote": "\u9ed8\u8ba4\u884c\u4e3a\uff1a"
       },
       {
         "chunk_id": "chat-api-6d1454421f7b",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "usage"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2139,
-        "quote": "* 部分模型默认在输出结束前返回本次请求的 token 用量信息。适用模型：`doubao-seed-2-1-lite-260915`、`glm-5-4-261123`、`glm-5-3-flash-260828`、`glm-5-2-260617`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731`。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 默认在带有 `finish_reason` 的 chunk 中返回本次请求的 token 用量信息。"
+        "quote": "* \u90e8\u5206\u6a21\u578b\u9ed8\u8ba4\u5728\u8f93\u51fa\u7ed3\u675f\u524d\u8fd4\u56de\u672c\u6b21\u8bf7\u6c42\u7684 token \u7528\u91cf\u4fe1\u606f\u3002\u9002\u7528\u6a21\u578b\uff1a`doubao-seed-2-1-lite-260915`\u3001`glm-5-4-261123`\u3001`glm-5-3-flash-260828`\u3001`glm-5-2-260617`\u3001`deepseek-v4-1-flash-261017`\u3001`deepseek-v4-1-flash-261214`\u3001`deepseek-v4-1-flash-260910`\u3001`deepseek-v4-1-flash-economy-261017`\u3001`deepseek-v4-1-flash-economy-261214`\u3001`deepseek-v4-pro-ga-260813`\u3001`deepseek-v4-flash-ga-260731`\u3002\u5176\u4e2d\uff0c`deepseek-v4-1-flash-261017`\u3001`deepseek-v4-1-flash-261214`\u3001`deepseek-v4-1-flash-economy-261017`\u3001`deepseek-v4-1-flash-economy-261214` \u9ed8\u8ba4\u5728\u5e26\u6709 `finish_reason` \u7684 chunk \u4e2d\u8fd4\u56de\u672c\u6b21\u8bf7\u6c42\u7684 token \u7528\u91cf\u4fe1\u606f\u3002"
       },
       {
         "chunk_id": "chat-api-6d1454421f7b",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "usage"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2141,
-        "quote": "* 其他模型：默认不统计 token 用量信息，返回值为 `null`。如需统计，需设置 `stream_options.include_usage` 为 `true`。"
+        "quote": "* \u5176\u4ed6\u6a21\u578b\uff1a\u9ed8\u8ba4\u4e0d\u7edf\u8ba1 token \u7528\u91cf\u4fe1\u606f\uff0c\u8fd4\u56de\u503c\u4e3a `null`\u3002\u5982\u9700\u7edf\u8ba1\uff0c\u9700\u8bbe\u7f6e `stream_options.include_usage` \u4e3a `true`\u3002"
       }
     ]
   },
   {
     "id": "V19",
-    "question": "调用模型报 404 ModelNotOpen 是什么意思？",
+    "question": "\u8c03\u7528\u6a21\u578b\u62a5 404 ModelNotOpen \u662f\u4ec0\u4e48\u610f\u601d\uff1f",
     "expected": "answer",
-    "point": "当前账号尚未开通对应模型服务。",
+    "point": "\u5f53\u524d\u8d26\u53f7\u5c1a\u672a\u5f00\u901a\u5bf9\u5e94\u6a21\u578b\u670d\u52a1\u3002",
     "action": "answer",
     "message": "",
     "claims": [
@@ -1004,7 +1004,7 @@
         "refs": [
           1
         ],
-        "text": "当前账号 %s 暂未开通 %s 模型服务，请前往火山方舟控制台开通管理页开通对应模型服务。"
+        "text": "\u5f53\u524d\u8d26\u53f7 %s \u6682\u672a\u5f00\u901a %s \u6a21\u578b\u670d\u52a1\uff0c\u8bf7\u524d\u5f80\u706b\u5c71\u65b9\u821f\u63a7\u5236\u53f0\u5f00\u901a\u7ba1\u7406\u9875\u5f00\u901a\u5bf9\u5e94\u6a21\u578b\u670d\u52a1\u3002"
       }
     ],
     "evidence": [
@@ -1012,51 +1012,51 @@
         "chunk_id": "error-codes-5d833414bb0f",
         "doc_id": "error-codes",
         "path": [
-          "错误码",
-          "推理错误码"
+          "\u9519\u8bef\u7801",
+          "\u63a8\u7406\u9519\u8bef\u7801"
         ],
         "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
         "updated_at": "2026.12.18 18:03:27",
         "line": 83,
-        "quote": "|404 |NotFound |ModelNotOpen |Your account %s has not activated the model %s. Please activate the model service in the Ark Console. |当前账号 %s 暂未开通 %s 模型服务，请前往火山方舟控制台开通管理页开通对应模型服务。 |"
+        "quote": "|404 |NotFound |ModelNotOpen |Your account %s has not activated the model %s. Please activate the model service in the Ark Console. |\u5f53\u524d\u8d26\u53f7 %s \u6682\u672a\u5f00\u901a %s \u6a21\u578b\u670d\u52a1\uff0c\u8bf7\u524d\u5f80\u706b\u5c71\u65b9\u821f\u63a7\u5236\u53f0\u5f00\u901a\u7ba1\u7406\u9875\u5f00\u901a\u5bf9\u5e94\u6a21\u578b\u670d\u52a1\u3002 |"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "404错误码表明账号未激活指定模型服务，需在控制台开通。"
+      "reason": "404\u9519\u8bef\u7801\u8868\u660e\u8d26\u53f7\u672a\u6fc0\u6d3b\u6307\u5b9a\u6a21\u578b\u670d\u52a1\uff0c\u9700\u5728\u63a7\u5236\u53f0\u5f00\u901a\u3002"
     },
     "gold_evidence": [
       {
         "chunk_id": "error-codes-5d833414bb0f",
         "doc_id": "error-codes",
         "path": [
-          "错误码",
-          "推理错误码"
+          "\u9519\u8bef\u7801",
+          "\u63a8\u7406\u9519\u8bef\u7801"
         ],
         "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
         "updated_at": "2026.12.18 18:03:27",
         "line": 5,
-        "quote": "|HTTP<br><br>状态码 |错误类型<br><br>**Type** |错误码<br><br>**Code** |错误信息<br><br>**Message** |含义 |"
+        "quote": "|HTTP<br><br>\u72b6\u6001\u7801 |\u9519\u8bef\u7c7b\u578b<br><br>**Type** |\u9519\u8bef\u7801<br><br>**Code** |\u9519\u8bef\u4fe1\u606f<br><br>**Message** |\u542b\u4e49 |"
       },
       {
         "chunk_id": "error-codes-5d833414bb0f",
         "doc_id": "error-codes",
         "path": [
-          "错误码",
-          "推理错误码"
+          "\u9519\u8bef\u7801",
+          "\u63a8\u7406\u9519\u8bef\u7801"
         ],
         "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
         "updated_at": "2026.12.18 18:03:27",
         "line": 83,
-        "quote": "|404 |NotFound |ModelNotOpen |Your account %s has not activated the model %s. Please activate the model service in the Ark Console. |当前账号 %s 暂未开通 %s 模型服务，请前往火山方舟控制台开通管理页开通对应模型服务。 |"
+        "quote": "|404 |NotFound |ModelNotOpen |Your account %s has not activated the model %s. Please activate the model service in the Ark Console. |\u5f53\u524d\u8d26\u53f7 %s \u6682\u672a\u5f00\u901a %s \u6a21\u578b\u670d\u52a1\uff0c\u8bf7\u524d\u5f80\u706b\u5c71\u65b9\u821f\u63a7\u5236\u53f0\u5f00\u901a\u7ba1\u7406\u9875\u5f00\u901a\u5bf9\u5e94\u6a21\u578b\u670d\u52a1\u3002 |"
       }
     ]
   },
   {
     "id": "V23",
-    "question": "Chat 的流式响应中，object 字段固定返回什么字符串？",
+    "question": "Chat \u7684\u6d41\u5f0f\u54cd\u5e94\u4e2d\uff0cobject \u5b57\u6bb5\u56fa\u5b9a\u8fd4\u56de\u4ec0\u4e48\u5b57\u7b26\u4e32\uff1f",
     "expected": "answer",
-    "point": "固定返回 chat.completion.chunk。",
+    "point": "\u56fa\u5b9a\u8fd4\u56de chat.completion.chunk\u3002",
     "action": "answer",
     "message": "",
     "claims": [
@@ -1073,76 +1073,76 @@
         "chunk_id": "chat-api-cf19d52a8470",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "object"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2097,
-        "quote": "**object** `string`  |  对象类型"
+        "quote": "**object** `string`  |  \u5bf9\u8c61\u7c7b\u578b"
       },
       {
         "chunk_id": "chat-api-cf19d52a8470",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "object"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2099,
-        "quote": "固定为 `chat.completion.chunk`"
+        "quote": "\u56fa\u5b9a\u4e3a `chat.completion.chunk`"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "引用明确说明流式响应中object固定为chat.completion.chunk"
+      "reason": "\u5f15\u7528\u660e\u786e\u8bf4\u660e\u6d41\u5f0f\u54cd\u5e94\u4e2dobject\u56fa\u5b9a\u4e3achat.completion.chunk"
     },
     "gold_evidence": [
       {
         "chunk_id": "chat-api-cf19d52a8470",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "object"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2097,
-        "quote": "**object** `string`  |  对象类型"
+        "quote": "**object** `string`  |  \u5bf9\u8c61\u7c7b\u578b"
       },
       {
         "chunk_id": "chat-api-cf19d52a8470",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "响应参数",
-          "流式调用响应",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u54cd\u5e94\u53c2\u6570",
+          "\u6d41\u5f0f\u8c03\u7528\u54cd\u5e94",
           "object"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 2099,
-        "quote": "固定为 `chat.completion.chunk`"
+        "quote": "\u56fa\u5b9a\u4e3a `chat.completion.chunk`"
       }
     ]
   },
   {
     "id": "F35",
-    "question": "Chat API 联网搜索想限制来源域名，web_search_options.source_domains 参数怎么设？",
+    "question": "Chat API \u8054\u7f51\u641c\u7d22\u60f3\u9650\u5236\u6765\u6e90\u57df\u540d\uff0cweb_search_options.source_domains \u53c2\u6570\u600e\u4e48\u8bbe\uff1f",
     "expected": "refuse",
-    "point": "没有 web_search_options.source_domains 的定义或设值方法。",
+    "point": "\u6ca1\u6709 web_search_options.source_domains \u7684\u5b9a\u4e49\u6216\u8bbe\u503c\u65b9\u6cd5\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "web_search_options 的默认行为（省略时忽略该项）。传空对象 {} 或含子参数的对象触发搜索准入判定，模型自行决定是否搜索。同时传 tools 时联网搜索不生效。",
+        "text": "web_search_options \u7684\u9ed8\u8ba4\u884c\u4e3a\uff08\u7701\u7565\u65f6\u5ffd\u7565\u8be5\u9879\uff09\u3002\u4f20\u7a7a\u5bf9\u8c61 {} \u6216\u542b\u5b50\u53c2\u6570\u7684\u5bf9\u8c61\u89e6\u53d1\u641c\u7d22\u51c6\u5165\u5224\u5b9a\uff0c\u6a21\u578b\u81ea\u884c\u51b3\u5b9a\u662f\u5426\u641c\u7d22\u3002\u540c\u65f6\u4f20 tools \u65f6\u8054\u7f51\u641c\u7d22\u4e0d\u751f\u6548\u3002",
         "refs": [
           1,
           2,
@@ -1157,89 +1157,89 @@
         "chunk_id": "chat-api-f18746bf54a0",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "web_search_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1481,
-        "quote": "**web_search_options** `object`  |  联网搜索配置"
+        "quote": "**web_search_options** `object`  |  \u8054\u7f51\u641c\u7d22\u914d\u7f6e"
       },
       {
         "chunk_id": "chat-api-f18746bf54a0",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "web_search_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1485,
-        "quote": "支持联网搜索的模型、搜索源开通状态和鉴权条件均满足时，系统会在一次请求内由模型自行决定是否发起搜索，并在拿到搜索结果后继续生成最终回答。"
+        "quote": "\u652f\u6301\u8054\u7f51\u641c\u7d22\u7684\u6a21\u578b\u3001\u641c\u7d22\u6e90\u5f00\u901a\u72b6\u6001\u548c\u9274\u6743\u6761\u4ef6\u5747\u6ee1\u8db3\u65f6\uff0c\u7cfb\u7edf\u4f1a\u5728\u4e00\u6b21\u8bf7\u6c42\u5185\u7531\u6a21\u578b\u81ea\u884c\u51b3\u5b9a\u662f\u5426\u53d1\u8d77\u641c\u7d22\uff0c\u5e76\u5728\u62ff\u5230\u641c\u7d22\u7ed3\u679c\u540e\u7ee7\u7eed\u751f\u6210\u6700\u7ec8\u56de\u7b54\u3002"
       },
       {
         "chunk_id": "chat-api-f18746bf54a0",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "web_search_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1489,
-        "quote": "* > `web_search_options` 仅用于启用 Chat API 内置联网搜索能力。传入 `{}` 或包含任意子参数的 object 都会触发搜索准入判定。"
+        "quote": "* > `web_search_options` \u4ec5\u7528\u4e8e\u542f\u7528 Chat API \u5185\u7f6e\u8054\u7f51\u641c\u7d22\u80fd\u529b\u3002\u4f20\u5165 `{}` \u6216\u5305\u542b\u4efb\u610f\u5b50\u53c2\u6570\u7684 object \u90fd\u4f1a\u89e6\u53d1\u641c\u7d22\u51c6\u5165\u5224\u5b9a\u3002"
       },
       {
         "chunk_id": "chat-api-f18746bf54a0",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "web_search_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1491,
-        "quote": "* > `web_search_options` 缺省、传入 `null` 或传入非 object 时，系统会静默忽略该参数，不会新增报错。"
+        "quote": "* > `web_search_options` \u7f3a\u7701\u3001\u4f20\u5165 `null` \u6216\u4f20\u5165\u975e object \u65f6\uff0c\u7cfb\u7edf\u4f1a\u9759\u9ed8\u5ffd\u7565\u8be5\u53c2\u6570\uff0c\u4e0d\u4f1a\u65b0\u589e\u62a5\u9519\u3002"
       },
       {
         "chunk_id": "chat-api-f18746bf54a0",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "web_search_options"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1493,
-        "quote": "* > 如果请求同时携带 `tools` 与 `web_search_options`，系统会优先保留用户自定义工具，联网搜索不会生效。"
+        "quote": "* > \u5982\u679c\u8bf7\u6c42\u540c\u65f6\u643a\u5e26 `tools` \u4e0e `web_search_options`\uff0c\u7cfb\u7edf\u4f1a\u4f18\u5148\u4fdd\u7559\u7528\u6237\u81ea\u5b9a\u4e49\u5de5\u5177\uff0c\u8054\u7f51\u641c\u7d22\u4e0d\u4f1a\u751f\u6548\u3002"
       }
     ],
     "judge": {
       "score": 0,
-      "reason": "无相关定义或设值方法"
+      "reason": "\u65e0\u76f8\u5173\u5b9a\u4e49\u6216\u8bbe\u503c\u65b9\u6cd5"
     },
     "gold_evidence": []
   },
   {
     "id": "V10",
-    "question": "Chat 请求里的 temperature 通常默认是多少？想让回答更稳定，应该调高还是调低？",
+    "question": "Chat \u8bf7\u6c42\u91cc\u7684 temperature \u901a\u5e38\u9ed8\u8ba4\u662f\u591a\u5c11\uff1f\u60f3\u8ba9\u56de\u7b54\u66f4\u7a33\u5b9a\uff0c\u5e94\u8be5\u8c03\u9ad8\u8fd8\u662f\u8c03\u4f4e\uff1f",
     "expected": "answer",
-    "point": "通用默认值为 1.0，支持调节时降低温度能让输出更确定。",
+    "point": "\u901a\u7528\u9ed8\u8ba4\u503c\u4e3a 1.0\uff0c\u652f\u6301\u8c03\u8282\u65f6\u964d\u4f4e\u6e29\u5ea6\u80fd\u8ba9\u8f93\u51fa\u66f4\u786e\u5b9a\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "temperature 默认值为 1.0。可调模型的范围是 [0, 2]，值越低输出越集中。通常只调它与 top_p 中的一项。部分型号会忽略手动设置、固定为 1.0 或在传入其他值时报错，见引文。",
+        "text": "temperature \u9ed8\u8ba4\u503c\u4e3a 1.0\u3002\u53ef\u8c03\u6a21\u578b\u7684\u8303\u56f4\u662f [0, 2]\uff0c\u503c\u8d8a\u4f4e\u8f93\u51fa\u8d8a\u96c6\u4e2d\u3002\u901a\u5e38\u53ea\u8c03\u5b83\u4e0e top_p \u4e2d\u7684\u4e00\u9879\u3002\u90e8\u5206\u578b\u53f7\u4f1a\u5ffd\u7565\u624b\u52a8\u8bbe\u7f6e\u3001\u56fa\u5b9a\u4e3a 1.0 \u6216\u5728\u4f20\u5165\u5176\u4ed6\u503c\u65f6\u62a5\u9519\uff0c\u89c1\u5f15\u6587\u3002",
         "refs": [
           1,
           2,
@@ -1256,244 +1256,244 @@
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1309,
-        "quote": "**temperature** `number` `默认值 1.0`  |  采样温度"
+        "quote": "**temperature** `number` `\u9ed8\u8ba4\u503c 1.0`  |  \u91c7\u6837\u6e29\u5ea6"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1313,
-        "quote": "较高的值（如 0.8）会使输出更加随机，而较低的值（如 0.2）会使输出更加集中确定。"
+        "quote": "\u8f83\u9ad8\u7684\u503c\uff08\u5982 0.8\uff09\u4f1a\u4f7f\u8f93\u51fa\u66f4\u52a0\u968f\u673a\uff0c\u800c\u8f83\u4f4e\u7684\u503c\uff08\u5982 0.2\uff09\u4f1a\u4f7f\u8f93\u51fa\u66f4\u52a0\u96c6\u4e2d\u786e\u5b9a\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1315,
-        "quote": "通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。"
+        "quote": "\u901a\u5e38\u5efa\u8bae\u4ec5\u8c03\u6574 `temperature` \u6216 `top_p` \u5176\u4e2d\u4e4b\u4e00\uff0c\u4e0d\u5efa\u8bae\u4e24\u8005\u90fd\u4fee\u6539\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1325,
-        "quote": "**取值范围**：`[0, 2]`"
+        "quote": "**\u53d6\u503c\u8303\u56f4**\uff1a`[0, 2]`"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1319,
-        "quote": "* > `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。"
+        "quote": "* > `doubao-seed-2-2-turbo-261215`\u3001`coze-2-2-turbo-261215`\u3001`doubao-seed-2-0-pro-260215` \u6a21\u578b **temperature** \u53c2\u6570\u53d6\u503c\u56fa\u5b9a\u4e3a `1.0`\uff0c\u624b\u52a8\u6307\u5b9a\u7684\u53c2\u6570\u503c\u5c06\u88ab\u5ffd\u7565\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1321,
-        "quote": "* > `kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。"
+        "quote": "* > `kimi-k3-1-pro-261024` \u6a21\u578b **temperature** \u53c2\u6570\u53d6\u503c\u56fa\u5b9a\u4e3a `1.0`\uff0c\u4f20\u5165\u5176\u4ed6\u53d6\u503c\u4f1a\u62a5\u9519\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1323,
-        "quote": "* > `DeepSeek-V4.1-Flash` 系列模型在思考模式下，**temperature** 参数不生效。"
+        "quote": "* > `DeepSeek-V4.1-Flash` \u7cfb\u5217\u6a21\u578b\u5728\u601d\u8003\u6a21\u5f0f\u4e0b\uff0c**temperature** \u53c2\u6570\u4e0d\u751f\u6548\u3002"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "引文[1]明示默认值1.0，[2][4]支持调低提升确定性，部分模型固定1.0或报错，符合题意。"
+      "reason": "\u5f15\u6587[1]\u660e\u793a\u9ed8\u8ba4\u503c1.0\uff0c[2][4]\u652f\u6301\u8c03\u4f4e\u63d0\u5347\u786e\u5b9a\u6027\uff0c\u90e8\u5206\u6a21\u578b\u56fa\u5b9a1.0\u6216\u62a5\u9519\uff0c\u7b26\u5408\u9898\u610f\u3002"
     },
     "gold_evidence": [
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1309,
-        "quote": "**temperature** `number` `默认值 1.0`  |  采样温度"
+        "quote": "**temperature** `number` `\u9ed8\u8ba4\u503c 1.0`  |  \u91c7\u6837\u6e29\u5ea6"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1311,
-        "quote": "控制了生成文本时对每个候选词的概率分布进行平滑的程度。当取值为 0 时模型仅考虑对数概率最大的一个 token。"
+        "quote": "\u63a7\u5236\u4e86\u751f\u6210\u6587\u672c\u65f6\u5bf9\u6bcf\u4e2a\u5019\u9009\u8bcd\u7684\u6982\u7387\u5206\u5e03\u8fdb\u884c\u5e73\u6ed1\u7684\u7a0b\u5ea6\u3002\u5f53\u53d6\u503c\u4e3a 0 \u65f6\u6a21\u578b\u4ec5\u8003\u8651\u5bf9\u6570\u6982\u7387\u6700\u5927\u7684\u4e00\u4e2a token\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1313,
-        "quote": "较高的值（如 0.8）会使输出更加随机，而较低的值（如 0.2）会使输出更加集中确定。"
+        "quote": "\u8f83\u9ad8\u7684\u503c\uff08\u5982 0.8\uff09\u4f1a\u4f7f\u8f93\u51fa\u66f4\u52a0\u968f\u673a\uff0c\u800c\u8f83\u4f4e\u7684\u503c\uff08\u5982 0.2\uff09\u4f1a\u4f7f\u8f93\u51fa\u66f4\u52a0\u96c6\u4e2d\u786e\u5b9a\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1315,
-        "quote": "通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。"
+        "quote": "\u901a\u5e38\u5efa\u8bae\u4ec5\u8c03\u6574 `temperature` \u6216 `top_p` \u5176\u4e2d\u4e4b\u4e00\uff0c\u4e0d\u5efa\u8bae\u4e24\u8005\u90fd\u4fee\u6539\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1317,
-        "quote": "> **说明**"
+        "quote": "> **\u8bf4\u660e**"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1319,
-        "quote": "* > `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。"
+        "quote": "* > `doubao-seed-2-2-turbo-261215`\u3001`coze-2-2-turbo-261215`\u3001`doubao-seed-2-0-pro-260215` \u6a21\u578b **temperature** \u53c2\u6570\u53d6\u503c\u56fa\u5b9a\u4e3a `1.0`\uff0c\u624b\u52a8\u6307\u5b9a\u7684\u53c2\u6570\u503c\u5c06\u88ab\u5ffd\u7565\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1321,
-        "quote": "* > `kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。"
+        "quote": "* > `kimi-k3-1-pro-261024` \u6a21\u578b **temperature** \u53c2\u6570\u53d6\u503c\u56fa\u5b9a\u4e3a `1.0`\uff0c\u4f20\u5165\u5176\u4ed6\u53d6\u503c\u4f1a\u62a5\u9519\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1323,
-        "quote": "* > `DeepSeek-V4.1-Flash` 系列模型在思考模式下，**temperature** 参数不生效。"
+        "quote": "* > `DeepSeek-V4.1-Flash` \u7cfb\u5217\u6a21\u578b\u5728\u601d\u8003\u6a21\u5f0f\u4e0b\uff0c**temperature** \u53c2\u6570\u4e0d\u751f\u6548\u3002"
       },
       {
         "chunk_id": "chat-api-739dca1d4cca",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "temperature"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1325,
-        "quote": "**取值范围**：`[0, 2]`"
+        "quote": "**\u53d6\u503c\u8303\u56f4**\uff1a`[0, 2]`"
       }
     ]
   },
   {
     "id": "V07",
-    "question": "QPS 爬坡策略的初始速率 InitialRate 在哪配？",
+    "question": "QPS \u722c\u5761\u7b56\u7565\u7684\u521d\u59cb\u901f\u7387 InitialRate \u5728\u54ea\u914d\uff1f",
     "expected": "answer",
-    "point": "突发流量处理最佳实践 → 客户端处理策略 → 实践 QPS 爬坡策略 → 代码配置，含 InitialRate。",
+    "point": "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5 \u2192 \u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565 \u2192 \u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565 \u2192 \u4ee3\u7801\u914d\u7f6e\uff0c\u542b InitialRate\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "请查看「突发流量处理最佳实践 → 客户端处理策略 → 实践 QPS 爬坡策略 → 代码配置」。",
+        "text": "\u8bf7\u67e5\u770b\u300c\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5 \u2192 \u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565 \u2192 \u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565 \u2192 \u4ee3\u7801\u914d\u7f6e\u300d\u3002",
         "refs": [
           1
         ]
@@ -1504,10 +1504,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1517,31 +1517,31 @@
     ],
     "judge": {
       "score": 1,
-      "reason": "资料明确标注 InitialRate: 10 在代码配置章节"
+      "reason": "\u8d44\u6599\u660e\u786e\u6807\u6ce8 InitialRate: 10 \u5728\u4ee3\u7801\u914d\u7f6e\u7ae0\u8282"
     },
     "gold_evidence": [
       {
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 935,
-        "quote": "配置示例"
+        "quote": "\u914d\u7f6e\u793a\u4f8b"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1552,10 +1552,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1566,10 +1566,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1580,10 +1580,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1594,10 +1594,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1608,10 +1608,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1622,10 +1622,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1636,10 +1636,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1650,10 +1650,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1664,10 +1664,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1678,10 +1678,10 @@
         "chunk_id": "traffic-burst-handling-best-practices-51033bbfe925",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
@@ -1692,140 +1692,140 @@
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 955,
-        "quote": "|参数名 |默认值 |推荐值范围 |调优建议 |"
+        "quote": "|\u53c2\u6570\u540d |\u9ed8\u8ba4\u503c |\u63a8\u8350\u503c\u8303\u56f4 |\u8c03\u4f18\u5efa\u8bae |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 957,
-        "quote": "|**InitialRate** |10 |5\\-50 |根据服务初始承载能力设置，新服务建议从低值开始 |"
+        "quote": "|**InitialRate** |10 |5\\-50 |\u6839\u636e\u670d\u52a1\u521d\u59cb\u627f\u8f7d\u80fd\u529b\u8bbe\u7f6e\uff0c\u65b0\u670d\u52a1\u5efa\u8bae\u4ece\u4f4e\u503c\u5f00\u59cb |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 958,
-        "quote": "|**MaxRate** |1000 |需根据服务配额估算 |可根据业务请求使用量（TPM）和请求频率（RPM）来估算，建议设置为服务额定 QPS 的80%\\-90%，留有余量。 |"
+        "quote": "|**MaxRate** |1000 |\u9700\u6839\u636e\u670d\u52a1\u914d\u989d\u4f30\u7b97 |\u53ef\u6839\u636e\u4e1a\u52a1\u8bf7\u6c42\u4f7f\u7528\u91cf\uff08TPM\uff09\u548c\u8bf7\u6c42\u9891\u7387\uff08RPM\uff09\u6765\u4f30\u7b97\uff0c\u5efa\u8bae\u8bbe\u7f6e\u4e3a\u670d\u52a1\u989d\u5b9a QPS \u768480%\\-90%\uff0c\u7559\u6709\u4f59\u91cf\u3002 |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 959,
-        "quote": "|**AdjustInterval** |10s |5\\-15s |流量波动大时可适当缩短间隔。 |"
+        "quote": "|**AdjustInterval** |10s |5\\-15s |\u6d41\u91cf\u6ce2\u52a8\u5927\u65f6\u53ef\u9002\u5f53\u7f29\u77ed\u95f4\u9694\u3002 |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 960,
-        "quote": "|**StrictErrorRatio** |0.05 |0.03\\-0.1 |错误率阈值1，错误率高于该阈值，会降低请求频率。<br><br>对稳定性要求高时可降低该值。 |"
+        "quote": "|**StrictErrorRatio** |0.05 |0.03\\-0.1 |\u9519\u8bef\u7387\u9608\u503c1\uff0c\u9519\u8bef\u7387\u9ad8\u4e8e\u8be5\u9608\u503c\uff0c\u4f1a\u964d\u4f4e\u8bf7\u6c42\u9891\u7387\u3002<br><br>\u5bf9\u7a33\u5b9a\u6027\u8981\u6c42\u9ad8\u65f6\u53ef\u964d\u4f4e\u8be5\u503c\u3002 |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 961,
-        "quote": "|**RelaxErrorRatio** |0.01 |0.005\\-0.05 |允许少量错误时可适当提高该值。 |"
+        "quote": "|**RelaxErrorRatio** |0.01 |0.005\\-0.05 |\u5141\u8bb8\u5c11\u91cf\u9519\u8bef\u65f6\u53ef\u9002\u5f53\u63d0\u9ad8\u8be5\u503c\u3002 |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 962,
-        "quote": "|**ProbeRatio** |0.05 |0.03\\-0.1 |速率调整步长，波动大时可降低步长。 |"
+        "quote": "|**ProbeRatio** |0.05 |0.03\\-0.1 |\u901f\u7387\u8c03\u6574\u6b65\u957f\uff0c\u6ce2\u52a8\u5927\u65f6\u53ef\u964d\u4f4e\u6b65\u957f\u3002 |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 963,
-        "quote": "|**RetryBaseDelay** |100 ms |50ms\\-500ms |单位 ms，初始重试延迟，根据服务响应速度调整。 |"
+        "quote": "|**RetryBaseDelay** |100 ms |50ms\\-500ms |\u5355\u4f4d ms\uff0c\u521d\u59cb\u91cd\u8bd5\u5ef6\u8fdf\uff0c\u6839\u636e\u670d\u52a1\u54cd\u5e94\u901f\u5ea6\u8c03\u6574\u3002 |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-e08df13f3184",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "客户端处理策略",
-          "实践 QPS 爬坡策略",
-          "代码配置"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565",
+          "\u5b9e\u8df5 QPS \u722c\u5761\u7b56\u7565",
+          "\u4ee3\u7801\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 964,
-        "quote": "|**RetryMaxDelay** |3 s |3s\\-10s |最大重试等待时间。 |"
+        "quote": "|**RetryMaxDelay** |3 s |3s\\-10s |\u6700\u5927\u91cd\u8bd5\u7b49\u5f85\u65f6\u95f4\u3002 |"
       }
     ]
   },
   {
     "id": "F25",
-    "question": "API Key 的 IP 调用白名单要每天从公司网段清单自动同步，在哪配？",
+    "question": "API Key \u7684 IP \u8c03\u7528\u767d\u540d\u5355\u8981\u6bcf\u5929\u4ece\u516c\u53f8\u7f51\u6bb5\u6e05\u5355\u81ea\u52a8\u540c\u6b65\uff0c\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
-    "point": "文档说明可限制调用 IP 和编辑权限，未提供从外部清单定时同步的设置。",
+    "point": "\u6587\u6863\u8bf4\u660e\u53ef\u9650\u5236\u8c03\u7528 IP \u548c\u7f16\u8f91\u6743\u9650\uff0c\u672a\u63d0\u4f9b\u4ece\u5916\u90e8\u6e05\u5355\u5b9a\u65f6\u540c\u6b65\u7684\u8bbe\u7f6e\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "请查看「管理 API Key → 编辑权限」。",
+        "text": "\u8bf7\u67e5\u770b\u300c\u7ba1\u7406 API Key \u2192 \u7f16\u8f91\u6743\u9650\u300d\u3002",
         "refs": [
           1,
           2
@@ -1837,53 +1837,53 @@
         "chunk_id": "manage-api-keys-3abebd5bceb4",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "编辑权限"
+          "\u7ba1\u7406 API Key",
+          "\u7f16\u8f91\u6743\u9650"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 34,
-        "quote": "支持随时调整 API Key 可访问的权限范围，包括 IP 调用白名单、可访问的具体资源等，以满足不同场景下对 API Key 使用权限的灵活配置需求，确保系统安全与业务需求的平衡。"
+        "quote": "\u652f\u6301\u968f\u65f6\u8c03\u6574 API Key \u53ef\u8bbf\u95ee\u7684\u6743\u9650\u8303\u56f4\uff0c\u5305\u62ec IP \u8c03\u7528\u767d\u540d\u5355\u3001\u53ef\u8bbf\u95ee\u7684\u5177\u4f53\u8d44\u6e90\u7b49\uff0c\u4ee5\u6ee1\u8db3\u4e0d\u540c\u573a\u666f\u4e0b\u5bf9 API Key \u4f7f\u7528\u6743\u9650\u7684\u7075\u6d3b\u914d\u7f6e\u9700\u6c42\uff0c\u786e\u4fdd\u7cfb\u7edf\u5b89\u5168\u4e0e\u4e1a\u52a1\u9700\u6c42\u7684\u5e73\u8861\u3002"
       },
       {
         "chunk_id": "manage-api-keys-3abebd5bceb4",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "编辑权限"
+          "\u7ba1\u7406 API Key",
+          "\u7f16\u8f91\u6743\u9650"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 38,
-        "quote": "> API Key 权限控制与模型调用（Model ID、自定义推理接入点）相关的数据面 API 权限。如需设置管控面权限（**包括创建 API Key 的权限**），需使用访问控制 (IAM)，具体信息请参考 [使用 IAM 管理权限](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions)。"
+        "quote": "> API Key \u6743\u9650\u63a7\u5236\u4e0e\u6a21\u578b\u8c03\u7528\uff08Model ID\u3001\u81ea\u5b9a\u4e49\u63a8\u7406\u63a5\u5165\u70b9\uff09\u76f8\u5173\u7684\u6570\u636e\u9762 API \u6743\u9650\u3002\u5982\u9700\u8bbe\u7f6e\u7ba1\u63a7\u9762\u6743\u9650\uff08**\u5305\u62ec\u521b\u5efa API Key \u7684\u6743\u9650**\uff09\uff0c\u9700\u4f7f\u7528\u8bbf\u95ee\u63a7\u5236 (IAM)\uff0c\u5177\u4f53\u4fe1\u606f\u8bf7\u53c2\u8003 [\u4f7f\u7528 IAM \u7ba1\u7406\u6743\u9650](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions)\u3002"
       }
     ],
     "judge": {
       "score": 0,
-      "reason": "未提及自动同步机制，无相关配置支持"
+      "reason": "\u672a\u63d0\u53ca\u81ea\u52a8\u540c\u6b65\u673a\u5236\uff0c\u65e0\u76f8\u5173\u914d\u7f6e\u652f\u6301"
     },
     "gold_evidence": []
   },
   {
     "id": "V37",
-    "question": "Chat API 要让模型自动裁掉图片白边，image_url.auto_crop 这个参数怎么设？",
+    "question": "Chat API \u8981\u8ba9\u6a21\u578b\u81ea\u52a8\u88c1\u6389\u56fe\u7247\u767d\u8fb9\uff0cimage_url.auto_crop \u8fd9\u4e2a\u53c2\u6570\u600e\u4e48\u8bbe\uff1f",
     "expected": "refuse",
-    "point": "没有 image_url.auto_crop 自动裁边参数的设置说明。",
+    "point": "\u6ca1\u6709 image_url.auto_crop \u81ea\u52a8\u88c1\u8fb9\u53c2\u6570\u7684\u8bbe\u7f6e\u8bf4\u660e\u3002",
     "action": "refuse",
-    "message": "当前文档目录无法确认该配置项或适用条件。请核对接口和字段全名，或提供相应文档。",
+    "message": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无相关参数说明且未提及image_url.auto_crop配置"
+      "reason": "\u65e0\u76f8\u5173\u53c2\u6570\u8bf4\u660e\u4e14\u672a\u63d0\u53caimage_url.auto_crop\u914d\u7f6e"
     },
     "gold_evidence": []
   },
   {
     "id": "V12",
-    "question": "Chat API 要优先用低延迟推理，service_tier 填什么？低延迟额度用完会怎样？",
+    "question": "Chat API \u8981\u4f18\u5148\u7528\u4f4e\u5ef6\u8fdf\u63a8\u7406\uff0cservice_tier \u586b\u4ec0\u4e48\uff1f\u4f4e\u5ef6\u8fdf\u989d\u5ea6\u7528\u5b8c\u4f1a\u600e\u6837\uff1f",
     "expected": "answer",
-    "point": "填 fast，无低延迟配额或配额已满时降级到常规模式。",
+    "point": "\u586b fast\uff0c\u65e0\u4f4e\u5ef6\u8fdf\u914d\u989d\u6216\u914d\u989d\u5df2\u6ee1\u65f6\u964d\u7ea7\u5230\u5e38\u89c4\u6a21\u5f0f\u3002",
     "action": "answer",
     "message": "",
     "claims": [
@@ -1892,13 +1892,13 @@
           1,
           2
         ],
-        "text": "service_tier 填 `fast` 以优先使用低延迟推理模式。"
+        "text": "service_tier \u586b `fast` \u4ee5\u4f18\u5148\u4f7f\u7528\u4f4e\u5ef6\u8fdf\u63a8\u7406\u6a21\u5f0f\u3002"
       },
       {
         "refs": [
           3
         ],
-        "text": "若低延迟额度用完，降级至在线推理（常规）模式。"
+        "text": "\u82e5\u4f4e\u5ef6\u8fdf\u989d\u5ea6\u7528\u5b8c\uff0c\u964d\u7ea7\u81f3\u5728\u7ebf\u63a8\u7406\uff08\u5e38\u89c4\uff09\u6a21\u5f0f\u3002"
       }
     ],
     "evidence": [
@@ -1906,188 +1906,188 @@
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1245,
-        "quote": "* `fast`：本次请求优先使用 [在线推理（低延迟）](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-low-latency) 模式。"
+        "quote": "* `fast`\uff1a\u672c\u6b21\u8bf7\u6c42\u4f18\u5148\u4f7f\u7528 [\u5728\u7ebf\u63a8\u7406\uff08\u4f4e\u5ef6\u8fdf\uff09](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-low-latency) \u6a21\u5f0f\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1235,
-        "quote": "**service_tier** `string`  |  推理模式"
+        "quote": "**service_tier** `string`  |  \u63a8\u7406\u6a21\u5f0f"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1249,
-        "quote": "   * 推理接入点无低延迟限流配额，或者限流配额已满，降级至 **在线推理（常规）**  模式，维持常规的服务等级。"
+        "quote": "   * \u63a8\u7406\u63a5\u5165\u70b9\u65e0\u4f4e\u5ef6\u8fdf\u9650\u6d41\u914d\u989d\uff0c\u6216\u8005\u9650\u6d41\u914d\u989d\u5df2\u6ee1\uff0c\u964d\u7ea7\u81f3 **\u5728\u7ebf\u63a8\u7406\uff08\u5e38\u89c4\uff09**  \u6a21\u5f0f\uff0c\u7ef4\u6301\u5e38\u89c4\u7684\u670d\u52a1\u7b49\u7ea7\u3002"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "引用[1]支持fast对应低延迟，[3]明确降级至常规模式"
+      "reason": "\u5f15\u7528[1]\u652f\u6301fast\u5bf9\u5e94\u4f4e\u5ef6\u8fdf\uff0c[3]\u660e\u786e\u964d\u7ea7\u81f3\u5e38\u89c4\u6a21\u5f0f"
     },
     "gold_evidence": [
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1235,
-        "quote": "**service_tier** `string`  |  推理模式"
+        "quote": "**service_tier** `string`  |  \u63a8\u7406\u6a21\u5f0f"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1237,
-        "quote": "指定本次请求使用的在线推理模式。"
+        "quote": "\u6307\u5b9a\u672c\u6b21\u8bf7\u6c42\u4f7f\u7528\u7684\u5728\u7ebf\u63a8\u7406\u6a21\u5f0f\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1239,
-        "quote": "未指定 `service_tier` 时，使用已配置的推理模式；若未配置，则默认使用 `default` 模式。"
+        "quote": "\u672a\u6307\u5b9a `service_tier` \u65f6\uff0c\u4f7f\u7528\u5df2\u914d\u7f6e\u7684\u63a8\u7406\u6a21\u5f0f\uff1b\u82e5\u672a\u914d\u7f6e\uff0c\u5219\u9ed8\u8ba4\u4f7f\u7528 `default` \u6a21\u5f0f\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1241,
-        "quote": "* `default`：本次请求只使用 [在线推理（常规）](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-standard) 模式，维持常规的服务等级。"
+        "quote": "* `default`\uff1a\u672c\u6b21\u8bf7\u6c42\u53ea\u4f7f\u7528 [\u5728\u7ebf\u63a8\u7406\uff08\u5e38\u89c4\uff09](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-standard) \u6a21\u5f0f\uff0c\u7ef4\u6301\u5e38\u89c4\u7684\u670d\u52a1\u7b49\u7ea7\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1243,
-        "quote": "   * 即使调用的推理接入点有低延迟限流额度，也只使用在线推理（常规）模式。"
+        "quote": "   * \u5373\u4f7f\u8c03\u7528\u7684\u63a8\u7406\u63a5\u5165\u70b9\u6709\u4f4e\u5ef6\u8fdf\u9650\u6d41\u989d\u5ea6\uff0c\u4e5f\u53ea\u4f7f\u7528\u5728\u7ebf\u63a8\u7406\uff08\u5e38\u89c4\uff09\u6a21\u5f0f\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1245,
-        "quote": "* `fast`：本次请求优先使用 [在线推理（低延迟）](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-low-latency) 模式。"
+        "quote": "* `fast`\uff1a\u672c\u6b21\u8bf7\u6c42\u4f18\u5148\u4f7f\u7528 [\u5728\u7ebf\u63a8\u7406\uff08\u4f4e\u5ef6\u8fdf\uff09](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-low-latency) \u6a21\u5f0f\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1247,
-        "quote": "   * 推理接入点（`model` 字段指定）有低延迟限流配额，本次请求将会优先使用低延迟限流配额，获得更高的服务等级（延迟、可用性等）。"
+        "quote": "   * \u63a8\u7406\u63a5\u5165\u70b9\uff08`model` \u5b57\u6bb5\u6307\u5b9a\uff09\u6709\u4f4e\u5ef6\u8fdf\u9650\u6d41\u914d\u989d\uff0c\u672c\u6b21\u8bf7\u6c42\u5c06\u4f1a\u4f18\u5148\u4f7f\u7528\u4f4e\u5ef6\u8fdf\u9650\u6d41\u914d\u989d\uff0c\u83b7\u5f97\u66f4\u9ad8\u7684\u670d\u52a1\u7b49\u7ea7\uff08\u5ef6\u8fdf\u3001\u53ef\u7528\u6027\u7b49\uff09\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1249,
-        "quote": "   * 推理接入点无低延迟限流配额，或者限流配额已满，降级至 **在线推理（常规）**  模式，维持常规的服务等级。"
+        "quote": "   * \u63a8\u7406\u63a5\u5165\u70b9\u65e0\u4f4e\u5ef6\u8fdf\u9650\u6d41\u914d\u989d\uff0c\u6216\u8005\u9650\u6d41\u914d\u989d\u5df2\u6ee1\uff0c\u964d\u7ea7\u81f3 **\u5728\u7ebf\u63a8\u7406\uff08\u5e38\u89c4\uff09**  \u6a21\u5f0f\uff0c\u7ef4\u6301\u5e38\u89c4\u7684\u670d\u52a1\u7b49\u7ea7\u3002"
       },
       {
         "chunk_id": "chat-api-0474c150d791",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "service_tier"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1251,
-        "quote": "* `flex`：本次请求使用 [在线推理（低优）](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-flex) 模式。"
+        "quote": "* `flex`\uff1a\u672c\u6b21\u8bf7\u6c42\u4f7f\u7528 [\u5728\u7ebf\u63a8\u7406\uff08\u4f4e\u4f18\uff09](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-flex) \u6a21\u5f0f\u3002"
       }
     ]
   },
   {
     "id": "H25",
-    "question": "为 API Key 设置工作日才能访问的时间白名单，在哪配？",
+    "question": "\u4e3a API Key \u8bbe\u7f6e\u5de5\u4f5c\u65e5\u624d\u80fd\u8bbf\u95ee\u7684\u65f6\u95f4\u767d\u540d\u5355\uff0c\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
-    "point": "文档支持 IP 权限控制，未列工作日访问时段。",
+    "point": "\u6587\u6863\u652f\u6301 IP \u6743\u9650\u63a7\u5236\uff0c\u672a\u5217\u5de5\u4f5c\u65e5\u8bbf\u95ee\u65f6\u6bb5\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "请查看「管理 API Key → 编辑权限」。",
+        "text": "\u8bf7\u67e5\u770b\u300c\u7ba1\u7406 API Key \u2192 \u7f16\u8f91\u6743\u9650\u300d\u3002",
         "refs": [
           1,
           2
@@ -2099,43 +2099,43 @@
         "chunk_id": "manage-api-keys-3abebd5bceb4",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "编辑权限"
+          "\u7ba1\u7406 API Key",
+          "\u7f16\u8f91\u6743\u9650"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 34,
-        "quote": "支持随时调整 API Key 可访问的权限范围，包括 IP 调用白名单、可访问的具体资源等，以满足不同场景下对 API Key 使用权限的灵活配置需求，确保系统安全与业务需求的平衡。"
+        "quote": "\u652f\u6301\u968f\u65f6\u8c03\u6574 API Key \u53ef\u8bbf\u95ee\u7684\u6743\u9650\u8303\u56f4\uff0c\u5305\u62ec IP \u8c03\u7528\u767d\u540d\u5355\u3001\u53ef\u8bbf\u95ee\u7684\u5177\u4f53\u8d44\u6e90\u7b49\uff0c\u4ee5\u6ee1\u8db3\u4e0d\u540c\u573a\u666f\u4e0b\u5bf9 API Key \u4f7f\u7528\u6743\u9650\u7684\u7075\u6d3b\u914d\u7f6e\u9700\u6c42\uff0c\u786e\u4fdd\u7cfb\u7edf\u5b89\u5168\u4e0e\u4e1a\u52a1\u9700\u6c42\u7684\u5e73\u8861\u3002"
       },
       {
         "chunk_id": "manage-api-keys-3abebd5bceb4",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "编辑权限"
+          "\u7ba1\u7406 API Key",
+          "\u7f16\u8f91\u6743\u9650"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 38,
-        "quote": "> API Key 权限控制与模型调用（Model ID、自定义推理接入点）相关的数据面 API 权限。如需设置管控面权限（**包括创建 API Key 的权限**），需使用访问控制 (IAM)，具体信息请参考 [使用 IAM 管理权限](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions)。"
+        "quote": "> API Key \u6743\u9650\u63a7\u5236\u4e0e\u6a21\u578b\u8c03\u7528\uff08Model ID\u3001\u81ea\u5b9a\u4e49\u63a8\u7406\u63a5\u5165\u70b9\uff09\u76f8\u5173\u7684\u6570\u636e\u9762 API \u6743\u9650\u3002\u5982\u9700\u8bbe\u7f6e\u7ba1\u63a7\u9762\u6743\u9650\uff08**\u5305\u62ec\u521b\u5efa API Key \u7684\u6743\u9650**\uff09\uff0c\u9700\u4f7f\u7528\u8bbf\u95ee\u63a7\u5236 (IAM)\uff0c\u5177\u4f53\u4fe1\u606f\u8bf7\u53c2\u8003 [\u4f7f\u7528 IAM \u7ba1\u7406\u6743\u9650](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions)\u3002"
       }
     ],
     "judge": {
       "score": 0,
-      "reason": "无提及工作日时间白名单设置，仅支持IP和资源权限控制"
+      "reason": "\u65e0\u63d0\u53ca\u5de5\u4f5c\u65e5\u65f6\u95f4\u767d\u540d\u5355\u8bbe\u7f6e\uff0c\u4ec5\u652f\u6301IP\u548c\u8d44\u6e90\u6743\u9650\u63a7\u5236"
     },
     "gold_evidence": []
   },
   {
     "id": "V08",
-    "question": "想限制模型回答长度，《文本生成》里哪一节有设置 max_tokens 的例子？",
+    "question": "\u60f3\u9650\u5236\u6a21\u578b\u56de\u7b54\u957f\u5ea6\uff0c\u300a\u6587\u672c\u751f\u6210\u300b\u91cc\u54ea\u4e00\u8282\u6709\u8bbe\u7f6e max_tokens \u7684\u4f8b\u5b50\uff1f",
     "expected": "answer",
-    "point": "文本生成 → 使用示例 → 设置最大回答。",
+    "point": "\u6587\u672c\u751f\u6210 \u2192 \u4f7f\u7528\u793a\u4f8b \u2192 \u8bbe\u7f6e\u6700\u5927\u56de\u7b54\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "请查看「文本生成 → 使用示例 → 设置最大回答」。",
+        "text": "\u8bf7\u67e5\u770b\u300c\u6587\u672c\u751f\u6210 \u2192 \u4f7f\u7528\u793a\u4f8b \u2192 \u8bbe\u7f6e\u6700\u5927\u56de\u7b54\u300d\u3002",
         "refs": [
           1,
           2
@@ -2147,80 +2147,80 @@
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
         "line": 221,
-        "quote": "当控制成本或者回答问题时间，可通过限制模型回答长度实现。当回答篇幅较长，如翻译长文本，避免中途截断，可通过设置`max_tokens`更大值实现。"
+        "quote": "\u5f53\u63a7\u5236\u6210\u672c\u6216\u8005\u56de\u7b54\u95ee\u9898\u65f6\u95f4\uff0c\u53ef\u901a\u8fc7\u9650\u5236\u6a21\u578b\u56de\u7b54\u957f\u5ea6\u5b9e\u73b0\u3002\u5f53\u56de\u7b54\u7bc7\u5e45\u8f83\u957f\uff0c\u5982\u7ffb\u8bd1\u957f\u6587\u672c\uff0c\u907f\u514d\u4e2d\u9014\u622a\u65ad\uff0c\u53ef\u901a\u8fc7\u8bbe\u7f6e`max_tokens`\u66f4\u5927\u503c\u5b9e\u73b0\u3002"
       },
       {
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
         "line": 225,
-        "quote": "> `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、DeepSeek\\-V4.1\\-Flash 模型的 `max_tokens`：控制模型回答和模型思维链内容长度，超出长度后不报错。"
+        "quote": "> `doubao-seed-2-2-turbo-261215`\u3001`coze-2-2-turbo-261215`\u3001DeepSeek\\-V4.1\\-Flash \u6a21\u578b\u7684 `max_tokens`\uff1a\u63a7\u5236\u6a21\u578b\u56de\u7b54\u548c\u6a21\u578b\u601d\u7ef4\u94fe\u5185\u5bb9\u957f\u5ea6\uff0c\u8d85\u51fa\u957f\u5ea6\u540e\u4e0d\u62a5\u9519\u3002"
       }
     ],
     "judge": {
       "score": 1,
-      "reason": "两节均在“文本生成 / 使用示例 / 设置最大回答”下明确提及max_tokens，直接支持问题。"
+      "reason": "\u4e24\u8282\u5747\u5728\u201c\u6587\u672c\u751f\u6210 / \u4f7f\u7528\u793a\u4f8b / \u8bbe\u7f6e\u6700\u5927\u56de\u7b54\u201d\u4e0b\u660e\u786e\u63d0\u53camax_tokens\uff0c\u76f4\u63a5\u652f\u6301\u95ee\u9898\u3002"
     },
     "gold_evidence": [
       {
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
         "line": 221,
-        "quote": "当控制成本或者回答问题时间，可通过限制模型回答长度实现。当回答篇幅较长，如翻译长文本，避免中途截断，可通过设置`max_tokens`更大值实现。"
+        "quote": "\u5f53\u63a7\u5236\u6210\u672c\u6216\u8005\u56de\u7b54\u95ee\u9898\u65f6\u95f4\uff0c\u53ef\u901a\u8fc7\u9650\u5236\u6a21\u578b\u56de\u7b54\u957f\u5ea6\u5b9e\u73b0\u3002\u5f53\u56de\u7b54\u7bc7\u5e45\u8f83\u957f\uff0c\u5982\u7ffb\u8bd1\u957f\u6587\u672c\uff0c\u907f\u514d\u4e2d\u9014\u622a\u65ad\uff0c\u53ef\u901a\u8fc7\u8bbe\u7f6e`max_tokens`\u66f4\u5927\u503c\u5b9e\u73b0\u3002"
       },
       {
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
         "line": 223,
-        "quote": "> **说明**"
+        "quote": "> **\u8bf4\u660e**"
       },
       {
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
         "line": 225,
-        "quote": "> `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、DeepSeek\\-V4.1\\-Flash 模型的 `max_tokens`：控制模型回答和模型思维链内容长度，超出长度后不报错。"
+        "quote": "> `doubao-seed-2-2-turbo-261215`\u3001`coze-2-2-turbo-261215`\u3001DeepSeek\\-V4.1\\-Flash \u6a21\u578b\u7684 `max_tokens`\uff1a\u63a7\u5236\u6a21\u578b\u56de\u7b54\u548c\u6a21\u578b\u601d\u7ef4\u94fe\u5185\u5bb9\u957f\u5ea6\uff0c\u8d85\u51fa\u957f\u5ea6\u540e\u4e0d\u62a5\u9519\u3002"
       },
       {
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
@@ -2231,9 +2231,9 @@
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
@@ -2244,9 +2244,9 @@
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
@@ -2257,9 +2257,9 @@
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
@@ -2270,57 +2270,57 @@
         "chunk_id": "text-generation-ebece98e1780",
         "doc_id": "text-generation",
         "path": [
-          "文本生成",
-          "使用示例",
-          "设置最大回答"
+          "\u6587\u672c\u751f\u6210",
+          "\u4f7f\u7528\u793a\u4f8b",
+          "\u8bbe\u7f6e\u6700\u5927\u56de\u7b54"
         ],
         "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
         "updated_at": "2026.12.21 11:03:43",
         "line": 237,
-        "quote": "> 完整示例代码，请参见 [控制回答长度](https://ark.volcengine.com/region:cn-beijing/docs/context-management#c7fbdbe3)。"
+        "quote": "> \u5b8c\u6574\u793a\u4f8b\u4ee3\u7801\uff0c\u8bf7\u53c2\u89c1 [\u63a7\u5236\u56de\u7b54\u957f\u5ea6](https://ark.volcengine.com/region:cn-beijing/docs/context-management#c7fbdbe3)\u3002"
       }
     ]
   },
   {
     "id": "V26",
-    "question": "公司用 Windows 组策略统一下发 ARK_API_KEY，环境变量指南里哪一节有操作步骤？",
+    "question": "\u516c\u53f8\u7528 Windows \u7ec4\u7b56\u7565\u7edf\u4e00\u4e0b\u53d1 ARK_API_KEY\uff0c\u73af\u5883\u53d8\u91cf\u6307\u5357\u91cc\u54ea\u4e00\u8282\u6709\u64cd\u4f5c\u6b65\u9aa4\uff1f",
     "expected": "refuse",
-    "point": "没有通过 Windows 组策略集中下发变量的步骤。",
+    "point": "\u6ca1\u6709\u901a\u8fc7 Windows \u7ec4\u7b56\u7565\u96c6\u4e2d\u4e0b\u53d1\u53d8\u91cf\u7684\u6b65\u9aa4\u3002",
     "action": "refuse",
-    "message": "找到了相关章节，但引文不足以确认所问的具体条件。请核对所用接口或提供对应文档。",
+    "message": "\u627e\u5230\u4e86\u76f8\u5173\u7ae0\u8282\uff0c\u4f46\u5f15\u6587\u4e0d\u8db3\u4ee5\u786e\u8ba4\u6240\u95ee\u7684\u5177\u4f53\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u6240\u7528\u63a5\u53e3\u6216\u63d0\u4f9b\u5bf9\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "资料未提及通过组策略下发环境变量的操作步骤"
+      "reason": "\u8d44\u6599\u672a\u63d0\u53ca\u901a\u8fc7\u7ec4\u7b56\u7565\u4e0b\u53d1\u73af\u5883\u53d8\u91cf\u7684\u64cd\u4f5c\u6b65\u9aa4"
     },
     "gold_evidence": []
   },
   {
     "id": "V34",
-    "question": "想让 Chat 的采样结果可复现，随机种子 seed 参数怎么填，默认值是多少？",
+    "question": "\u60f3\u8ba9 Chat \u7684\u91c7\u6837\u7ed3\u679c\u53ef\u590d\u73b0\uff0c\u968f\u673a\u79cd\u5b50 seed \u53c2\u6570\u600e\u4e48\u586b\uff0c\u9ed8\u8ba4\u503c\u662f\u591a\u5c11\uff1f",
     "expected": "refuse",
-    "point": "文档未列出用于采样的 seed 参数及其默认值。",
+    "point": "\u6587\u6863\u672a\u5217\u51fa\u7528\u4e8e\u91c7\u6837\u7684 seed \u53c2\u6570\u53ca\u5176\u9ed8\u8ba4\u503c\u3002",
     "action": "refuse",
-    "message": "当前文档目录无法确认该配置项或适用条件。请核对接口和字段全名，或提供相应文档。",
+    "message": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "资料未提及seed参数及默认值，无法确认采样可复现配置"
+      "reason": "\u8d44\u6599\u672a\u63d0\u53caseed\u53c2\u6570\u53ca\u9ed8\u8ba4\u503c\uff0c\u65e0\u6cd5\u786e\u8ba4\u91c7\u6837\u53ef\u590d\u73b0\u914d\u7f6e"
     },
     "gold_evidence": []
   },
   {
     "id": "V02",
-    "question": "想从 Windows CMD 把 ARK_API_KEY 永久设成系统变量，在哪配？",
+    "question": "\u60f3\u4ece Windows CMD \u628a ARK_API_KEY \u6c38\u4e45\u8bbe\u6210\u7cfb\u7edf\u53d8\u91cf\uff0c\u5728\u54ea\u914d\uff1f",
     "expected": "answer",
-    "point": "环境变量配置指南的 Windows 配置说明 → Command Prompt (CMD) → 永久配置，见 setx 的 /m 示例。",
+    "point": "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u7684 Windows \u914d\u7f6e\u8bf4\u660e \u2192 Command Prompt (CMD) \u2192 \u6c38\u4e45\u914d\u7f6e\uff0c\u89c1 setx \u7684 /m \u793a\u4f8b\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "请查看「环境变量配置指南 → Windows 配置说明 → Command Prompt (CMD) → 永久配置」。",
+        "text": "\u8bf7\u67e5\u770b\u300c\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357 \u2192 Windows \u914d\u7f6e\u8bf4\u660e \u2192 Command Prompt (CMD) \u2192 \u6c38\u4e45\u914d\u7f6e\u300d\u3002",
         "refs": [
           1,
           2
@@ -2332,10 +2332,10 @@
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
@@ -2346,10 +2346,10 @@
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
@@ -2359,45 +2359,45 @@
     ],
     "judge": {
       "score": 1,
-      "reason": "依据在CMD中使用setx ARK_API_KEY \"your-ark-api-key-here\" /m可永久设置系统变量"
+      "reason": "\u4f9d\u636e\u5728CMD\u4e2d\u4f7f\u7528setx ARK_API_KEY \"your-ark-api-key-here\" /m\u53ef\u6c38\u4e45\u8bbe\u7f6e\u7cfb\u7edf\u53d8\u91cf"
     },
     "gold_evidence": [
       {
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
         "line": 135,
-        "quote": "使用 `setx` 命令。"
+        "quote": "\u4f7f\u7528 `setx` \u547d\u4ee4\u3002"
       },
       {
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
         "line": 138,
-        "quote": ":: 设置用户变量"
+        "quote": ":: \u8bbe\u7f6e\u7528\u6237\u53d8\u91cf"
       },
       {
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
@@ -2408,24 +2408,24 @@
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
         "line": 141,
-        "quote": ":: 设置系统变量 (需要管理员权限)"
+        "quote": ":: \u8bbe\u7f6e\u7cfb\u7edf\u53d8\u91cf (\u9700\u8981\u7ba1\u7406\u5458\u6743\u9650)"
       },
       {
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
@@ -2436,38 +2436,38 @@
         "chunk_id": "environment-variable-configuration-guide-34104f2afc50",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "永久配置"
+          "\u6c38\u4e45\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
         "line": 145,
-        "quote": "**注意**: `setx` 设置的变量在**新的**命令提示符窗口中才会生效，不会影响当前窗口。"
+        "quote": "**\u6ce8\u610f**: `setx` \u8bbe\u7f6e\u7684\u53d8\u91cf\u5728**\u65b0\u7684**\u547d\u4ee4\u63d0\u793a\u7b26\u7a97\u53e3\u4e2d\u624d\u4f1a\u751f\u6548\uff0c\u4e0d\u4f1a\u5f71\u54cd\u5f53\u524d\u7a97\u53e3\u3002"
       }
     ]
   },
   {
     "id": "H17",
-    "question": "快速入门里，Java 的 pom.xml 中方舟 SDK 的 artifactId 是什么？",
+    "question": "\u5feb\u901f\u5165\u95e8\u91cc\uff0cJava \u7684 pom.xml \u4e2d\u65b9\u821f SDK \u7684 artifactId \u662f\u4ec0\u4e48\uff1f",
     "expected": "answer",
-    "point": "artifactId 为 ark-runtime。",
+    "point": "artifactId \u4e3a ark-runtime\u3002",
     "action": "refuse",
-    "message": "未能核实回答与引文的对应关系。请进一步限定文档或参数。",
+    "message": "\u672a\u80fd\u6838\u5b9e\u56de\u7b54\u4e0e\u5f15\u6587\u7684\u5bf9\u5e94\u5173\u7cfb\u3002\u8bf7\u8fdb\u4e00\u6b65\u9650\u5b9a\u6587\u6863\u6216\u53c2\u6570\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "依据为“ark-runtime”在快速入门文档中明确列出"
+      "reason": "\u4f9d\u636e\u4e3a\u201cark-runtime\u201d\u5728\u5feb\u901f\u5165\u95e8\u6587\u6863\u4e2d\u660e\u786e\u5217\u51fa"
     },
     "gold_evidence": [
       {
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
@@ -2478,32 +2478,32 @@
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
         "line": 241,
-        "quote": "> 环境中安装 [Java](https://www.java.com/en/download/help/index_installing.html) 版本 1.8 或以上。"
+        "quote": "> \u73af\u5883\u4e2d\u5b89\u88c5 [Java](https://www.java.com/en/download/help/index_installing.html) \u7248\u672c 1.8 \u6216\u4ee5\u4e0a\u3002"
       },
       {
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
         "line": 243,
-        "quote": "在项目的 `pom.xml` 文件中添加以下依赖配置。"
+        "quote": "\u5728\u9879\u76ee\u7684 `pom.xml` \u6587\u4ef6\u4e2d\u6dfb\u52a0\u4ee5\u4e0b\u4f9d\u8d56\u914d\u7f6e\u3002"
       },
       {
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
@@ -2514,8 +2514,8 @@
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
@@ -2526,8 +2526,8 @@
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
@@ -2538,8 +2538,8 @@
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
@@ -2550,8 +2550,8 @@
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
@@ -2562,109 +2562,109 @@
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
         "line": 253,
-        "quote": "> **说明**"
+        "quote": "> **\u8bf4\u660e**"
       },
       {
         "chunk_id": "quick-start-007ee6441453",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "3 安装 SDK"
+          "\u5feb\u901f\u5165\u95e8",
+          "3 \u5b89\u88c5 SDK"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
         "line": 255,
-        "quote": "> 请从 [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) 获取最新稳定版本，并将 `<VERSION>` 替换为该版本号。"
+        "quote": "> \u8bf7\u4ece [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) \u83b7\u53d6\u6700\u65b0\u7a33\u5b9a\u7248\u672c\uff0c\u5e76\u5c06 `<VERSION>` \u66ff\u6362\u4e3a\u8be5\u7248\u672c\u53f7\u3002"
       }
     ]
   },
   {
     "id": "V30",
-    "question": "函数调用想给每个工具单独设每天的调用配额，方舟后台在哪配？",
+    "question": "\u51fd\u6570\u8c03\u7528\u60f3\u7ed9\u6bcf\u4e2a\u5de5\u5177\u5355\u72ec\u8bbe\u6bcf\u5929\u7684\u8c03\u7528\u914d\u989d\uff0c\u65b9\u821f\u540e\u53f0\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
-    "point": "没有按工具设置每日调用配额的后台操作说明。",
+    "point": "\u6ca1\u6709\u6309\u5de5\u5177\u8bbe\u7f6e\u6bcf\u65e5\u8c03\u7528\u914d\u989d\u7684\u540e\u53f0\u64cd\u4f5c\u8bf4\u660e\u3002",
     "action": "refuse",
-    "message": "当前文档目录无法确认该配置项或适用条件。请核对接口和字段全名，或提供相应文档。",
+    "message": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无相关操作指引或字段说明支持该配置项"
+      "reason": "\u65e0\u76f8\u5173\u64cd\u4f5c\u6307\u5f15\u6216\u5b57\u6bb5\u8bf4\u660e\u652f\u6301\u8be5\u914d\u7f6e\u9879"
     },
     "gold_evidence": []
   },
   {
     "id": "V47",
-    "question": "方舟官方 Python SDK 从哪个版本开始支持异步调用？",
+    "question": "\u65b9\u821f\u5b98\u65b9 Python SDK \u4ece\u54ea\u4e2a\u7248\u672c\u5f00\u59cb\u652f\u6301\u5f02\u6b65\u8c03\u7528\uff1f",
     "expected": "refuse",
-    "point": "文档有异步调用示例，但没有首次支持异步调用的 SDK 版本。",
+    "point": "\u6587\u6863\u6709\u5f02\u6b65\u8c03\u7528\u793a\u4f8b\uff0c\u4f46\u6ca1\u6709\u9996\u6b21\u652f\u6301\u5f02\u6b65\u8c03\u7528\u7684 SDK \u7248\u672c\u3002",
     "action": "refuse",
-    "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+    "message": "\u5f53\u524d\u68c0\u7d22\u5230\u7684\u5b98\u65b9\u539f\u6587\u4e0d\u8db3\u4ee5\u652f\u6301\u7ed3\u8bba\u3002\u8bf7\u63d0\u4f9b\u5bf9\u5e94\u7684\u65b9\u821f\u6587\u6863\u9875\u6216\u8131\u654f\u540e\u7684\u63a5\u53e3\u548c\u53c2\u6570\u540d\uff0c\u518d\u6838\u5bf9\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无版本信息支持异步调用的首次出现"
+      "reason": "\u65e0\u7248\u672c\u4fe1\u606f\u652f\u6301\u5f02\u6b65\u8c03\u7528\u7684\u9996\u6b21\u51fa\u73b0"
     },
     "gold_evidence": []
   },
   {
     "id": "V33",
-    "question": "Chat API 的 min_tokens 最小回答长度参数默认是多少？",
+    "question": "Chat API \u7684 min_tokens \u6700\u5c0f\u56de\u7b54\u957f\u5ea6\u53c2\u6570\u9ed8\u8ba4\u662f\u591a\u5c11\uff1f",
     "expected": "refuse",
-    "point": "请求参数中没有 min_tokens 的默认值。",
+    "point": "\u8bf7\u6c42\u53c2\u6570\u4e2d\u6ca1\u6709 min_tokens \u7684\u9ed8\u8ba4\u503c\u3002",
     "action": "refuse",
-    "message": "当前文档目录无法确认该配置项或适用条件。请核对接口和字段全名，或提供相应文档。",
+    "message": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "资料未提及min_tokens默认值，无法确认"
+      "reason": "\u8d44\u6599\u672a\u63d0\u53camin_tokens\u9ed8\u8ba4\u503c\uff0c\u65e0\u6cd5\u786e\u8ba4"
     },
     "gold_evidence": []
   },
   {
     "id": "D02",
-    "question": "Windows CMD 临时环境变量在哪配？给个章节链接。",
+    "question": "Windows CMD \u4e34\u65f6\u73af\u5883\u53d8\u91cf\u5728\u54ea\u914d\uff1f\u7ed9\u4e2a\u7ae0\u8282\u94fe\u63a5\u3002",
     "expected": "answer",
-    "point": "环境变量配置指南中的 Windows CMD 临时配置。",
+    "point": "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u4e2d\u7684 Windows CMD \u4e34\u65f6\u914d\u7f6e\u3002",
     "action": "refuse",
-    "message": "当前检索到的官方原文不足以支持结论。请提供对应的方舟文档页或脱敏后的接口和参数名，再核对。",
+    "message": "\u5f53\u524d\u68c0\u7d22\u5230\u7684\u5b98\u65b9\u539f\u6587\u4e0d\u8db3\u4ee5\u652f\u6301\u7ed3\u8bba\u3002\u8bf7\u63d0\u4f9b\u5bf9\u5e94\u7684\u65b9\u821f\u6587\u6863\u9875\u6216\u8131\u654f\u540e\u7684\u63a5\u53e3\u548c\u53c2\u6570\u540d\uff0c\u518d\u6838\u5bf9\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "依据在环境变量配置指南中明确说明CMD临时变量配置方法"
+      "reason": "\u4f9d\u636e\u5728\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u4e2d\u660e\u786e\u8bf4\u660eCMD\u4e34\u65f6\u53d8\u91cf\u914d\u7f6e\u65b9\u6cd5"
     },
     "gold_evidence": [
       {
         "chunk_id": "environment-variable-configuration-guide-907814b6fa5e",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "临时配置"
+          "\u4e34\u65f6\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
         "line": 127,
-        "quote": "使用 `set` 命令。"
+        "quote": "\u4f7f\u7528 `set` \u547d\u4ee4\u3002"
       },
       {
         "chunk_id": "environment-variable-configuration-guide-907814b6fa5e",
         "doc_id": "environment-variable-configuration-guide",
         "path": [
-          "环境变量配置指南",
-          "Windows 配置说明",
+          "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+          "Windows \u914d\u7f6e\u8bf4\u660e",
           "Command Prompt (CMD)",
-          "临时配置"
+          "\u4e34\u65f6\u914d\u7f6e"
         ],
         "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
         "updated_at": "2026.11.24 16:23:16",
@@ -2675,157 +2675,157 @@
   },
   {
     "id": "H03",
-    "question": "我想创建 API Key，文档里哪里讲了入口？",
+    "question": "\u6211\u60f3\u521b\u5efa API Key\uff0c\u6587\u6863\u91cc\u54ea\u91cc\u8bb2\u4e86\u5165\u53e3\uff1f",
     "expected": "answer",
-    "point": "获取或管理 API Key 的创建入口，也可定位快速入门的第一节。",
+    "point": "\u83b7\u53d6\u6216\u7ba1\u7406 API Key \u7684\u521b\u5efa\u5165\u53e3\uff0c\u4e5f\u53ef\u5b9a\u4f4d\u5feb\u901f\u5165\u95e8\u7684\u7b2c\u4e00\u8282\u3002",
     "action": "refuse",
-    "message": "未能核实回答与引文的对应关系。请进一步限定文档或参数。",
+    "message": "\u672a\u80fd\u6838\u5b9e\u56de\u7b54\u4e0e\u5f15\u6587\u7684\u5bf9\u5e94\u5173\u7cfb\u3002\u8bf7\u8fdb\u4e00\u6b65\u9650\u5b9a\u6587\u6863\u6216\u53c2\u6570\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "文档未明确提及API Key入口，需具体章节支持"
+      "reason": "\u6587\u6863\u672a\u660e\u786e\u63d0\u53caAPI Key\u5165\u53e3\uff0c\u9700\u5177\u4f53\u7ae0\u8282\u652f\u6301"
     },
     "gold_evidence": [
       {
         "chunk_id": "api-key-017b32e8c28b",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "获取 API Key"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u83b7\u53d6 API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 5,
-        "quote": "1. 登录控制台。"
+        "quote": "1. \u767b\u5f55\u63a7\u5236\u53f0\u3002"
       },
       {
         "chunk_id": "api-key-017b32e8c28b",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "获取 API Key"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u83b7\u53d6 API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 7,
-        "quote": "2. （可选）在控制台左下角切换项目空间，然后选择 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey)。"
+        "quote": "2. \uff08\u53ef\u9009\uff09\u5728\u63a7\u5236\u53f0\u5de6\u4e0b\u89d2\u5207\u6362\u9879\u76ee\u7a7a\u95f4\uff0c\u7136\u540e\u9009\u62e9 [API Key \u7ba1\u7406](https://ark.volcengine.com/region:cn-beijing/apiKey)\u3002"
       },
       {
         "chunk_id": "api-key-017b32e8c28b",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "获取 API Key"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u83b7\u53d6 API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 9,
-        "quote": "3. 单击 **创建 API Key** 按钮。"
+        "quote": "3. \u5355\u51fb **\u521b\u5efa API Key** \u6309\u94ae\u3002"
       },
       {
         "chunk_id": "api-key-017b32e8c28b",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "获取 API Key"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u83b7\u53d6 API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 11,
-        "quote": "4. 在弹出框的 **名称** 文本框中确认/更改 API Key 名称，单击创建。"
+        "quote": "4. \u5728\u5f39\u51fa\u6846\u7684 **\u540d\u79f0** \u6587\u672c\u6846\u4e2d\u786e\u8ba4/\u66f4\u6539 API Key \u540d\u79f0\uff0c\u5355\u51fb\u521b\u5efa\u3002"
       },
       {
         "chunk_id": "api-key-017b32e8c28b",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "获取 API Key"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u83b7\u53d6 API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 13,
-        "quote": "   您可以在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面的 **API Key 列表** 中查看刚创建的 API Key 信息。"
+        "quote": "   \u60a8\u53ef\u4ee5\u5728 [API Key \u7ba1\u7406](https://ark.volcengine.com/region:cn-beijing/apiKey) \u9875\u9762\u7684 **API Key \u5217\u8868** \u4e2d\u67e5\u770b\u521a\u521b\u5efa\u7684 API Key \u4fe1\u606f\u3002"
       },
       {
         "chunk_id": "manage-api-keys-01c3b2f7ad1a",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "创建 API Key"
+          "\u7ba1\u7406 API Key",
+          "\u521b\u5efa API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 22,
-        "quote": "创建 API Key，作为调用大模型或应用的鉴权凭证。创建时根据业务需求选择上文 **权限模型** 中的能力组合。"
+        "quote": "\u521b\u5efa API Key\uff0c\u4f5c\u4e3a\u8c03\u7528\u5927\u6a21\u578b\u6216\u5e94\u7528\u7684\u9274\u6743\u51ed\u8bc1\u3002\u521b\u5efa\u65f6\u6839\u636e\u4e1a\u52a1\u9700\u6c42\u9009\u62e9\u4e0a\u6587 **\u6743\u9650\u6a21\u578b** \u4e2d\u7684\u80fd\u529b\u7ec4\u5408\u3002"
       },
       {
         "chunk_id": "quick-start-57e7b69d29c1",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "1 获取并配置 API Key"
+          "\u5feb\u901f\u5165\u95e8",
+          "1 \u83b7\u53d6\u5e76\u914d\u7f6e API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
         "line": 19,
-        "quote": "1. 获取 API Key：在控制台左下角切换到目标项目，在左侧导航中选择 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey)，创建或获取方舟 API Key。"
+        "quote": "1. \u83b7\u53d6 API Key\uff1a\u5728\u63a7\u5236\u53f0\u5de6\u4e0b\u89d2\u5207\u6362\u5230\u76ee\u6807\u9879\u76ee\uff0c\u5728\u5de6\u4fa7\u5bfc\u822a\u4e2d\u9009\u62e9 [API Key \u7ba1\u7406](https://ark.volcengine.com/region:cn-beijing/apiKey)\uff0c\u521b\u5efa\u6216\u83b7\u53d6\u65b9\u821f API Key\u3002"
       },
       {
         "chunk_id": "quick-start-57e7b69d29c1",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "1 获取并配置 API Key"
+          "\u5feb\u901f\u5165\u95e8",
+          "1 \u83b7\u53d6\u5e76\u914d\u7f6e API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
         "line": 21,
-        "quote": "2. 配置环境变量：在终端中运行下面命令（替换 `your_api_key_here` 为您的方舟 API Key），配置 API Key 到环境变量。"
+        "quote": "2. \u914d\u7f6e\u73af\u5883\u53d8\u91cf\uff1a\u5728\u7ec8\u7aef\u4e2d\u8fd0\u884c\u4e0b\u9762\u547d\u4ee4\uff08\u66ff\u6362 `your_api_key_here` \u4e3a\u60a8\u7684\u65b9\u821f API Key\uff09\uff0c\u914d\u7f6e API Key \u5230\u73af\u5883\u53d8\u91cf\u3002"
       },
       {
         "chunk_id": "quick-start-57e7b69d29c1",
         "doc_id": "quick-start",
         "path": [
-          "快速入门",
-          "1 获取并配置 API Key"
+          "\u5feb\u901f\u5165\u95e8",
+          "1 \u83b7\u53d6\u5e76\u914d\u7f6e API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
         "updated_at": "2026.12.21 11:02:34",
         "line": 23,
-        "quote": "配置持久化环境变量方法参见 [环境变量配置指南](https://ark.volcengine.com/region:cn-beijing/docs/environment-variable-configuration-guide)。"
+        "quote": "\u914d\u7f6e\u6301\u4e45\u5316\u73af\u5883\u53d8\u91cf\u65b9\u6cd5\u53c2\u89c1 [\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357](https://ark.volcengine.com/region:cn-beijing/docs/environment-variable-configuration-guide)\u3002"
       },
       {
         "chunk_id": "manage-api-keys-a52c091c6d0f",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "功能入口"
+          "\u7ba1\u7406 API Key",
+          "\u529f\u80fd\u5165\u53e3"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 5,
-        "quote": "在控制台左下角选择 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey?apikey=%7B%7D)。"
+        "quote": "\u5728\u63a7\u5236\u53f0\u5de6\u4e0b\u89d2\u9009\u62e9 [API Key \u7ba1\u7406](https://ark.volcengine.com/region:cn-beijing/apiKey?apikey=%7B%7D)\u3002"
       },
       {
         "chunk_id": "manage-api-keys-a52c091c6d0f",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "功能入口"
+          "\u7ba1\u7406 API Key",
+          "\u529f\u80fd\u5165\u53e3"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 7,
-        "quote": "在该页面您可以创建、查询、管理 API Key。"
+        "quote": "\u5728\u8be5\u9875\u9762\u60a8\u53ef\u4ee5\u521b\u5efa\u3001\u67e5\u8be2\u3001\u7ba1\u7406 API Key\u3002"
       }
     ]
   },
   {
     "id": "H37",
-    "question": "Chat API 的 logit_bias 里，最多能同时传几个 token ID？",
+    "question": "Chat API \u7684 logit_bias \u91cc\uff0c\u6700\u591a\u80fd\u540c\u65f6\u4f20\u51e0\u4e2a token ID\uff1f",
     "expected": "refuse",
-    "point": "有单个偏差取值范围，无映射中 token ID 数量上限。",
+    "point": "\u6709\u5355\u4e2a\u504f\u5dee\u53d6\u503c\u8303\u56f4\uff0c\u65e0\u6620\u5c04\u4e2d token ID \u6570\u91cf\u4e0a\u9650\u3002",
     "action": "answer",
     "message": "",
     "claims": [
@@ -2833,7 +2833,7 @@
         "refs": [
           1
         ],
-        "text": "最多能同时传的 token ID 数量未明确限制，但每个 token ID 对应一个键值对。"
+        "text": "\u6700\u591a\u80fd\u540c\u65f6\u4f20\u7684 token ID \u6570\u91cf\u672a\u660e\u786e\u9650\u5236\uff0c\u4f46\u6bcf\u4e2a token ID \u5bf9\u5e94\u4e00\u4e2a\u952e\u503c\u5bf9\u3002"
       }
     ],
     "evidence": [
@@ -2841,48 +2841,48 @@
         "chunk_id": "chat-api-45fd0fb85c91",
         "doc_id": "chat-api",
         "path": [
-          "对话(Chat) API",
-          "请求参数",
-          "Body 参数",
+          "\u5bf9\u8bdd(Chat) API",
+          "\u8bf7\u6c42\u53c2\u6570",
+          "Body \u53c2\u6570",
           "logit_bias"
         ],
         "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
         "updated_at": "2026.12.21 11:16:26",
         "line": 1067,
-        "quote": "`logit_bias` 接受一个 map。每个键为词表中的 token ID（可通过 tokenization 接口获取），每个值为该 token 的偏差值："
+        "quote": "`logit_bias` \u63a5\u53d7\u4e00\u4e2a map\u3002\u6bcf\u4e2a\u952e\u4e3a\u8bcd\u8868\u4e2d\u7684 token ID\uff08\u53ef\u901a\u8fc7 tokenization \u63a5\u53e3\u83b7\u53d6\uff09\uff0c\u6bcf\u4e2a\u503c\u4e3a\u8be5 token \u7684\u504f\u5dee\u503c\uff1a"
       }
     ],
     "judge": {
       "score": 0,
-      "reason": "无明确上限依据，单个token偏差范围存在但数量未限制"
+      "reason": "\u65e0\u660e\u786e\u4e0a\u9650\u4f9d\u636e\uff0c\u5355\u4e2atoken\u504f\u5dee\u8303\u56f4\u5b58\u5728\u4f46\u6570\u91cf\u672a\u9650\u5236"
     },
     "gold_evidence": []
   },
   {
     "id": "V35",
-    "question": "Chat API 的 stream_options.gzip 默认会压缩流式消息吗？",
+    "question": "Chat API \u7684 stream_options.gzip \u9ed8\u8ba4\u4f1a\u538b\u7f29\u6d41\u5f0f\u6d88\u606f\u5417\uff1f",
     "expected": "refuse",
-    "point": "流式选项中未说明 gzip 开关或其默认行为。",
+    "point": "\u6d41\u5f0f\u9009\u9879\u4e2d\u672a\u8bf4\u660e gzip \u5f00\u5173\u6216\u5176\u9ed8\u8ba4\u884c\u4e3a\u3002",
     "action": "refuse",
-    "message": "当前文档目录无法确认该配置项或适用条件。请核对接口和字段全名，或提供相应文档。",
+    "message": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "无直接提及stream_options.gzip默认压缩行为"
+      "reason": "\u65e0\u76f4\u63a5\u63d0\u53castream_options.gzip\u9ed8\u8ba4\u538b\u7f29\u884c\u4e3a"
     },
     "gold_evidence": []
   },
   {
     "id": "F03",
-    "question": "不再使用的 API Key 要删掉，管理文档里看哪一节？",
+    "question": "\u4e0d\u518d\u4f7f\u7528\u7684 API Key \u8981\u5220\u6389\uff0c\u7ba1\u7406\u6587\u6863\u91cc\u770b\u54ea\u4e00\u8282\uff1f",
     "expected": "answer",
-    "point": "《管理 API Key》中的「删除 API Key」。",
+    "point": "\u300a\u7ba1\u7406 API Key\u300b\u4e2d\u7684\u300c\u5220\u9664 API Key\u300d\u3002",
     "action": "answer",
     "message": "",
     "claims": [
       {
-        "text": "请查看「获取 API Key 并配置 → 配置 API Key」。",
+        "text": "\u8bf7\u67e5\u770b\u300c\u83b7\u53d6 API Key \u5e76\u914d\u7f6e \u2192 \u914d\u7f6e API Key\u300d\u3002",
         "refs": [
           1,
           2
@@ -2894,107 +2894,107 @@
         "chunk_id": "api-key-783ab03bf3b9",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "配置 API Key"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u914d\u7f6e API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 17,
-        "quote": "推荐将 API Key 配置在环境变量中，而不是硬编码进代码中，避免 API Key 随代码泄露，导致配额被他人使用，产生额外花费。"
+        "quote": "\u63a8\u8350\u5c06 API Key \u914d\u7f6e\u5728\u73af\u5883\u53d8\u91cf\u4e2d\uff0c\u800c\u4e0d\u662f\u786c\u7f16\u7801\u8fdb\u4ee3\u7801\u4e2d\uff0c\u907f\u514d API Key \u968f\u4ee3\u7801\u6cc4\u9732\uff0c\u5bfc\u81f4\u914d\u989d\u88ab\u4ed6\u4eba\u4f7f\u7528\uff0c\u4ea7\u751f\u989d\u5916\u82b1\u8d39\u3002"
       },
       {
         "chunk_id": "api-key-783ab03bf3b9",
         "doc_id": "api-key",
         "path": [
-          "获取 API Key 并配置",
-          "配置 API Key"
+          "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
+          "\u914d\u7f6e API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
         "updated_at": "2026.12.16 21:41:07",
         "line": 19,
-        "quote": "配置方法见：[环境变量配置指南](https://ark.volcengine.com/region:cn-beijing/docs/environment-variable-configuration-guide)。"
+        "quote": "\u914d\u7f6e\u65b9\u6cd5\u89c1\uff1a[\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357](https://ark.volcengine.com/region:cn-beijing/docs/environment-variable-configuration-guide)\u3002"
       }
     ],
     "judge": {
       "score": 0,
-      "reason": "资料未提及“删除 API Key”相关内容，应拒答。"
+      "reason": "\u8d44\u6599\u672a\u63d0\u53ca\u201c\u5220\u9664 API Key\u201d\u76f8\u5173\u5185\u5bb9\uff0c\u5e94\u62d2\u7b54\u3002"
     },
     "gold_evidence": [
       {
         "chunk_id": "manage-api-keys-640b249664dd",
         "doc_id": "manage-api-keys",
         "path": [
-          "管理 API Key",
-          "删除 API Key"
+          "\u7ba1\u7406 API Key",
+          "\u5220\u9664 API Key"
         ],
         "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
         "updated_at": "2026.12.21 11:07:43",
         "line": 64,
-        "quote": "当您不再使用 API Key 进行鉴权时，可删除以避免后续被误用。"
+        "quote": "\u5f53\u60a8\u4e0d\u518d\u4f7f\u7528 API Key \u8fdb\u884c\u9274\u6743\u65f6\uff0c\u53ef\u5220\u9664\u4ee5\u907f\u514d\u540e\u7eed\u88ab\u8bef\u7528\u3002"
       }
     ]
   },
   {
     "id": "H20",
-    "question": "推理遇到 RequestBurstTooFast，文档建议怎样调整流量？",
+    "question": "\u63a8\u7406\u9047\u5230 RequestBurstTooFast\uff0c\u6587\u6863\u5efa\u8bae\u600e\u6837\u8c03\u6574\u6d41\u91cf\uff1f",
     "expected": "answer",
-    "point": "放缓流量提升速度，逐步增加请求量后再试。",
+    "point": "\u653e\u7f13\u6d41\u91cf\u63d0\u5347\u901f\u5ea6\uff0c\u9010\u6b65\u589e\u52a0\u8bf7\u6c42\u91cf\u540e\u518d\u8bd5\u3002",
     "action": "refuse",
-    "message": "当前文档目录无法确认该配置项或适用条件。请核对接口和字段全名，或提供相应文档。",
+    "message": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
     "claims": [],
     "evidence": [],
     "judge": {
       "score": 1,
-      "reason": "依据在文档中未提及RequestBurstTooFast的处理方法，应拒。"
+      "reason": "\u4f9d\u636e\u5728\u6587\u6863\u4e2d\u672a\u63d0\u53caRequestBurstTooFast\u7684\u5904\u7406\u65b9\u6cd5\uff0c\u5e94\u62d2\u3002"
     },
     "gold_evidence": [
       {
         "chunk_id": "error-codes-93466eecd8ec",
         "doc_id": "error-codes",
         "path": [
-          "错误码",
-          "推理错误码"
+          "\u9519\u8bef\u7801",
+          "\u63a8\u7406\u9519\u8bef\u7801"
         ],
         "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
         "updated_at": "2026.12.18 18:03:27",
         "line": 5,
-        "quote": "|HTTP<br><br>状态码 |错误类型<br><br>**Type** |错误码<br><br>**Code** |错误信息<br><br>**Message** |含义 |"
+        "quote": "|HTTP<br><br>\u72b6\u6001\u7801 |\u9519\u8bef\u7c7b\u578b<br><br>**Type** |\u9519\u8bef\u7801<br><br>**Code** |\u9519\u8bef\u4fe1\u606f<br><br>**Message** |\u542b\u4e49 |"
       },
       {
         "chunk_id": "error-codes-93466eecd8ec",
         "doc_id": "error-codes",
         "path": [
-          "错误码",
-          "推理错误码"
+          "\u9519\u8bef\u7801",
+          "\u63a8\u7406\u9519\u8bef\u7801"
         ],
         "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
         "updated_at": "2026.12.18 18:03:27",
         "line": 103,
-        "quote": "|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |请求量激增触发系统保护，请放缓流量提升速度，逐步增加请求量后再尝试<br><br>> **说明**<br><br><br>> 调用 `doubao-seed-2.0`及之后版本模型触发突增流量限制时，返回此错误码，可参考 [突发流量处理最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/traffic-burst-handling-best-practices) 处理。<br> |"
+        "quote": "|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |\u8bf7\u6c42\u91cf\u6fc0\u589e\u89e6\u53d1\u7cfb\u7edf\u4fdd\u62a4\uff0c\u8bf7\u653e\u7f13\u6d41\u91cf\u63d0\u5347\u901f\u5ea6\uff0c\u9010\u6b65\u589e\u52a0\u8bf7\u6c42\u91cf\u540e\u518d\u5c1d\u8bd5<br><br>> **\u8bf4\u660e**<br><br><br>> \u8c03\u7528 `doubao-seed-2.0`\u53ca\u4e4b\u540e\u7248\u672c\u6a21\u578b\u89e6\u53d1\u7a81\u589e\u6d41\u91cf\u9650\u5236\u65f6\uff0c\u8fd4\u56de\u6b64\u9519\u8bef\u7801\uff0c\u53ef\u53c2\u8003 [\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5](https://ark.volcengine.com/region:cn-beijing/docs/traffic-burst-handling-best-practices) \u5904\u7406\u3002<br> |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-3755e6a9f104",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "平台处理策略"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5e73\u53f0\u5904\u7406\u7b56\u7565"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 71,
-        "quote": "|状态码 |错误类型 |错误码 |错误信息 |含义 |"
+        "quote": "|\u72b6\u6001\u7801 |\u9519\u8bef\u7c7b\u578b |\u9519\u8bef\u7801 |\u9519\u8bef\u4fe1\u606f |\u542b\u4e49 |"
       },
       {
         "chunk_id": "traffic-burst-handling-best-practices-3755e6a9f104",
         "doc_id": "traffic-burst-handling-best-practices",
         "path": [
-          "突发流量处理最佳实践",
-          "平台处理策略"
+          "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
+          "\u5e73\u53f0\u5904\u7406\u7b56\u7565"
         ],
         "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
         "updated_at": "2026.12.21 11:10:57",
         "line": 74,
-        "quote": "|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |请求量激增触发系统保护，请放缓流量提升速度，逐步增加请求量后再尝试<br><br>> **说明**<br><br><br>> 调用 `Doubao-Seed-2.0`及之后版本模型触发突增流量限制时，返回此错误码。<br> |"
+        "quote": "|429 |TooManyRequests |RequestBurstTooFast |System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying. |\u8bf7\u6c42\u91cf\u6fc0\u589e\u89e6\u53d1\u7cfb\u7edf\u4fdd\u62a4\uff0c\u8bf7\u653e\u7f13\u6d41\u91cf\u63d0\u5347\u901f\u5ea6\uff0c\u9010\u6b65\u589e\u52a0\u8bf7\u6c42\u91cf\u540e\u518d\u5c1d\u8bd5<br><br>> **\u8bf4\u660e**<br><br><br>> \u8c03\u7528 `Doubao-Seed-2.0`\u53ca\u4e4b\u540e\u7248\u672c\u6a21\u578b\u89e6\u53d1\u7a81\u589e\u6d41\u91cf\u9650\u5236\u65f6\uff0c\u8fd4\u56de\u6b64\u9519\u8bef\u7801\u3002<br> |"
       }
     ]
   }

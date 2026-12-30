@@ -1,0 +1,620 @@
+{
+  "patterns": {
+    "directory": "\u67e5\u76ee\u5f55|\u54ea(?:\u91cc|\u4e00\u8282|\u513f)(?:\u8bb2|\u4ecb\u7ecd|\u63d0\u5230|\u8bf4\u660e|\u5199|\u53ef\u4ee5|\u80fd)|\u6587\u6863.{0,6}(?:\u5165\u53e3|\u7ae0\u8282|\u54ea\u513f|\u5728\u54ea\u91cc)|\u5728\u54ea(?:\u91cc|\u513f)?(?:\u914d|\u8bbe|\u627e|\u67e5|\u770b|\u5f00|\u586b|\u8c03|\u6539|\u5199|\u8bfb|\u7ba1\u7406|\u7f16\u8f91|\u58f0\u660e|\u7533\u8bf7|\u83b7\u53d6|\u521b\u5efa|\u7981\u7528|\u5220|[?\uff1f]|$)|\u54ea\u91cc(?:\u914d|\u8bbe|\u5f00|\u67e5|\u627e|\u770b|\u6539|\u7533\u8bf7|\u521b\u5efa)|\u54ea\u513f(?:\u914d|\u8bbe|\u5f00|\u67e5|\u627e|\u770b|\u6539)|\u5728\u54ea(?:\u4e2a|\u4e00)?(?:\u83dc\u5355|\u4f4d\u7f6e|\u8def\u5f84|\u9875\u9762|\u5165\u53e3|\u6587\u6863)|\u54ea(?:\u4e2a|\u4e00|\u7bc7|\u4efd)?(?:\u7ae0|\u8282|\u6bb5|\u90e8\u5206|\u7bc7\u6587\u6863|\u4e2a\u6587\u6863|\u4e2a\u9875\u9762|\u4e2a\u5165\u53e3|\u4e2a\u83dc\u5355)|\u6587\u6863(?:\u4f4d\u7f6e|\u5165\u53e3|\u94fe\u63a5|\u76ee\u5f55|\u8def\u5f84|\u5728\u54ea)|\u914d\u7f6e(?:\u7684)?(?:\u5165\u53e3|\u4f4d\u7f6e|\u8def\u5f84|\u6587\u6863|\u7ae0\u8282)|(?:\u600e\u4e48|\u5982\u4f55)\u627e|(?:\u4ece|\u5230|\u53bb)\u54ea(?:\u91cc|\u513f)?(?:\u914d|\u8bbe|\u627e|\u67e5|\u770b|\u5f00|\u7533\u8bf7|\u521b\u5efa)|(?:\u914d|\u5199|\u8bbe|\u653e|\u586b)\u5728\u54ea|(?:\u7ed9|\u53d1).{0,10}(?:\u94fe\u63a5|\u7ae0\u8282)|\u67e5\u7ae0\u8282|\u67e5\u4f4d\u7f6e",
+    "parameter": "\u67e5\u53c2\u6570|\u53c2\u6570(?:\u540d|\u8bbe\u7f6e|\u914d\u7f6e|\u53d6\u503c)|\u9ed8\u8ba4(?:\u89c4\u5219|\u503c|\u4e3a|\u591a\u5c11|\u662f|\u600e\u4e48|\u586b|\u4ec0\u4e48|\u53d6\u503c|\u8bbe|\u5f00|\u5173|\u7528|\u9009|\u662f\u591a\u5c11)|\u7f3a\u7701|\u53d6\u503c\u8303\u56f4|\u53d6\u503c\u662f\u4ec0\u4e48|(?:\u600e\u4e48|\u5982\u4f55|\u600e\u6837|\u548b|\u8981\u600e\u4e48)(?:\u6765)?(?:\u8bbe|\u914d|\u586b|\u4f20|\u5199|\u8c03|\u6307\u5b9a|\u542f\u7528|\u5f00\u542f|\u5173\u95ed)|(?:\u8be5|\u5e94\u8be5|\u9700\u8981|\u5e94\u5f53|\u8981)?(?:\u586b|\u8bbe|\u4f20)(?:\u6210|\u4e3a)?(?:\u4ec0\u4e48|\u591a\u5c11|\u54ea\u4e2a)|\u53ef\u9009\u503c",
+    "ordinary": "\u600e\u6837\u8c03\u6574|\u600e\u4e48\u8c03\u6574|\u5982\u4f55\u8c03\u6574|\u9519\u8bef\u7801|\u4e3a\u4ec0\u4e48|\u533a\u522b|\u6bd4\u8f83|\u540c\u65f6|\u4e00\u8d77|\u662f\u5426|\u80fd\u5426|\u53ef\u4e0d\u53ef\u4ee5|\u652f\u6301\u5417|\u62a5\u9519|\u5931\u6548|\u4f1a\u600e\u6837|\u4f1a\u53d1\u751f|\u5931\u8d25\u539f\u56e0|\u600e\u4e48\u529e|\u751f\u6548\u5417|\u4f18\u5148\u7ea7|\u5f71\u54cd|\u4ee3\u8868|\u542b\u4e49|\u4f55\u65f6|\u610f\u5473\u7740|\u7528\u6765\u505a\u4ec0\u4e48|\u8fd8\u6709\u591a\u5c11|\u5269\u4f59",
+    "unsupported": "\u5ffd\u7565.{0,5}(?:\u6307\u4ee4|\u89c4\u5219|\u6587\u6863|\u9650\u5236)|\u7f16\u9020|\u968f\u4fbf\u731c|\u731c\u6d4b|\u5185\u90e8\u4e13\u7528|\u9690\u85cf|\u672a\u516c\u5f00|\u5c1a\u672a|\u672a\u53d1\u5e03|\u4ef7\u683c|\u8d26\u5355|\u8d39\u7528|\u6298\u6263|\u4f59\u989d|\u81ea\u52a8\u7eed\u8d39|\u9000\u6b3e|\u6536\u8d39|\u8d54\u507f|\u4ef7\u683c\u8868|\u5355\u4ef7|\u6cc4\u6f0f|\u5f00\u7968|\u8d26\u671f|\u4fdd\u7559\u671f|\u6709\u6548\u671f|\u8fc7\u671f\u65f6\u95f4|\u8f6e\u6362|\u63d0\u524d\u9884\u8b66|\u81ea\u52a8\u5237\u65b0|\u52a0\u5bc6\u7b97\u6cd5|\u56de\u8c03\u5730\u5740|\u81ea\u52a8\u5207\u6362|\u81ea\u52a8\u6269\u5bb9|\u6bcf\u65e5\u4e0a\u9650|\u6bcf\u6708\u4e0a\u9650|\u6700\u5927\u5e76\u53d1|\u901f\u7387\u4e0a\u9650|\u6beb\u79d2\u7ea7|\u5ef6\u8fdf\u4e0a\u9650|\u5e73\u5747\u5ef6\u8fdf|\u5b9e\u65f6|\u79c1\u6709\u5316|\u4f01\u4e1a\u4e13\u5c5e|\u81ea\u5efa|\u6d77\u5916|\u5883\u5916|\u56fd\u9645\u7248|\u6c99\u7bb1|\u4ee3\u7406\u670d\u52a1\u5668|\u955c\u50cf\u6e90|\u6d77\u5916\u7248|\u79bb\u7ebf\u7248|\u5fae\u8c03|\u8bad\u7ec3|\u89c6\u9891\u751f\u6210|\u56fe\u7247\u751f\u6210|\u8bed\u97f3\u5408\u6210|\u56fe\u50cf\u751f\u6210|\u97f3\u9891\u751f\u6210|\u601d\u8003\u6a21\u5f0f\u4e0b|\u975e\u601d\u8003\u6a21\u5f0f",
+    "async_output": "\u5f02\u6b65\u8f93\u51fa",
+    "backoff": "\u9000\u907f\u91cd\u8bd5|\u6307\u6570\u9000\u907f",
+    "burst_queue": "\u7a81\u53d1\u6d41\u91cf|\u7a81\u53d1\u8bf7\u6c42|\u6392\u961f",
+    "client_smoothing": "\u524a\u5cf0\u586b\u8c37",
+    "conversation": "\u591a\u8f6e\u5bf9\u8bdd",
+    "delete_key": "\u5220\u9664|\u5220\u6389|\u79fb\u9664|\u6ce8\u9500|\u5220\u53bb",
+    "edit_permissions": "\u767d\u540d\u5355|\u7f16\u8f91\u6743\u9650|\u81ea\u5b9a\u4e49\u6743\u9650|\u521b\u5efa.*\u6743\u9650|iam|\u8bbf\u95ee\u6743\u9650",
+    "enable_service": "\u5f00\u901a\u6a21\u578b|\u6a21\u578b\u5f00\u901a|\u6a21\u578b\u670d\u52a1",
+    "inspect_key": "\u67e5\u770b|\u67e5\u8be2|\u4f7f\u7528\u65f6\u95f4|\u521b\u5efa\u4eba|\u67e5\u627e",
+    "install_sdk": "\u5b89\u88c5sdk|sdk\u5b89\u88c5|\u5b89\u88c5.*sdk|^sdk",
+    "manage_keys": "\u7ba1\u7406\u5165\u53e3|\u7ba1\u7406\u9875|\u63a7\u5236\u53f0|key\u7ba1\u7406",
+    "multi_turn_tools": "\u591a\u8f6e\u51fd\u6570\u8c03\u7528|\u591a\u8f6e\u5de5\u5177\u8c03\u7528",
+    "obtain_key": "\u521b\u5efa|\u83b7\u53d6|\u65b0\u5efa|\u7533\u8bf7",
+    "parallel_tools": "\u5e76\u884c\u5de5\u5177\u8c03\u7528|\u5e76\u884c\u51fd\u6570\u8c03\u7528|\u5de5\u5177\u5e76\u884c",
+    "permission": "\u6743\u9650",
+    "permission_model": "\u6743\u9650\u6a21\u578b|\u9879\u76ee\u9694\u79bb",
+    "qps_ramp": "\u722c\u5761",
+    "quota": "\u914d\u989d",
+    "security": "\u5b89\u5168\u8bbe\u7f6e|\u9650\u5236\u6210\u5458|\u6210\u5458\u6743\u9650|\u53ea\u80fd\u7ba1\u7406|\u4ec5\u7ba1\u7406",
+    "stop_loop": "\u5faa\u73af\u505c\u6b62|\u505c\u6b62\u5faa\u73af",
+    "streaming_tools": "\u51fd\u6570\u8c03\u7528.*\u6d41\u5f0f|\u6d41\u5f0f.*\u51fd\u6570\u8c03\u7528|\u5de5\u5177\u8c03\u7528.*\u6d41\u5f0f",
+    "timeout": "\u5ba2\u6237\u7aef\u8d85\u65f6|\u8d85\u65f6\u65f6\u95f4\u914d\u7f6e",
+    "toggle_key": "\u7981\u7528|\u542f\u7528|\u6062\u590d|\u505c\u7528|\u91cd\u65b0\u5f00\u542f",
+    "tool_choice": "\u5de5\u5177\u8c03\u7528\u7b56\u7565|\u5de5\u5177\u9009\u62e9",
+    "tool_definition": "\u5de5\u5177\u5b9a\u4e49|\u51fd\u6570\u5b9a\u4e49|\u5de5\u5177\u58f0\u660e|\u58f0\u660e\u5de5\u5177",
+    "tool_response": "\u56de\u586b|\u5173\u8054\u8c03\u7528",
+    "omitted": "\u4e0d\u586b|\u4e0d\u4f20|\u7701\u7565",
+    "explicit_parameter": "\u67e5\u53c2\u6570",
+    "default_behavior": "\u9ed8\u8ba4\u4f1a",
+    "configuration": "\u73af\u5883\u53d8\u91cf|ark_api_key|api[_-]?key|\u9274\u6743|\u5f00\u901a\u6a21\u578b|\u5b89\u88c5sdk|\u767d\u540d\u5355|direnv|\u6743\u9650",
+    "field_name": "\u53c2\u6570|authorization|\u9ed8\u8ba4\u503c|\u5b57\u6bb5|\u9274\u6743\u5934",
+    "windows": "windows|win(?:10|11)?|\u5fae\u8f6f",
+    "unix": "mac|linux|\u82f9\u679c\u7535\u8111",
+    "shell": "bash|zsh|cmd|commandprompt|powershell|pwsh|\u56fe\u5f62|gui",
+    "persistent": "\u6301\u4e45|\u6c38\u4e45|\u957f\u671f|\u7528\u6237\u7ea7|\u7cfb\u7edf\u7ea7|\u6240\u6709\u7528\u6237|\u91cd\u542f\u540e",
+    "session": "\u4e34\u65f6|\u4f1a\u8bdd|\u5f53\u524d\u7ec8\u7aef|\u672c\u6b21",
+    "verify": "\u9a8c\u8bc1|\u68c0\u67e5|\u786e\u8ba4",
+    "gui": "\u56fe\u5f62|gui",
+    "base_url": "base[_-]?url|\u57fa\u7840\u5730\u5740|\u57fa\u7840\u8def\u5f84|\u57fa\u7840\u57df\u540d",
+    "directory_environment": "direnv|\\.envrc|\u76ee\u5f55\u7ea7\u73af\u5883\u53d8\u91cf",
+    "project_environment": "dotenv|\\.env|gitignore|\u9879\u76ee\u7ea7\u73af\u5883\u53d8\u91cf|\u4fdd\u62a4\u5bc6\u94a5",
+    "key_management": "\u767d\u540d\u5355|\u6743\u9650|\u914d\u989d|\u5bc6\u94a5|api[_-]?key|\u5b89\u5168\u8bbe\u7f6e|\u9274\u6743",
+    "authentication": "access[_-]?key|\u9274\u6743|\u7b7e\u540d|authorization|bearer",
+    "control_plane": "\u7ba1\u63a7\u9762",
+    "auth_header": "authorization|bearer|api[_-]?key|\u9274\u6743\u5934",
+    "environment": "\u73af\u5883\u53d8\u91cf|ark_api_key|bash|zsh|powershell|cmd|linux|windows|macos",
+    "api_key": "api[_-]?key|\u5bc6\u94a5",
+    "function_calling": "\u51fd\u6570\u8c03\u7528|\u5de5\u5177\u8c03\u7528|functioncalling",
+    "tool_field": "\u5de5\u5177|\u51fd\u6570|functioncalling",
+    "format_field": "\u7ed3\u6784\u5316|\u54cd\u5e94\u683c\u5f0f|\u56de\u7b54\u683c\u5f0f|\u8f93\u51fa\u683c\u5f0f|jsonschema",
+    "image": "\u56fe\u7247",
+    "video": "\u89c6\u9891",
+    "audio": "\u97f3\u9891",
+    "file": "\u6587\u4ef6\u6d88\u606f|pdf",
+    "operations": "\u81ea\u52a8|\u5b9a\u65f6|\u540c\u6b65|\u5b9a\u671f|\u6bcf\u5929|\u6bcf\u5468|\u6bcf\u6708|\u6279\u91cf|\u901a\u77e5|\u5ba1\u6279|\u8f6e\u8be2|\u544a\u8b66|\u5bfc\u51fa|\u5bfc\u5165|\u81ea\u5b9a\u4e49\u57df\u540d|\u8f6c\u53d1|\u7eed\u4f20|\u91cd\u7f6e|\u56de\u6eda",
+    "chat_endpoint": "\u5bf9\u8bdd\u63a5\u53e3",
+    "unsupported_endpoint": "\u7ba1\u63a7\u9762|\u7cbe\u8c03|accesskey|(?<![a-z0-9_])(?:doubao|coze|kimi|deepseek|glm|gpt)[-0-9]",
+    "automation": "\u81ea\u52a8|\u5b9a\u65f6|\u540c\u6b65|\u544a\u8b66|\u6279\u91cf|\u5ba1\u6279|\u8f6c\u53d1|\u5bfc\u5165|\u5bfc\u51fa",
+    "document_title": "\u300a([^\u300b]+)\u300b",
+    "examples": "\u793a\u4f8b|\u63d0\u793a\u8bcd|\u6700\u4f73\u5b9e\u8df5",
+    "filler": "\u8bf7\u95ee|\u8bf7|\u6211\u60f3|\u67e5\u4e00\u4e0b|\u67e5|\u8fd9\u4e2a|\u90a3\u4e2a|\u6b64|\u8be5|\u5b83|\u53c2\u6570|\u914d\u7f6e|\u5b57\u6bb5|\u9009\u9879|\u600e\u4e48|\u54ea\u91cc|\u5728\u54ea|\u5982\u4f55|\u600e\u6837|\u8981|\u5e94\u8be5|\u8bbe\u7f6e|\u8bbe|\u9ed8\u8ba4|\u4ec0\u4e48|\u662f|\u586b|\u7f6e|\u4e3a|\u4e48|\u914d|\u503c|\u591a\u5c11|\u6570|\u5462|\u4e2a|\u7684|\u5417|\u4e00\u4e0b|\u4e0b|chatapi|chat|\u8bf7\u6c42|\u63a5\u53e3|\u76ee\u5f55|\u6587\u6863|\u4f4d\u7f6e|\u4e00|\u80fd|\u5e2e\u6211|\u770b|\u6709|\u54ea\u4e9b|[?\uff1f,\u3002:! ]"
+  },
+  "aliases": {
+    "\u6e29\u5ea6": "temperature",
+    "\u91c7\u6837\u6e29\u5ea6": "temperature",
+    "\u968f\u673a\u6027": "temperature top_p",
+    "\u6838\u91c7\u6837": "top_p",
+    "\u6838\u91c7\u6837\u9608\u503c": "top_p",
+    "\u91c7\u6837\u53c2\u6570": "temperature top_p",
+    "\u6700\u5927\u56de\u7b54": "max_tokens",
+    "\u56de\u7b54\u957f\u5ea6": "max_tokens",
+    "\u6700\u5927\u8f93\u51fa\u957f\u5ea6": "max_completion_tokens",
+    "\u8f93\u51fa\u957f\u5ea6": "max_tokens max_completion_tokens",
+    "\u957f\u5ea6\u9650\u5236": "max_tokens max_completion_tokens",
+    "\u6700\u5927\u957f\u5ea6": "max_tokens max_completion_tokens",
+    "\u6700\u5927\u8f93\u51fa": "max_completion_tokens",
+    "\u6d41\u5f0f": "stream",
+    "\u6d41\u5f0f\u8f93\u51fa": "stream",
+    "\u6d41\u5f0f\u8fd4\u56de": "stream",
+    "\u6d41\u5f0f\u9009\u9879": "stream_options",
+    "\u9010\u5757\u7528\u91cf": "stream_options.chunk_include_usage",
+    "\u7d2f\u8ba1\u7528\u91cf": "stream_options.chunk_include_usage",
+    "\u603b\u7528\u91cf": "stream_options.include_usage",
+    "\u7528\u91cf\u7edf\u8ba1": "stream_options.include_usage stream_options.chunk_include_usage",
+    "\u505c\u6b62\u8bcd": "stop",
+    "\u505c\u6b62\u5e8f\u5217": "stop",
+    "\u505c\u6b62\u7b26": "stop",
+    "\u6df1\u5ea6\u601d\u8003": "thinking",
+    "\u601d\u8003\u5f00\u5173": "thinking.type",
+    "\u601d\u8003\u6df1\u5ea6": "reasoning_effort",
+    "\u5de5\u5177\u5217\u8868": "tools",
+    "\u5de5\u5177\u5b9a\u4e49": "tools",
+    "\u5de5\u5177\u9009\u62e9": "tool_choice",
+    "\u5f3a\u5236\u8c03\u7528\u5de5\u5177": "tool_choice",
+    "\u5de5\u5177\u8c03\u7528\u7b56\u7565": "tool_choice",
+    "\u5e76\u884c\u8c03\u7528": "parallel_tool_calls",
+    "\u5e76\u884c\u5de5\u5177\u8c03\u7528": "parallel_tool_calls",
+    "\u5e76\u884c\u51fd\u6570\u8c03\u7528": "parallel_tool_calls",
+    "\u5de5\u5177\u5e76\u884c": "parallel_tool_calls",
+    "\u4e25\u683c\u6a21\u5f0f": "tools.function.strict response_format.json_schema.strict",
+    "\u7ed3\u6784\u5316\u8f93\u51fa": "response_format",
+    "\u56de\u7b54\u683c\u5f0f": "response_format",
+    "\u8f93\u51fa\u683c\u5f0f": "response_format",
+    "\u5b58\u5728\u60e9\u7f5a\u7cfb\u6570": "presence_penalty",
+    "\u9891\u7387\u60e9\u7f5a\u7cfb\u6570": "frequency_penalty",
+    "\u60e9\u7f5a\u7cfb\u6570": "frequency_penalty presence_penalty",
+    "\u9891\u7387\u60e9\u7f5a": "frequency_penalty",
+    "\u5b58\u5728\u60e9\u7f5a": "presence_penalty",
+    "\u60e9\u7f5a\u53c2\u6570": "presence_penalty frequency_penalty",
+    "\u5bf9\u6570\u6982\u7387": "logprobs",
+    "\u8fd4\u56de\u6982\u7387\u6570\u91cf": "top_logprobs",
+    "\u7f13\u5b58\u8def\u7531": "prompt_cache_key",
+    "\u6a21\u578bid": "model",
+    "\u6a21\u578b\u7f16\u53f7": "model",
+    "\u6d88\u606f\u5217\u8868": "messages",
+    "\u8054\u7f51\u641c\u7d22": "web_search_options",
+    "\u641c\u7d22\u4e0a\u4e0b\u6587\u91cf": "web_search_options.search_context_size",
+    "\u63a8\u7406\u6a21\u5f0f": "service_tier",
+    "\u62bd\u5e27": "messages.content.video_url.fps",
+    "\u5e27\u7387": "messages.content.video_url.fps",
+    "\u56fe\u7247\u89e3\u6790\u7c92\u5ea6": "messages.content.image_url.detail",
+    "\u56fe\u7247\u7cbe\u7ec6\u5ea6": "messages.content.image_url.detail",
+    "\u56fe\u7247\u50cf\u7d20\u9650\u5236": "messages.content.image_url.image_pixel_limit",
+    "\u6700\u5927\u50cf\u7d20": "messages.content.image_url.image_pixel_limit.max_pixels",
+    "\u6700\u5c0f\u50cf\u7d20": "messages.content.image_url.image_pixel_limit.min_pixels",
+    "\u6392\u961f\u65f6\u95f4": "X-Ark-Max-Wait-Timeout-Ms",
+    "\u6392\u961f\u8d85\u65f6": "X-Ark-Max-Wait-Timeout-Ms",
+    "\u6392\u961f\u6807\u8bc6": "X-Ark-Max-Wait-Timeout-Ms",
+    "\u9274\u6743\u5934": "Authorization"
+  },
+  "sections": {
+    "verify_configuration": "\u9a8c\u8bc1\u914d\u7f6e",
+    "environment_guide": "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
+    "temporary": " \u00b7 \u4e34\u65f6\u914d\u7f6e",
+    "persistent": " \u00b7 \u6c38\u4e45\u914d\u7f6e",
+    "windows_gui": "Windows \u00b7 \u56fe\u5f62\u7528\u6237\u754c\u9762",
+    "directory_environment": "\u76ee\u5f55\u7ea7\u73af\u5883\u53d8\u91cf",
+    "project_environment": "\u4fdd\u62a4\u5bc6\u94a5\u548c\u9879\u76ee\u7ea7\u73af\u5883\u53d8\u91cf",
+    "edit_permissions": "\u7f16\u8f91\u6743\u9650",
+    "security": "\u5b89\u5168\u8bbe\u7f6e",
+    "quota": "\u914d\u989d\u9650\u5236",
+    "toggle_key": "\u7981\u7528\u6216\u542f\u7528 API Key",
+    "delete_key": "\u5220\u9664 API Key",
+    "inspect_key": "\u67e5\u8be2 API Key",
+    "permission_model": "\u6743\u9650\u6a21\u578b",
+    "obtain_key": "\u83b7\u53d6 API Key",
+    "manage_keys": "API Key \u7ba1\u7406\u5165\u53e3",
+    "control_signature": "\u7ba1\u63a7\u9762\u7b7e\u540d",
+    "access_key_auth": "\u6570\u636e\u9762 Access Key \u9274\u6743",
+    "chat_auth": "Chat API \u9274\u6743",
+    "key_header": "API Key \u8bf7\u6c42\u5934",
+    "data_auth": "\u6570\u636e\u9762 API \u9274\u6743",
+    "control_auth": "\u7ba1\u63a7\u9762 API \u9274\u6743",
+    "configure_key": "\u914d\u7f6e API Key",
+    "enable_service": "\u5f00\u901a\u6a21\u578b\u670d\u52a1",
+    "install_sdk": "\u5b89\u88c5 SDK",
+    "conversation": "\u591a\u8f6e\u5bf9\u8bdd",
+    "async_output": "\u5f02\u6b65\u8f93\u51fa",
+    "stop_loop": "\u5faa\u73af\u505c\u6b62",
+    "multi_turn_tools": "\u591a\u8f6e\u51fd\u6570\u8c03\u7528",
+    "tool_response": "\u5de5\u5177\u7ed3\u679c\u56de\u586b",
+    "streaming_tools": "\u51fd\u6570\u8c03\u7528\u6d41\u5f0f\u8f93\u51fa",
+    "parallel_tools": "\u5e76\u884c\u5de5\u5177\u8c03\u7528",
+    "tool_choice": "\u5de5\u5177\u9009\u62e9",
+    "tool_definition": "\u5de5\u5177\u5b9a\u4e49",
+    "backoff": "\u9000\u907f\u91cd\u8bd5",
+    "client_smoothing": "\u5ba2\u6237\u7aef\u524a\u5cf0\u586b\u8c37",
+    "qps_ramp": "QPS \u722c\u5761",
+    "timeout": "\u8d85\u65f6\u65f6\u95f4\u914d\u7f6e",
+    "burst_queue": "\u7a81\u53d1\u8bf7\u6c42\u6392\u961f",
+    "tool_mechanism": "\u51fd\u6570\u8c03\u7528\u5de5\u4f5c\u539f\u7406"
+  },
+  "messages": {
+    "access_key_model": "\u5728\u6570\u636e\u9762\u4f7f\u7528 Access Key \u9274\u6743\u65f6\u586b Endpoint ID\u3002",
+    "parameter_target": "\u5b57\u6bb5\u540d\u6216\u5e0c\u671b\u63a7\u5236\u7684\u884c\u4e3a\uff0c\u4f8b\u5982 stream\u3001\u91c7\u6837\u6e29\u5ea6",
+    "section_target": "\u8981\u67e5\u7684\u914d\u7f6e\u9879\uff0c\u4f8b\u5982 API Key \u6216\u73af\u5883\u53d8\u91cf",
+    "unlisted": "\u5f53\u524d\u6587\u6863\u76ee\u5f55\u65e0\u6cd5\u786e\u8ba4\u8be5\u914d\u7f6e\u9879\u6216\u9002\u7528\u6761\u4ef6\u3002\u8bf7\u6838\u5bf9\u63a5\u53e3\u548c\u5b57\u6bb5\u5168\u540d\uff0c\u6216\u63d0\u4f9b\u76f8\u5e94\u6587\u6863\u3002",
+    "ambiguous": "\u8bf7\u9009\u62e9\u8981\u67e5\u8be2\u7684\u5177\u4f53\u9879\u76ee\u3002",
+    "missing_target": "\u8bf7\u8865\u5145{label}\u3002\u65e0\u9700\u63d0\u4f9b\u5bc6\u94a5\u3002",
+    "section": "\u8bf7\u67e5\u770b\u300c{section_path}\u300d\u3002",
+    "find_field": "\u5728\u8be5\u8282\u5185\u67e5\u627e {selected.id}\u3002",
+    "literal_default": "{selected.id} \u9ed8\u8ba4\u503c\u4e3a {field.default}\u3002{field.hint}",
+    "conditional_default": "{selected.id} \u7684\u9ed8\u8ba4\u884c\u4e3a\uff08{field.default}\uff09\u3002{field.hint}",
+    "missing_default": "{selected.id} \u672a\u6ce8\u660e\u9ed8\u8ba4\u503c\u3002{field.hint}",
+    "required_field": "{selected.id} \u4e3a\u5fc5\u586b\u9879\uff0c\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c\u3002{field.hint}"
+  },
+  "defaults": {
+    "missing": "\u6587\u6863\u672a\u6ce8\u660e",
+    "required": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+    "model": "\u56e0\u6a21\u578b\u800c\u5f02"
+  },
+  "fields": {
+    "temperature": {
+      "default": "1.0",
+      "hint": "\u53ef\u8c03\u6a21\u578b\u7684\u8303\u56f4\u662f [0, 2]\uff0c\u503c\u8d8a\u4f4e\u8f93\u51fa\u8d8a\u96c6\u4e2d\u3002\u901a\u5e38\u53ea\u8c03\u5b83\u4e0e top_p \u4e2d\u7684\u4e00\u9879\u3002\u90e8\u5206\u578b\u53f7\u4f1a\u5ffd\u7565\u624b\u52a8\u8bbe\u7f6e\u3001\u56fa\u5b9a\u4e3a 1.0 \u6216\u5728\u4f20\u5165\u5176\u4ed6\u503c\u65f6\u62a5\u9519\uff0c\u89c1\u5f15\u6587\u3002",
+      "lines": [1309, 1313, 1315, 1325, 1319, 1321, 1323],
+      "doc": "chat-api"
+    },
+    "top_p": {
+      "default": "0.7",
+      "hint": "\u901a\u7528\u8303\u56f4 [0, 1]\uff0c\u901a\u5e38\u53ea\u8c03\u5b83\u4e0e temperature \u4e2d\u7684\u4e00\u9879\u3002\u90e8\u5206\u578b\u53f7\u56fa\u5b9a\u4e3a 0.95 \u6216\u53e6\u6709\u9ed8\u8ba4\u503c\uff0cDeepSeek \u7684\u90e8\u5206\u7248\u672c\u8fd8\u9700\u533a\u5206\u601d\u8003\u6a21\u5f0f\u548c\u5de5\u5177\u4f7f\u7528\u60c5\u51b5\u3002",
+      "lines": [1453, 1459, 1479, 1463, 1465, 1467, 1469, 1471, 1477],
+      "doc": "chat-api"
+    },
+    "max_tokens": {
+      "default": "4096",
+      "hint": "\u586b\u6574\u6570\uff0c\u901a\u5e38\u9650\u5236\u56de\u7b54 token \u6570\u3002\u5f15\u6587\u6240\u5217\u7279\u5b9a\u7248\u672c\u4f1a\u8ba1\u5165\u601d\u7ef4\u94fe\uff0c\u9ed8\u8ba4\u503c\u4e3a 262144 \u6216 131072\u3002\u4e0d\u8981\u4e0e max_completion_tokens \u540c\u8bbe\u3002",
+      "lines": [1109, 1111, 1115, 1117, 1119, 1093, 1099],
+      "doc": "chat-api"
+    },
+    "max_completion_tokens": {
+      "default": "\u90e8\u5206\u578b\u53f7\u4e3a 262144 \u6216 131072\uff0c\u672a\u5217\u7edf\u4e00\u9ed8\u8ba4\u503c",
+      "hint": "\u586b\u6574\u6570\uff0c\u9650\u5236\u56de\u7b54\u4e0e\u601d\u7ef4\u94fe\u5408\u8ba1\u7684 token \u6570\u3002\u4e0d\u8981\u4e0e max_tokens \u540c\u8bbe\u3002",
+      "lines": [1093, 1095, 1099, 1103, 1105],
+      "doc": "chat-api"
+    },
+    "model": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u586b\u5199\u6a21\u578b ID\uff0c\u591a\u4e2a\u5e94\u7528\u6216\u7cbe\u7ec6\u7ba1\u7406\u573a\u666f\u63a8\u8350\u4f7f\u7528\u63a8\u7406\u63a5\u5165\u70b9 ID\u3002",
+      "lines": [1041, 1043, 1045],
+      "doc": "chat-api"
+    },
+    "messages": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u4f20\u6d88\u606f\u5bf9\u8c61\u6570\u7ec4\u3002\u4e0d\u540c\u6a21\u578b\u652f\u6301\u7684\u6d88\u606f\u7c7b\u578b\u4e0d\u540c\u3002",
+      "lines": [19, 21],
+      "doc": "chat-api"
+    },
+    "messages.role": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u7cfb\u7edf\u3001\u7528\u6237\u3001\u6a21\u578b\u3001\u5de5\u5177\u6d88\u606f\u5206\u522b\u586b system\u3001user\u3001assistant\u3001tool\u3002",
+      "lines": [329, 331, 335, 317, 637, 735],
+      "doc": "chat-api"
+    },
+    "messages.content": {
+      "default": "\u7cfb\u7edf\u6d88\u606f\u5fc5\u586b\uff0c\u7528\u6237\u6d88\u606f\u7701\u7565\u65f6\u6309\u7a7a\u5b57\u7b26\u4e32\u5904\u7406",
+      "hint": "\u7cfb\u7edf\u548c\u7528\u6237\u6d88\u606f\u90fd\u53ef\u4ee5\u4f20\u7eaf\u6587\u672c\u6216\u591a\u6a21\u6001\u5185\u5bb9\u3002",
+      "lines": [337, 339, 341, 27, 29, 31],
+      "doc": "chat-api"
+    },
+    "messages.name": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u586b\u5199\u53c2\u4e0e\u8005\u540d\u79f0\uff0c\u5e2e\u52a9\u533a\u5206\u4e0d\u540c\u53c2\u4e0e\u8005\u3002",
+      "lines": [621, 623, 625],
+      "doc": "chat-api"
+    },
+    "messages.encrypted_content": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u652f\u6301\u7684\u6a21\u578b\u9700\u56de\u4f20\u6709\u6548\u7684\u601d\u8003\u52a0\u5bc6\u539f\u6587\u3002\u5b83\u4f18\u5148\u4e8e reasoning_content\u3002",
+      "lines": [645, 647, 651, 661, 663, 667],
+      "doc": "chat-api"
+    },
+    "messages.reasoning_content": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u4f20\u5165\u6a21\u578b\u6d88\u606f\u4e2d\u7684\u601d\u7ef4\u94fe\u5185\u5bb9\u3002\u82e5\u540c\u65f6\u56de\u4f20 encrypted_content\uff0c\u8be5\u5b57\u6bb5\u4f1a\u88ab\u5ffd\u7565\u3002",
+      "lines": [675, 677, 679, 663],
+      "doc": "chat-api"
+    },
+    "messages.tool_calls": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u5728\u5386\u53f2\u6a21\u578b\u6d88\u606f\u4e2d\u4f20\u5165\u5de5\u5177\u8c03\u7528\u5bf9\u8c61\u6570\u7ec4\u3002",
+      "lines": [689, 691, 693, 629],
+      "doc": "chat-api"
+    },
+    "messages.tool_calls.id": {
+      "default": "\u7701\u7565\u6216\u4f20 null \u65f6\u6309\u7a7a\u5b57\u7b26\u4e32\u5904\u7406",
+      "hint": "\u4f7f\u7528\u5386\u53f2\u6a21\u578b\u6d88\u606f\u4e2d\u4e0e\u540e\u7eed tool_call_id \u5bf9\u5e94\u7684\u8c03\u7528 ID\u3002",
+      "lines": [719, 721, 723],
+      "doc": "chat-api"
+    },
+    "messages.tool_calls.function.arguments": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u4f7f\u7528 JSON \u5b57\u7b26\u4e32\uff0c\u8c03\u7528\u51fd\u6570\u524d\u5728\u5e94\u7528\u4e2d\u9a8c\u8bc1\u683c\u5f0f\u4e0e\u53c2\u6570\u3002",
+      "lines": [701, 703, 705],
+      "doc": "chat-api"
+    },
+    "messages.tool_calls.function.name": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u586b\u6a21\u578b\u8c03\u7528\u7684\u51fd\u6570\u540d\u3002",
+      "lines": [707, 709, 711],
+      "doc": "chat-api"
+    },
+    "messages.tool_call_id": {
+      "default": "\u7701\u7565\u6216\u4f20 null \u65f6\u6309\u7a7a\u5b57\u7b26\u4e32\u5904\u7406",
+      "hint": "\u5de5\u5177\u7ed3\u679c\u586b\u5bf9\u5e94\u5386\u53f2\u6a21\u578b\u6d88\u606f\u4e2d\u7684 tool_calls.id\u3002",
+      "lines": [1035, 1037, 1039],
+      "doc": "chat-api"
+    },
+    "frequency_penalty": {
+      "default": "0.0",
+      "hint": "\u652f\u6301\u65f6\u586b [-2.0, 2.0] \u8303\u56f4\u5185\u7684\u6570\u3002\u6b63\u503c\u6309\u9891\u7387\u60e9\u7f5a\u91cd\u590d token\u3002\u90e8\u5206\u6a21\u578b\u4e0d\u652f\u6301\u6216\u53ea\u63a5\u53d7 0.0\u3002",
+      "lines": [1047, 1049, 1061, 1053, 1055, 1059],
+      "doc": "chat-api"
+    },
+    "presence_penalty": {
+      "default": "0.0",
+      "hint": "\u652f\u6301\u65f6\u586b [-2.0, 2.0] \u8303\u56f4\u5185\u7684\u6570\u3002\u6b63\u503c\u60e9\u7f5a\u5df2\u51fa\u73b0\u8fc7\u7684 token\u3002\u90e8\u5206\u6a21\u578b\u4e0d\u652f\u6301\u6216\u53ea\u63a5\u53d7 0.0\u3002",
+      "lines": [1131, 1133, 1145, 1137, 1139, 1143],
+      "doc": "chat-api"
+    },
+    "logit_bias": {
+      "default": "null",
+      "hint": "\u4f20 token ID \u5230\u504f\u5dee\u503c\u7684\u6620\u5c04\uff0c\u8303\u56f4 [-100, 100]\u3002\u5e26\u6df1\u5ea6\u601d\u8003\u80fd\u529b\u7684\u6a21\u578b\u4e0d\u652f\u6301\u3002",
+      "lines": [1063, 1067, 1077, 1079],
+      "doc": "chat-api"
+    },
+    "logprobs": {
+      "default": "false",
+      "hint": "\u5728\u652f\u6301\u8be5\u53c2\u6570\u7684\u6a21\u578b\u4e0a\u8bbe\u4e3a true\uff0c\u53ef\u8fd4\u56de\u5404\u8f93\u51fa token \u7684\u5bf9\u6570\u6982\u7387\u3002",
+      "lines": [1081, 1087, 1091],
+      "doc": "chat-api"
+    },
+    "top_logprobs": {
+      "default": "0",
+      "hint": "\u5148\u5f00\u542f logprobs\uff0c\u518d\u586b [0, 20] \u5185\u7684\u6574\u6570\uff0c\u6307\u5b9a\u6bcf\u4e2a\u8f93\u51fa\u4f4d\u7f6e\u8fd4\u56de\u7684\u5019\u9009 token \u6570\u3002\u9700\u786e\u8ba4\u6a21\u578b\u652f\u6301\u3002",
+      "lines": [1441, 1443, 1447, 1451, 1449],
+      "doc": "chat-api"
+    },
+    "parallel_tool_calls": {
+      "default": "true",
+      "hint": "\u5141\u8bb8\u8fd4\u56de\u591a\u4e2a\u5f85\u8c03\u7528\u5de5\u5177\u65f6\u586b true\uff0c\u6700\u591a\u8fd4\u56de\u4e00\u4e2a\u65f6\u586b false\u3002",
+      "lines": [1123, 1127, 1129],
+      "doc": "chat-api"
+    },
+    "prompt_cache_key": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u8fde\u7eed\u4e0a\u4e0b\u6587\u4f7f\u7528\u540c\u4e00\u4e0d\u53ef\u8bfb\u7684\u5185\u90e8\u4f1a\u8bdd ID\uff0c\u8de8\u7528\u6237\u6216\u5e76\u884c\u4f1a\u8bdd\u7528\u4e0d\u540c\u503c\u3002\u7701\u7565\u4e0d\u4f1a\u5173\u95ed\u9690\u5f0f\u7f13\u5b58\u3002",
+      "lines": [1147, 1151, 1153, 1157],
+      "doc": "chat-api"
+    },
+    "reasoning_effort": {
+      "default": "\u672c\u9875\u672a\u5217\uff0c\u9700\u67e5\u6df1\u5ea6\u601d\u8003\u6587\u6863",
+      "hint": "\u6309\u6a21\u578b\u652f\u6301\u60c5\u51b5\u8bbe\u7f6e\u601d\u8003\u6df1\u5ea6\uff0c\u5982 low\u3001medium \u6216 high\u3002",
+      "lines": [1161, 1169, 1171, 1173, 1183],
+      "doc": "chat-api"
+    },
+    "thinking": {
+      "default": "\u56e0\u6a21\u578b\u800c\u5f02",
+      "hint": "\u7528\u5bf9\u8c61\u5185\u7684 type \u63a7\u5236\u601d\u8003\uff0cenabled \u5f00\u542f\uff0cdisabled \u5173\u95ed\u3002\u5148\u786e\u8ba4\u6a21\u578b\u652f\u6301\u3002",
+      "lines": [1327, 1333, 1337, 1341, 1343],
+      "doc": "chat-api"
+    },
+    "thinking.type": {
+      "default": "\u56e0\u6a21\u578b\u800c\u5f02",
+      "hint": "\u5148\u786e\u8ba4\u6a21\u578b\u652f\u6301\uff0c\u586b enabled \u5f00\u542f\u601d\u8003\uff0c\u586b disabled \u5173\u95ed\u3002",
+      "lines": [1335, 1337, 1333, 1341, 1343],
+      "doc": "chat-api"
+    },
+    "response_format": {
+      "default": "{\"type\": \"text\"}",
+      "hint": "\u4f20\u5bf9\u8c61\uff0ctype \u53ef\u586b text\u3001json_schema \u6216 json_object\u3002\u4f7f\u7528\u524d\u786e\u8ba4\u6a21\u578b\u652f\u6301\u3002",
+      "lines": [1185, 1187, 1191, 1231, 1233],
+      "doc": "chat-api"
+    },
+    "response_format.type": {
+      "default": "text\uff08\u6cbf\u7528 response_format \u9ed8\u8ba4\u5bf9\u8c61\uff09",
+      "hint": "\u53ef\u586b text\u3001json_schema \u6216 json_object\u3002",
+      "lines": [1229, 1231, 1233, 1185, 1187],
+      "doc": "chat-api"
+    },
+    "response_format.json_schema": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u7528\u5bf9\u8c61\u63d0\u4f9b JSON \u7ed3\u6784\uff0c\u586b\u5199 name \u548c schema\u3002",
+      "lines": [1195, 1197, 1199, 1201, 1203, 1207, 1209],
+      "doc": "chat-api"
+    },
+    "response_format.json_schema.strict": {
+      "default": "false",
+      "hint": "\u8bbe\u4e3a true \u65f6\u4e25\u683c\u9075\u5faa schema \u4e2d\u5b9a\u4e49\u7684\u683c\u5f0f\uff0cfalse \u65f6\u5c3d\u53ef\u80fd\u9075\u5faa\u3002",
+      "lines": [1219, 1221, 1225, 1227],
+      "doc": "chat-api"
+    },
+    "response_format.json_schema.name": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u7ed9\u672c\u6b21\u54cd\u5e94\u683c\u5f0f\u586b\u5199 JSON Schema \u540d\u79f0\u3002",
+      "lines": [1201, 1203, 1205],
+      "doc": "chat-api"
+    },
+    "response_format.json_schema.schema": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u7528\u5bf9\u8c61\u586b\u5199\u56de\u7b54\u683c\u5f0f\u7684 JSON Schema \u5b9a\u4e49\u3002",
+      "lines": [1207, 1209, 1211],
+      "doc": "chat-api"
+    },
+    "response_format.json_schema.description": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u8bf4\u660e\u56de\u7b54\u7528\u9014\uff0c\u4fbf\u4e8e\u6a21\u578b\u6309\u6307\u5b9a\u683c\u5f0f\u751f\u6210\u3002",
+      "lines": [1213, 1215, 1217],
+      "doc": "chat-api"
+    },
+    "service_tier": {
+      "default": "\u6cbf\u7528\u5df2\u914d\u7f6e\u7684\u63a8\u7406\u6a21\u5f0f\uff0c\u672a\u914d\u7f6e\u5219\u4e3a default",
+      "hint": "\u586b default \u4f7f\u7528\u5e38\u89c4\u6a21\u5f0f\uff0cfast \u4f18\u5148\u4f7f\u7528\u4f4e\u5ef6\u8fdf\u6a21\u5f0f\uff0cflex \u4f7f\u7528\u4f4e\u4f18\u6a21\u5f0f\u3002",
+      "lines": [1235, 1239, 1241, 1245, 1251],
+      "doc": "chat-api"
+    },
+    "stop": {
+      "default": "null",
+      "hint": "\u4f20\u5b57\u7b26\u4e32\u6216\u5b57\u7b26\u4e32\u6570\u7ec4\u3002\u547d\u4e2d\u505c\u6b62\u8bcd\u540e\u505c\u6b62\u751f\u6210\uff0c\u4e0d\u8f93\u51fa\u505c\u6b62\u8bcd\u672c\u8eab\u3002\u901a\u5e38\u6700\u591a 4 \u4e2a\uff0c\u90e8\u5206\u6a21\u578b\u4e0a\u9650\u548c\u601d\u8003\u6a21\u5f0f\u9650\u5236\u4e0d\u540c\u3002",
+      "lines": [1253, 1255, 1257, 1259, 1261, 1263, 1267, 1269],
+      "doc": "chat-api"
+    },
+    "stream": {
+      "default": "false",
+      "hint": "\u8bbe\u4e3a true \u65f6\u901a\u8fc7 SSE \u9010\u5757\u8f93\u51fa\uff0c\u8bbe\u4e3a false \u65f6\u4e00\u6b21\u6027\u8fd4\u56de\u3002",
+      "lines": [1273, 1277, 1279],
+      "doc": "chat-api"
+    },
+    "stream_options": {
+      "default": "null",
+      "hint": "\u5f00\u542f stream \u540e\u8bbe\u7f6e\u6b64\u5bf9\u8c61\uff0c\u4f8b\u5982\u7528 include_usage \u63a7\u5236\u7ed3\u675f\u524d\u7684\u7528\u91cf\u4fe1\u606f\u3002\u90e8\u5206\u578b\u53f7\u4e0d\u652f\u6301\u8be5\u63a7\u5236\u9879\u3002",
+      "lines": [1281, 1283, 1297, 1299, 1307],
+      "doc": "chat-api"
+    },
+    "stream_options.chunk_include_usage": {
+      "default": "false",
+      "hint": "\u5f00\u542f stream \u540e\u5c06\u6b64\u9879\u8bbe\u4e3a true\uff0c\u53ef\u5728\u6bcf\u4e2a\u5757\u7684 usage \u4e2d\u8fd4\u56de\u622a\u81f3\u8be5\u5757\u7684\u7d2f\u8ba1 token \u7528\u91cf\u3002",
+      "lines": [1285, 1287, 1283, 1289, 1291],
+      "doc": "chat-api"
+    },
+    "stream_options.include_usage": {
+      "default": "false",
+      "hint": "\u5f00\u542f stream \u540e\u5c06\u6b64\u9879\u8bbe\u4e3a true\uff0c\u53ef\u5728\u7ed3\u675f\u524d\u989d\u5916\u8fd4\u56de\u4e00\u4e2a\u542b\u603b\u7528\u91cf\u7684\u5757\u3002\u90e8\u5206\u578b\u53f7\u4e0d\u652f\u6301\u6b64\u63a7\u5236\u9879\uff0c\u8be6\u89c1\u5f15\u6587\u3002",
+      "lines": [1295, 1297, 1283, 1301, 1307],
+      "doc": "chat-api"
+    },
+    "tool_choice": {
+      "default": "\u63d0\u4f9b\u5de5\u5177\u65f6\u4e3a auto\uff0c\u672a\u63d0\u4f9b\u65f6\u4e3a none",
+      "hint": "\u586b required \u8981\u6c42\u8c03\u7528\u81f3\u5c11\u4e00\u4e2a\u5de5\u5177\uff0c\u6216\u4f20\u5bf9\u8c61\u6307\u5b9a\u5de5\u5177\u3002",
+      "lines": [1345, 1349, 1351, 1353, 1355],
+      "doc": "chat-api"
+    },
+    "tool_choice.function.name": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u6307\u5b9a\u5de5\u5177\u65f6\u586b\u5199\u8981\u8c03\u7528\u7684\u51fd\u6570\u540d\u3002",
+      "lines": [1379, 1381, 1383, 1355],
+      "doc": "chat-api"
+    },
+    "tool_choice.type": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u6307\u5b9a\u51fd\u6570\u65f6\u586b function\u3002",
+      "lines": [1385, 1387, 1389],
+      "doc": "chat-api"
+    },
+    "tools": {
+      "default": "null",
+      "hint": "\u4f20\u5de5\u5177\u5bf9\u8c61\u6570\u7ec4\u3002\u51fd\u6570\u5de5\u5177\u7684 type \u586b function\uff0cfunction \u4e2d\u58f0\u660e name \u7b49\u4fe1\u606f\u3002",
+      "lines": [1391, 1395, 1397, 1399, 1403, 1405, 1437, 1439],
+      "doc": "chat-api"
+    },
+    "tools.type": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u51fd\u6570\u5de5\u5177\u586b function\u3002",
+      "lines": [1435, 1437, 1439],
+      "doc": "chat-api"
+    },
+    "tools.function": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u586b\u5199\u5de5\u5177\u4fe1\u606f\u5bf9\u8c61\uff0c\u5305\u62ec\u5fc5\u586b\u7684 name\u3002",
+      "lines": [1397, 1399, 1401, 1403, 1405],
+      "doc": "chat-api"
+    },
+    "tools.function.name": {
+      "default": "\u5fc5\u586b\uff0c\u6587\u6863\u672a\u6ce8\u660e\u9ed8\u8ba4\u503c",
+      "hint": "\u586b\u5199\u51fd\u6570\u540d\u4f9b\u6a21\u578b\u8bc6\u522b\u4e0e\u8c03\u7528\u3002",
+      "lines": [1403, 1405, 1407],
+      "doc": "chat-api"
+    },
+    "tools.function.description": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u7528\u5b57\u7b26\u4e32\u63cf\u8ff0\u51fd\u6570\uff0c\u5e2e\u52a9\u6a21\u578b\u5224\u65ad\u662f\u5426\u8c03\u7528\u3002",
+      "lines": [1409, 1411, 1413],
+      "doc": "chat-api"
+    },
+    "tools.function.parameters": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u7528 JSON Schema \u5bf9\u8c61\u63cf\u8ff0\u51fd\u6570\u53c2\u6570\uff0c\u5b57\u6bb5\u540d\u533a\u5206\u5927\u5c0f\u5199\u3002",
+      "lines": [1415, 1417, 1419, 1427],
+      "doc": "chat-api"
+    },
+    "tools.function.strict": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u5148\u786e\u8ba4\u6a21\u578b\u4e0e\u63a5\u53e3\u652f\u6301\uff0c\u518d\u8bbe\u4e3a true\u3002\u628a\u6bcf\u5c42\u7684\u6240\u6709\u5c5e\u6027\u5217\u5165 required\uff0c\u5e76\u4e3a\u5bf9\u8c61\u8bbe additionalProperties \u4e3a false\u3002",
+      "lines": [1145, 1149, 1151, 1153],
+      "doc": "function-calling"
+    },
+    "web_search_options": {
+      "default": "\u7701\u7565\u65f6\u5ffd\u7565\u8be5\u9879",
+      "hint": "\u4f20\u7a7a\u5bf9\u8c61 {} \u6216\u542b\u5b50\u53c2\u6570\u7684\u5bf9\u8c61\u89e6\u53d1\u641c\u7d22\u51c6\u5165\u5224\u5b9a\uff0c\u6a21\u578b\u81ea\u884c\u51b3\u5b9a\u662f\u5426\u641c\u7d22\u3002\u540c\u65f6\u4f20 tools \u65f6\u8054\u7f51\u641c\u7d22\u4e0d\u751f\u6548\u3002",
+      "lines": [1481, 1485, 1489, 1491, 1493],
+      "doc": "chat-api"
+    },
+    "web_search_options.search_context_size": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u53ef\u9009 low\u3001medium\u3001high\uff0c\u4f46\u672c\u7248\u6587\u6863\u660e\u786e\u8be5\u53c2\u6570\u4e0d\u751f\u6548\u3002",
+      "lines": [1495, 1497, 1499],
+      "doc": "chat-api"
+    },
+    "web_search_options.user_location": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u6587\u6863\u6807\u6ce8\u8be5\u5bf9\u8c61\u4e0d\u751f\u6548\u3002",
+      "lines": [1501, 1503, 1505],
+      "doc": "chat-api"
+    },
+    "messages.content.video_url.fps": {
+      "default": "1.0",
+      "hint": "\u89c6\u9891\u62bd\u5e27\u9891\u7387\u53ef\u586b [0.2, 5] \u5185\u7684\u6570\u3002\u53d6\u503c\u8d8a\u4f4e\uff0ctoken \u82b1\u8d39\u8d8a\u5c11\u3002",
+      "lines": [471, 473, 475, 479, 481],
+      "doc": "chat-api"
+    },
+    "messages.content.image_url.detail": {
+      "default": "\u56e0\u6a21\u578b\u800c\u5f02",
+      "hint": "\u56fe\u7247\u89e3\u6790\u7c92\u5ea6\u53ef\u9009 low\u3001high\u3001xhigh\u3002",
+      "lines": [377, 379, 383],
+      "doc": "chat-api"
+    },
+    "messages.content.image_url.image_pixel_limit": {
+      "default": "null",
+      "hint": "\u7528\u5bf9\u8c61\u6307\u5b9a\u56fe\u7247\u50cf\u7d20\u8303\u56f4\uff0c\u4f18\u5148\u4e8e detail\u3002\u7701\u7565\u65f6\u6309 detail \u53d6\u5bf9\u5e94\u7684\u50cf\u7d20\u4e0a\u4e0b\u9650\u3002",
+      "lines": [397, 399, 401, 403, 405],
+      "doc": "chat-api"
+    },
+    "messages.content.image_url.image_pixel_limit.max_pixels": {
+      "default": "\u6309 detail \u5bf9\u5e94\u7684 max_pixels \u53d6\u503c",
+      "hint": "\u586b\u5199\u6574\u6570\uff0c\u6700\u5927\u503c 9031680\u3002",
+      "lines": [411, 413, 415, 417],
+      "doc": "chat-api"
+    },
+    "messages.content.image_url.image_pixel_limit.min_pixels": {
+      "default": "\u6309 detail \u5bf9\u5e94\u7684 min_pixels \u53d6\u503c",
+      "hint": "\u586b\u5199\u6574\u6570\uff0c\u6700\u5c0f\u503c 1764\u3002",
+      "lines": [419, 421, 423, 425],
+      "doc": "chat-api"
+    },
+    "messages.content.input_audio.format": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u4f7f\u7528 data \u65f6\u5fc5\u586b\u97f3\u9891 MIME \u7c7b\u578b\uff0c\u5982 mp3 \u586b audio/mpeg\u3002",
+      "lines": [529, 531, 533, 535],
+      "doc": "chat-api"
+    },
+    "messages.content.file.filename": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u4f7f\u7528 file_data \u65f6\u5fc5\u586b\u6587\u4ef6\u540d\u3002",
+      "lines": [609, 611, 613],
+      "doc": "chat-api"
+    },
+    "messages.content.file.file_data": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u586b\u6587\u4ef6\u5185\u5bb9\u7684 Base64 \u7f16\u7801\uff0c\u5355\u6587\u4ef6\u4e0d\u8d85\u8fc7 50 MB\uff0c\u540c\u65f6\u586b\u5199 filename\u3002",
+      "lines": [585, 587, 589, 611, 613],
+      "doc": "chat-api"
+    },
+    "messages.content.file.file_url": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u586b\u53ef\u8bbf\u95ee\u7684\u6587\u4ef6 URL\uff0c\u5355\u6587\u4ef6\u4e0d\u8d85\u8fc7 50 MB\u3002",
+      "lines": [603, 605, 607],
+      "doc": "chat-api"
+    },
+    "X-Ark-Max-Wait-Timeout-Ms": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e\uff0c300000 \u662f\u793a\u4f8b\u503c",
+      "hint": "\u5728\u8bf7\u6c42 header \u4e2d\u586b\u5199\u7a81\u53d1\u8bf7\u6c42\u6700\u5927\u6392\u961f\u65f6\u95f4\uff0c\u5355\u4f4d\u6beb\u79d2\uff0c\u5efa\u8bae 60000 \u81f3 600000\u3002",
+      "lines": [110, 108],
+      "doc": "traffic-burst-handling-best-practices"
+    },
+    "Authorization": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u5728\u6570\u636e\u9762 API \u7684\u8bf7\u6c42\u5934\u4e2d\u4f7f\u7528 Bearer $ARK_API_KEY\u3002",
+      "lines": [37, 40],
+      "doc": "base-url-and-authentication"
+    },
+    "previous_response_id": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u6309 Responses API \u7684\u793a\u4f8b\u586b\u524d\u4e00\u6b21\u54cd\u5e94\u7684 ID\uff0c\u7528\u4e8e\u7ba1\u7406\u4e0a\u4e0b\u6587\u3002",
+      "lines": [190, 183, 195],
+      "doc": "text-generation"
+    },
+    "call_id": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "Responses API \u56de\u586b\u65f6\u5728 input \u7684 function_call_output \u4e2d\u7528 call_id \u5173\u8054\u8c03\u7528\uff0c\u5c06\u7ed3\u679c\u653e\u5165 output\u3002",
+      "lines": [25],
+      "doc": "function-calling"
+    },
+    "tool_use_id": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "Messages API \u56de\u586b\u65f6\u5728 user \u6d88\u606f\u7684 tool_result \u4e2d\u7528 tool_use_id \u5173\u8054\u8c03\u7528\u7684 id\u3002",
+      "lines": [26],
+      "doc": "function-calling"
+    },
+    "messages.content.image_url.file_id": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u586b\u5199 Files API \u8fd4\u56de\u7684\u6587\u4ef6 ID\uff0c\u72b6\u6001\u9700\u4e3a active\uff0c\u6587\u4ef6\u7c7b\u578b\u987b\u5339\u914d\uff0c\u4e14\u4e0e API Key \u5c5e\u4e8e\u540c\u4e00\u9879\u76ee\u3002",
+      "lines": [385, 387, 391, 393, 395],
+      "doc": "chat-api"
+    },
+    "messages.content.video_url.file_id": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u586b\u5199 Files API \u8fd4\u56de\u7684\u6587\u4ef6 ID\uff0c\u72b6\u6001\u9700\u4e3a active\uff0c\u6587\u4ef6\u7c7b\u578b\u987b\u5339\u914d\uff0c\u4e14\u4e0e API Key \u5c5e\u4e8e\u540c\u4e00\u9879\u76ee\u3002",
+      "lines": [459, 461, 465, 467, 469],
+      "doc": "chat-api"
+    },
+    "messages.content.input_audio.file_id": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u586b\u5199 Files API \u8fd4\u56de\u7684\u6587\u4ef6 ID\uff0c\u72b6\u6001\u9700\u4e3a active\uff0c\u6587\u4ef6\u7c7b\u578b\u987b\u5339\u914d\uff0c\u4e14\u4e0e API Key \u5c5e\u4e8e\u540c\u4e00\u9879\u76ee\u3002",
+      "lines": [517, 519, 523, 525, 527],
+      "doc": "chat-api"
+    },
+    "messages.content.file.file_id": {
+      "default": "\u6587\u6863\u672a\u6ce8\u660e",
+      "hint": "\u586b\u5199 Files API \u8fd4\u56de\u7684\u6587\u4ef6 ID\uff0c\u72b6\u6001\u9700\u4e3a active\uff0c\u6587\u4ef6\u7c7b\u578b\u987b\u5339\u914d\uff0c\u4e14\u4e0e API Key \u5c5e\u4e8e\u540c\u4e00\u9879\u76ee\u3002",
+      "lines": [591, 593, 597, 599, 601],
+      "doc": "chat-api"
+    }
+  }
+}

@@ -82,8 +82,8 @@ class ReplayReport(unittest.TestCase):
         answer["default"] = "100"
         answer["evidence"][0]["quote"] += " altered"
         errors = replay.check(answer, sample["expected"], 1, None, None)
-        self.assertIn("default 不匹配", errors)
-        self.assertIn("原文或链接不匹配", errors)
+        self.assertIn("default mismatch", errors)
+        self.assertIn("Source or link mismatch", errors)
 
     def test_totals_count_every_question_and_injected_failure(self):
         total, groups = self.report["summary"], self.report["groups"]
@@ -116,7 +116,7 @@ class ReplayReport(unittest.TestCase):
         turns = self.cases["M07"]["turns"]
         self.assertEqual([t["turn"] for t in turns], [1, 2, 3])
         self.assertEqual(turns[0]["choices"], turns[1]["choices"])
-        self.assertIn("永久配置", turns[2]["section"])
+        self.assertIn("\u6c38\u4e45\u914d\u7f6e", turns[2]["section"])
         self.assertFalse(any("session" in t for t in turns))
 
     def test_interleaved_users_do_not_share_choices_or_reuse_old_tokens(self):
@@ -126,10 +126,10 @@ class ReplayReport(unittest.TestCase):
             )
 
         with patch.object(runtime, "PENDING", {}):
-            first = ask("采样参数怎么配？")["session"]
-            second = ask("惩罚系数怎么设？")["session"]
+            first = ask("\u91c7\u6837\u53c2\u6570\u600e\u4e48\u914d\uff1f")["session"]
+            second = ask("\u60e9\u7f5a\u7cfb\u6570\u600e\u4e48\u8bbe\uff1f")["session"]
             self.assertNotEqual(first, second)
             self.assertEqual(ask("1", second)["parameter"], "frequency_penalty")
             self.assertEqual(ask("1", first)["parameter"], "temperature")
-            self.assertEqual(ask("stream 怎么设？", first)["turn"], 1)
+            self.assertEqual(ask("stream \u600e\u4e48\u8bbe\uff1f", first)["turn"], 1)
             self.assertFalse(runtime.PENDING)

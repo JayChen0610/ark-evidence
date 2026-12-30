@@ -106,7 +106,10 @@ class RetrievalModel:
                 + query
             )
         elif "small-zh" in self.repo:
-            query = "为这个句子生成表示以用于检索相关文章：" + query
+            query = (
+                "\u4e3a\u8fd9\u4e2a\u53e5\u5b50\u751f\u6210\u8868\u793a\u4ee5\u7528\u4e8e\u68c0\u7d22\u76f8\u5173\u6587\u7ae0\uff1a"
+                + query
+            )
         return self.forward([query])[0]
 
     def encode_documents(self, documents: list[str]) -> tuple[np.ndarray, list[int], float]:
@@ -153,8 +156,8 @@ def shuffled_indices(n: int, repeat: int) -> list[int]:
 
 def warm_up(model, matrix):
     for question in (
-        "如何安装？",
-        "请查找方舟相关开发文档，介绍终端会话的环境变量如何初始化，并列出适用系统以及相关的注意事项。",
+        "\u5982\u4f55\u5b89\u88c5\uff1f",
+        "\u8bf7\u67e5\u627e\u65b9\u821f\u76f8\u5173\u5f00\u53d1\u6587\u6863\uff0c\u4ecb\u7ecd\u7ec8\u7aef\u4f1a\u8bdd\u7684\u73af\u5883\u53d8\u91cf\u5982\u4f55\u521d\u59cb\u5316\uff0c\u5e76\u5217\u51fa\u9002\u7528\u7cfb\u7edf\u4ee5\u53ca\u76f8\u5173\u7684\u6ce8\u610f\u4e8b\u9879\u3002",
     ) * 2:
         rank_dense(model, matrix, question)
 

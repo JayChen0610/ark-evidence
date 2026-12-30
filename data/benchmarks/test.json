@@ -1,11 +1,11 @@
 [
   {
     "id": "T01",
-    "topic": "接入鉴权",
-    "question": "一个资源项目里，如何限制成员只能管理自己创建的 API Key？子账号为什么看不见这个开关？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u4e00\u4e2a\u8d44\u6e90\u9879\u76ee\u91cc\uff0c\u5982\u4f55\u9650\u5236\u6210\u5458\u53ea\u80fd\u7ba1\u7406\u81ea\u5df1\u521b\u5efa\u7684 API Key\uff1f\u5b50\u8d26\u53f7\u4e3a\u4ec0\u4e48\u770b\u4e0d\u89c1\u8fd9\u4e2a\u5f00\u5173\uff1f",
     "expected": [
       {
-        "point": "项目管理员与成员权限开关",
+        "point": "\u9879\u76ee\u7ba1\u7406\u5458\u4e0e\u6210\u5458\u6743\u9650\u5f00\u5173",
         "any_of": [
           "manage-api-keys-6c471ecbf85b"
         ]
@@ -14,11 +14,11 @@
   },
   {
     "id": "T02",
-    "topic": "接入鉴权",
-    "question": "我把推理接入点迁到另一个项目以后，老的 API Key 为什么不能继续用了？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u6211\u628a\u63a8\u7406\u63a5\u5165\u70b9\u8fc1\u5230\u53e6\u4e00\u4e2a\u9879\u76ee\u4ee5\u540e\uff0c\u8001\u7684 API Key \u4e3a\u4ec0\u4e48\u4e0d\u80fd\u7ee7\u7eed\u7528\u4e86\uff1f",
     "expected": [
       {
-        "point": "跨项目迁移导致鉴权失效",
+        "point": "\u8de8\u9879\u76ee\u8fc1\u79fb\u5bfc\u81f4\u9274\u6743\u5931\u6548",
         "any_of": [
           "api-key-5eb793723b5c"
         ]
@@ -27,11 +27,11 @@
   },
   {
     "id": "T03",
-    "topic": "接入鉴权",
-    "question": "数据面走 Access Key 鉴权时，请求体里的 model 要填模型名还是接入点编号？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u6570\u636e\u9762\u8d70 Access Key \u9274\u6743\u65f6\uff0c\u8bf7\u6c42\u4f53\u91cc\u7684 model \u8981\u586b\u6a21\u578b\u540d\u8fd8\u662f\u63a5\u5165\u70b9\u7f16\u53f7\uff1f",
     "expected": [
       {
-        "point": "Access Key 下 model 取值",
+        "point": "Access Key \u4e0b model \u53d6\u503c",
         "any_of": [
           "base-url-and-authentication-3b75707c12da"
         ]
@@ -40,11 +40,11 @@
   },
   {
     "id": "T04",
-    "topic": "接入鉴权",
-    "question": "开发时想进入项目目录自动加载环境变量，退出又自动卸载，第一次怎样授权？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u5f00\u53d1\u65f6\u60f3\u8fdb\u5165\u9879\u76ee\u76ee\u5f55\u81ea\u52a8\u52a0\u8f7d\u73af\u5883\u53d8\u91cf\uff0c\u9000\u51fa\u53c8\u81ea\u52a8\u5378\u8f7d\uff0c\u7b2c\u4e00\u6b21\u600e\u6837\u6388\u6743\uff1f",
     "expected": [
       {
-        "point": "direnv 的配置和首次授权",
+        "point": "direnv \u7684\u914d\u7f6e\u548c\u9996\u6b21\u6388\u6743",
         "any_of": [
           "environment-variable-configuration-guide-b0dab8d1810c"
         ]
@@ -53,11 +53,11 @@
   },
   {
     "id": "T05",
-    "topic": "接入鉴权",
-    "question": "方舟控制台里，主账号默认能建多少个 API Key？想增加配额，在哪个菜单申请？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u65b9\u821f\u63a7\u5236\u53f0\u91cc\uff0c\u4e3b\u8d26\u53f7\u9ed8\u8ba4\u80fd\u5efa\u591a\u5c11\u4e2a API Key\uff1f\u60f3\u589e\u52a0\u914d\u989d\uff0c\u5728\u54ea\u4e2a\u83dc\u5355\u7533\u8bf7\uff1f",
     "expected": [
       {
-        "point": "主账号配额及控制台申请路径",
+        "point": "\u4e3b\u8d26\u53f7\u914d\u989d\u53ca\u63a7\u5236\u53f0\u7533\u8bf7\u8def\u5f84",
         "any_of": [
           "manage-api-keys-4bd3a5c7c05b"
         ]
@@ -66,11 +66,11 @@
   },
   {
     "id": "T06",
-    "topic": "接入鉴权",
-    "question": "调用模型的权限已经配好了，为什么给成员授予创建 API Key 的管理权限还要去别处设置？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u8c03\u7528\u6a21\u578b\u7684\u6743\u9650\u5df2\u7ecf\u914d\u597d\u4e86\uff0c\u4e3a\u4ec0\u4e48\u7ed9\u6210\u5458\u6388\u4e88\u521b\u5efa API Key \u7684\u7ba1\u7406\u6743\u9650\u8fd8\u8981\u53bb\u522b\u5904\u8bbe\u7f6e\uff1f",
     "expected": [
       {
-        "point": "创建密钥属于 IAM 管控面权限",
+        "point": "\u521b\u5efa\u5bc6\u94a5\u5c5e\u4e8e IAM \u7ba1\u63a7\u9762\u6743\u9650",
         "any_of": [
           "manage-api-keys-3abebd5bceb4"
         ]
@@ -79,17 +79,17 @@
   },
   {
     "id": "T07",
-    "topic": "接入鉴权",
-    "question": "后端同时接 Python 和 Java，两个方舟官方 SDK 分别要求的最低运行版本是多少？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u540e\u7aef\u540c\u65f6\u63a5 Python \u548c Java\uff0c\u4e24\u4e2a\u65b9\u821f\u5b98\u65b9 SDK \u5206\u522b\u8981\u6c42\u7684\u6700\u4f4e\u8fd0\u884c\u7248\u672c\u662f\u591a\u5c11\uff1f",
     "expected": [
       {
-        "point": "Python 安装前提",
+        "point": "Python \u5b89\u88c5\u524d\u63d0",
         "any_of": [
           "quick-start-d675bfec6fe3"
         ]
       },
       {
-        "point": "Java 安装前提",
+        "point": "Java \u5b89\u88c5\u524d\u63d0",
         "any_of": [
           "quick-start-007ee6441453"
         ]
@@ -98,17 +98,17 @@
   },
   {
     "id": "T08",
-    "topic": "接入鉴权",
-    "question": "在 Windows 用 PowerShell 永久保存密钥时，User 和 Machine 两种范围各对谁有效，代码怎样写？",
+    "topic": "\u63a5\u5165\u9274\u6743",
+    "question": "\u5728 Windows \u7528 PowerShell \u6c38\u4e45\u4fdd\u5b58\u5bc6\u94a5\u65f6\uff0cUser \u548c Machine \u4e24\u79cd\u8303\u56f4\u5404\u5bf9\u8c01\u6709\u6548\uff0c\u4ee3\u7801\u600e\u6837\u5199\uff1f",
     "expected": [
       {
-        "point": "两种变量适用人群",
+        "point": "\u4e24\u79cd\u53d8\u91cf\u9002\u7528\u4eba\u7fa4",
         "any_of": [
           "environment-variable-configuration-guide-e7c167a7095f"
         ]
       },
       {
-        "point": "PowerShell 持久化写法",
+        "point": "PowerShell \u6301\u4e45\u5316\u5199\u6cd5",
         "any_of": [
           "environment-variable-configuration-guide-2de1b6834cff"
         ]
@@ -117,11 +117,11 @@
   },
   {
     "id": "T09",
-    "topic": "请求参数",
-    "question": "Chat API 的 max_completion_tokens 会把思考部分算进去吗，还能同时传 max_tokens 吗？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "Chat API \u7684 max_completion_tokens \u4f1a\u628a\u601d\u8003\u90e8\u5206\u7b97\u8fdb\u53bb\u5417\uff0c\u8fd8\u80fd\u540c\u65f6\u4f20 max_tokens \u5417\uff1f",
     "expected": [
       {
-        "point": "输出总长度与参数互斥规则",
+        "point": "\u8f93\u51fa\u603b\u957f\u5ea6\u4e0e\u53c2\u6570\u4e92\u65a5\u89c4\u5219",
         "any_of": [
           "chat-api-e34f605cd955"
         ]
@@ -130,11 +130,11 @@
   },
   {
     "id": "T10",
-    "topic": "请求参数",
-    "question": "我想让 Chat 一边生成一边返回，最后收到哪条 SSE 消息才算结束？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "\u6211\u60f3\u8ba9 Chat \u4e00\u8fb9\u751f\u6210\u4e00\u8fb9\u8fd4\u56de\uff0c\u6700\u540e\u6536\u5230\u54ea\u6761 SSE \u6d88\u606f\u624d\u7b97\u7ed3\u675f\uff1f",
     "expected": [
       {
-        "point": "流式响应开关和结束标记",
+        "point": "\u6d41\u5f0f\u54cd\u5e94\u5f00\u5173\u548c\u7ed3\u675f\u6807\u8bb0",
         "any_of": [
           "chat-api-617b3bfed2a9"
         ]
@@ -143,11 +143,11 @@
   },
   {
     "id": "T11",
-    "topic": "请求参数",
-    "question": "想知道每块流式结果发出时累计消耗了多少 token，应该打开哪个选项？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "\u60f3\u77e5\u9053\u6bcf\u5757\u6d41\u5f0f\u7ed3\u679c\u53d1\u51fa\u65f6\u7d2f\u8ba1\u6d88\u8017\u4e86\u591a\u5c11 token\uff0c\u5e94\u8be5\u6253\u5f00\u54ea\u4e2a\u9009\u9879\uff1f",
     "expected": [
       {
-        "point": "逐块累计用量字段",
+        "point": "\u9010\u5757\u7d2f\u8ba1\u7528\u91cf\u5b57\u6bb5",
         "any_of": [
           "chat-api-3155b634a25e"
         ]
@@ -156,11 +156,11 @@
   },
   {
     "id": "T12",
-    "topic": "请求参数",
-    "question": "Chat 输出太发散了，采样温度应该调高还是调低？能同时改核采样阈值吗？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "Chat \u8f93\u51fa\u592a\u53d1\u6563\u4e86\uff0c\u91c7\u6837\u6e29\u5ea6\u5e94\u8be5\u8c03\u9ad8\u8fd8\u662f\u8c03\u4f4e\uff1f\u80fd\u540c\u65f6\u6539\u6838\u91c7\u6837\u9608\u503c\u5417\uff1f",
     "expected": [
       {
-        "point": "温度变化方向和联合调参建议",
+        "point": "\u6e29\u5ea6\u53d8\u5316\u65b9\u5411\u548c\u8054\u5408\u8c03\u53c2\u5efa\u8bae",
         "any_of": [
           "chat-api-739dca1d4cca"
         ]
@@ -169,11 +169,11 @@
   },
   {
     "id": "T13",
-    "topic": "请求参数",
-    "question": "对支持深度思考开关的模型，Chat 请求里怎样显式关闭思考，让它直接回答？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "\u5bf9\u652f\u6301\u6df1\u5ea6\u601d\u8003\u5f00\u5173\u7684\u6a21\u578b\uff0cChat \u8bf7\u6c42\u91cc\u600e\u6837\u663e\u5f0f\u5173\u95ed\u601d\u8003\uff0c\u8ba9\u5b83\u76f4\u63a5\u56de\u7b54\uff1f",
     "expected": [
       {
-        "point": "thinking 的禁用枚举",
+        "point": "thinking \u7684\u7981\u7528\u679a\u4e3e",
         "any_of": [
           "chat-api-80fb908a0c61"
         ]
@@ -182,11 +182,11 @@
   },
   {
     "id": "T14",
-    "topic": "请求参数",
-    "question": "Chat 联网搜索要传大概位置，country 在哪个嵌套字段里？国家代码用几位？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "Chat \u8054\u7f51\u641c\u7d22\u8981\u4f20\u5927\u6982\u4f4d\u7f6e\uff0ccountry \u5728\u54ea\u4e2a\u5d4c\u5957\u5b57\u6bb5\u91cc\uff1f\u56fd\u5bb6\u4ee3\u7801\u7528\u51e0\u4f4d\uff1f",
     "expected": [
       {
-        "point": "国家字段路径和编码格式",
+        "point": "\u56fd\u5bb6\u5b57\u6bb5\u8def\u5f84\u548c\u7f16\u7801\u683c\u5f0f",
         "any_of": [
           "chat-api-23d45422fd4e"
         ]
@@ -195,17 +195,17 @@
   },
   {
     "id": "T15",
-    "topic": "请求参数",
-    "question": "Chat 请求里想拿每个位置的候选词概率，top_logprobs 依赖什么开关？另一个 logit_bias 管什么？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "Chat \u8bf7\u6c42\u91cc\u60f3\u62ff\u6bcf\u4e2a\u4f4d\u7f6e\u7684\u5019\u9009\u8bcd\u6982\u7387\uff0ctop_logprobs \u4f9d\u8d56\u4ec0\u4e48\u5f00\u5173\uff1f\u53e6\u4e00\u4e2a logit_bias \u7ba1\u4ec0\u4e48\uff1f",
     "expected": [
       {
-        "point": "返回候选数量的前提",
+        "point": "\u8fd4\u56de\u5019\u9009\u6570\u91cf\u7684\u524d\u63d0",
         "any_of": [
           "chat-api-6bdfde6ccc4b"
         ]
       },
       {
-        "point": "指定词元的偏差",
+        "point": "\u6307\u5b9a\u8bcd\u5143\u7684\u504f\u5dee",
         "any_of": [
           "chat-api-45fd0fb85c91"
         ]
@@ -214,17 +214,17 @@
   },
   {
     "id": "T16",
-    "topic": "请求参数",
-    "question": "写 Chat 解析器时，非流式的正文路径和流式增量正文的路径分别是什么？",
+    "topic": "\u8bf7\u6c42\u53c2\u6570",
+    "question": "\u5199 Chat \u89e3\u6790\u5668\u65f6\uff0c\u975e\u6d41\u5f0f\u7684\u6b63\u6587\u8def\u5f84\u548c\u6d41\u5f0f\u589e\u91cf\u6b63\u6587\u7684\u8def\u5f84\u5206\u522b\u662f\u4ec0\u4e48\uff1f",
     "expected": [
       {
-        "point": "非流式的 choices.message.content",
+        "point": "\u975e\u6d41\u5f0f\u7684 choices.message.content",
         "any_of": [
           "chat-api-cd139a4fe0e4"
         ]
       },
       {
-        "point": "流式的 choices.delta.content",
+        "point": "\u6d41\u5f0f\u7684 choices.delta.content",
         "any_of": [
           "chat-api-ee5a757d4ba3"
         ]
@@ -233,11 +233,11 @@
   },
   {
     "id": "T17",
-    "topic": "错误排查",
-    "question": "推理时只加了张图就收到 OutofContextError，为什么纯文本原本没超长？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "\u63a8\u7406\u65f6\u53ea\u52a0\u4e86\u5f20\u56fe\u5c31\u6536\u5230 OutofContextError\uff0c\u4e3a\u4ec0\u4e48\u7eaf\u6587\u672c\u539f\u672c\u6ca1\u8d85\u957f\uff1f",
     "expected": [
       {
-        "point": "图片编码与文本共同计入限制",
+        "point": "\u56fe\u7247\u7f16\u7801\u4e0e\u6587\u672c\u5171\u540c\u8ba1\u5165\u9650\u5236",
         "any_of": [
           "error-codes-598ca9523568"
         ]
@@ -246,11 +246,11 @@
   },
   {
     "id": "T18",
-    "topic": "错误排查",
-    "question": "生成接口的日志有 499 RequestCanceled，为什么客户端可能连错误响应都收不到？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "\u751f\u6210\u63a5\u53e3\u7684\u65e5\u5fd7\u6709 499 RequestCanceled\uff0c\u4e3a\u4ec0\u4e48\u5ba2\u6237\u7aef\u53ef\u80fd\u8fde\u9519\u8bef\u54cd\u5e94\u90fd\u6536\u4e0d\u5230\uff1f",
     "expected": [
       {
-        "point": "推理请求取消后的连接状态",
+        "point": "\u63a8\u7406\u8bf7\u6c42\u53d6\u6d88\u540e\u7684\u8fde\u63a5\u72b6\u6001",
         "any_of": [
           "error-codes-bc450ef11570"
         ]
@@ -259,11 +259,11 @@
   },
   {
     "id": "T19",
-    "topic": "错误排查",
-    "question": "托管 Agent 回 SessionBusy，前一个回合没跑完，除了等还能发什么事件？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "\u6258\u7ba1 Agent \u56de SessionBusy\uff0c\u524d\u4e00\u4e2a\u56de\u5408\u6ca1\u8dd1\u5b8c\uff0c\u9664\u4e86\u7b49\u8fd8\u80fd\u53d1\u4ec0\u4e48\u4e8b\u4ef6\uff1f",
     "expected": [
       {
-        "point": "在途回合可被中断",
+        "point": "\u5728\u9014\u56de\u5408\u53ef\u88ab\u4e2d\u65ad",
         "any_of": [
           "error-codes-ee4ec462c250"
         ]
@@ -272,11 +272,11 @@
   },
   {
     "id": "T20",
-    "topic": "错误排查",
-    "question": "方舟推理 429 显示 RequestBurstTooFast，重试时应该怎样调整流量？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "\u65b9\u821f\u63a8\u7406 429 \u663e\u793a RequestBurstTooFast\uff0c\u91cd\u8bd5\u65f6\u5e94\u8be5\u600e\u6837\u8c03\u6574\u6d41\u91cf\uff1f",
     "expected": [
       {
-        "point": "触发突增保护后的处理",
+        "point": "\u89e6\u53d1\u7a81\u589e\u4fdd\u62a4\u540e\u7684\u5904\u7406",
         "any_of": [
           "error-codes-93466eecd8ec",
           "traffic-burst-handling-best-practices-3755e6a9f104"
@@ -286,11 +286,11 @@
   },
   {
     "id": "T21",
-    "topic": "错误排查",
-    "question": "Agent 侧遇到 WorkspaceFileChanged，能沿用刚才的文件读取位置继续写吗？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "Agent \u4fa7\u9047\u5230 WorkspaceFileChanged\uff0c\u80fd\u6cbf\u7528\u521a\u624d\u7684\u6587\u4ef6\u8bfb\u53d6\u4f4d\u7f6e\u7ee7\u7eed\u5199\u5417\uff1f",
     "expected": [
       {
-        "point": "文件变化后从头重读",
+        "point": "\u6587\u4ef6\u53d8\u5316\u540e\u4ece\u5934\u91cd\u8bfb",
         "any_of": [
           "error-codes-22c25f0c193a"
         ]
@@ -299,11 +299,11 @@
   },
   {
     "id": "T22",
-    "topic": "错误排查",
-    "question": "RPM 和 TPM 都没触顶，为什么 default 在线推理仍可能被并发数限制？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "RPM \u548c TPM \u90fd\u6ca1\u89e6\u9876\uff0c\u4e3a\u4ec0\u4e48 default \u5728\u7ebf\u63a8\u7406\u4ecd\u53ef\u80fd\u88ab\u5e76\u53d1\u6570\u9650\u5236\uff1f",
     "expected": [
       {
-        "point": "各限流指标独立校验",
+        "point": "\u5404\u9650\u6d41\u6307\u6807\u72ec\u7acb\u6821\u9a8c",
         "any_of": [
           "traffic-burst-handling-best-practices-5ed4964aedf7"
         ]
@@ -312,17 +312,17 @@
   },
   {
     "id": "T23",
-    "topic": "错误排查",
-    "question": "两个 429 都叫 SetLimitExceeded，一个说模型暂停，另一个说接入点暂停，分别到哪里改上限？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "\u4e24\u4e2a 429 \u90fd\u53eb SetLimitExceeded\uff0c\u4e00\u4e2a\u8bf4\u6a21\u578b\u6682\u505c\uff0c\u53e6\u4e00\u4e2a\u8bf4\u63a5\u5165\u70b9\u6682\u505c\uff0c\u5206\u522b\u5230\u54ea\u91cc\u6539\u4e0a\u9650\uff1f",
     "expected": [
       {
-        "point": "模型上限入口",
+        "point": "\u6a21\u578b\u4e0a\u9650\u5165\u53e3",
         "any_of": [
           "error-codes-8ce3f14d6580"
         ]
       },
       {
-        "point": "接入点上限入口",
+        "point": "\u63a5\u5165\u70b9\u4e0a\u9650\u5165\u53e3",
         "any_of": [
           "error-codes-5483e50caf0a"
         ]
@@ -331,17 +331,17 @@
   },
   {
     "id": "T24",
-    "topic": "错误排查",
-    "question": "从 GitHub 导入 Agent 时，TarballTooLarge 和 TarballLikelyTooLarge 各自对应多大的限制？",
+    "topic": "\u9519\u8bef\u6392\u67e5",
+    "question": "\u4ece GitHub \u5bfc\u5165 Agent \u65f6\uff0cTarballTooLarge \u548c TarballLikelyTooLarge \u5404\u81ea\u5bf9\u5e94\u591a\u5927\u7684\u9650\u5236\uff1f",
     "expected": [
       {
-        "point": "快照超限",
+        "point": "\u5feb\u7167\u8d85\u9650",
         "any_of": [
           "error-codes-d658755c5f20"
         ]
       },
       {
-        "point": "仓库超限",
+        "point": "\u4ed3\u5e93\u8d85\u9650",
         "any_of": [
           "error-codes-40759a736738"
         ]
@@ -350,11 +350,11 @@
   },
   {
     "id": "T25",
-    "topic": "函数调用",
-    "question": "模型同一轮既写了回复又要求调工具。应该先展示文字结束，还是继续处理请求？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "\u6a21\u578b\u540c\u4e00\u8f6e\u65e2\u5199\u4e86\u56de\u590d\u53c8\u8981\u6c42\u8c03\u5de5\u5177\u3002\u5e94\u8be5\u5148\u5c55\u793a\u6587\u5b57\u7ed3\u675f\uff0c\u8fd8\u662f\u7ee7\u7eed\u5904\u7406\u8bf7\u6c42\uff1f",
     "expected": [
       {
-        "point": "有文本时仍需处理工具调用",
+        "point": "\u6709\u6587\u672c\u65f6\u4ecd\u9700\u5904\u7406\u5de5\u5177\u8c03\u7528",
         "any_of": [
           "function-calling-74bde8284756",
           "function-calling-cf111fee2fa6"
@@ -364,11 +364,11 @@
   },
   {
     "id": "T26",
-    "topic": "函数调用",
-    "question": "流式的函数参数分了好几个包，靠什么区分并拼接不同调用？什么时候才能解析执行？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "\u6d41\u5f0f\u7684\u51fd\u6570\u53c2\u6570\u5206\u4e86\u597d\u51e0\u4e2a\u5305\uff0c\u9760\u4ec0\u4e48\u533a\u5206\u5e76\u62fc\u63a5\u4e0d\u540c\u8c03\u7528\uff1f\u4ec0\u4e48\u65f6\u5019\u624d\u80fd\u89e3\u6790\u6267\u884c\uff1f",
     "expected": [
       {
-        "point": "按 index 拼接并等完整输出",
+        "point": "\u6309 index \u62fc\u63a5\u5e76\u7b49\u5b8c\u6574\u8f93\u51fa",
         "any_of": [
           "function-calling-99335009db8a"
         ]
@@ -377,11 +377,11 @@
   },
   {
     "id": "T27",
-    "topic": "函数调用",
-    "question": "一个会修改状态的工具收到重复调用 ID，可是两次参数不同，能套用第一次的结果吗？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "\u4e00\u4e2a\u4f1a\u4fee\u6539\u72b6\u6001\u7684\u5de5\u5177\u6536\u5230\u91cd\u590d\u8c03\u7528 ID\uff0c\u53ef\u662f\u4e24\u6b21\u53c2\u6570\u4e0d\u540c\uff0c\u80fd\u5957\u7528\u7b2c\u4e00\u6b21\u7684\u7ed3\u679c\u5417\uff1f",
     "expected": [
       {
-        "point": "同一调用编号下参数冲突时的处理",
+        "point": "\u540c\u4e00\u8c03\u7528\u7f16\u53f7\u4e0b\u53c2\u6570\u51b2\u7a81\u65f6\u7684\u5904\u7406",
         "any_of": [
           "function-calling-ba67db4e4720"
         ]
@@ -390,11 +390,11 @@
   },
   {
     "id": "T28",
-    "topic": "函数调用",
-    "question": "把工具请求的 arguments 用 json-repair 修完语法就能执行吗？还要检查什么？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "\u628a\u5de5\u5177\u8bf7\u6c42\u7684 arguments \u7528 json-repair \u4fee\u5b8c\u8bed\u6cd5\u5c31\u80fd\u6267\u884c\u5417\uff1f\u8fd8\u8981\u68c0\u67e5\u4ec0\u4e48\uff1f",
     "expected": [
       {
-        "point": "修复后还需结构与业务校验",
+        "point": "\u4fee\u590d\u540e\u8fd8\u9700\u7ed3\u6784\u4e0e\u4e1a\u52a1\u6821\u9a8c",
         "any_of": [
           "function-calling-b1d7a69bc805"
         ]
@@ -403,11 +403,11 @@
   },
   {
     "id": "T29",
-    "topic": "函数调用",
-    "question": "Chat 允许一次返回多个工具请求，是不是应用就一定要同时执行？下一个函数依赖上一个结果怎么办？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "Chat \u5141\u8bb8\u4e00\u6b21\u8fd4\u56de\u591a\u4e2a\u5de5\u5177\u8bf7\u6c42\uff0c\u662f\u4e0d\u662f\u5e94\u7528\u5c31\u4e00\u5b9a\u8981\u540c\u65f6\u6267\u884c\uff1f\u4e0b\u4e00\u4e2a\u51fd\u6570\u4f9d\u8d56\u4e0a\u4e00\u4e2a\u7ed3\u679c\u600e\u4e48\u529e\uff1f",
     "expected": [
       {
-        "point": "允许多调用和实际调度的区别",
+        "point": "\u5141\u8bb8\u591a\u8c03\u7528\u548c\u5b9e\u9645\u8c03\u5ea6\u7684\u533a\u522b",
         "any_of": [
           "function-calling-c3085c5dc5c1",
           "function-calling-a2a99ae5f47f"
@@ -417,11 +417,11 @@
   },
   {
     "id": "T30",
-    "topic": "函数调用",
-    "question": "一轮调了几个函数，只有一个失败了。那条失败要用什么角色、怎么和原来的调用对应？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "\u4e00\u8f6e\u8c03\u4e86\u51e0\u4e2a\u51fd\u6570\uff0c\u53ea\u6709\u4e00\u4e2a\u5931\u8d25\u4e86\u3002\u90a3\u6761\u5931\u8d25\u8981\u7528\u4ec0\u4e48\u89d2\u8272\u3001\u600e\u4e48\u548c\u539f\u6765\u7684\u8c03\u7528\u5bf9\u5e94\uff1f",
     "expected": [
       {
-        "point": "工具错误回填和原调用关联",
+        "point": "\u5de5\u5177\u9519\u8bef\u56de\u586b\u548c\u539f\u8c03\u7528\u5173\u8054",
         "any_of": [
           "function-calling-9886440c8cff",
           "function-calling-cf111fee2fa6"
@@ -431,17 +431,17 @@
   },
   {
     "id": "T31",
-    "topic": "函数调用",
-    "question": "把同一个工具从 Responses API 移植到 Messages API，两个接口回填时关联原调用的字段分别是什么？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "\u628a\u540c\u4e00\u4e2a\u5de5\u5177\u4ece Responses API \u79fb\u690d\u5230 Messages API\uff0c\u4e24\u4e2a\u63a5\u53e3\u56de\u586b\u65f6\u5173\u8054\u539f\u8c03\u7528\u7684\u5b57\u6bb5\u5206\u522b\u662f\u4ec0\u4e48\uff1f",
     "expected": [
       {
-        "point": "Responses 的 call_id",
+        "point": "Responses \u7684 call_id",
         "any_of": [
           "function-calling-6e4331a4deb3"
         ]
       },
       {
-        "point": "Messages 的 tool_use_id",
+        "point": "Messages \u7684 tool_use_id",
         "any_of": [
           "function-calling-4c20f4427b64"
         ]
@@ -450,18 +450,18 @@
   },
   {
     "id": "T32",
-    "topic": "函数调用",
-    "question": "开启函数严格模式后，如何拒绝多余属性，又让一个枚举参数允许用户不填？",
+    "topic": "\u51fd\u6570\u8c03\u7528",
+    "question": "\u5f00\u542f\u51fd\u6570\u4e25\u683c\u6a21\u5f0f\u540e\uff0c\u5982\u4f55\u62d2\u7edd\u591a\u4f59\u5c5e\u6027\uff0c\u53c8\u8ba9\u4e00\u4e2a\u679a\u4e3e\u53c2\u6570\u5141\u8bb8\u7528\u6237\u4e0d\u586b\uff1f",
     "expected": [
       {
-        "point": "严格模式的对象约束",
+        "point": "\u4e25\u683c\u6a21\u5f0f\u7684\u5bf9\u8c61\u7ea6\u675f",
         "any_of": [
           "function-calling-42fc56cb6a23",
           "function-calling-46fbd4958aed"
         ]
       },
       {
-        "point": "可空 enum 和 required 的关系",
+        "point": "\u53ef\u7a7a enum \u548c required \u7684\u5173\u7cfb",
         "any_of": [
           "function-calling-320054b36e01",
           "function-calling-46fbd4958aed"

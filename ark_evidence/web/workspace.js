@@ -4,13 +4,15 @@ const byId = (name) => document.getElementById(name);
 const output = byId("out");
 const runtime = byId("runtime");
 const question = byId("question");
+const inputHint = question.placeholder;
+// The input stays editable in the source language. Each example includes an English gloss.
 const examples = [
-  ["查目录", "macOS 用 Zsh，ARK_API_KEY 永久配置在哪一节？"],
-  ["查参数", "Chat API 的 temperature 参数怎么设？"],
-  ["缺参数", "这个参数怎么设？"],
-  ["多个匹配", "strict 参数怎么设？"],
-  ["普通问答", "限流指标 IPM 统计的是什么？"],
-  ["文档未覆盖", "Chat API 的 frequency_penalty_decay 参数怎么设？"]
+  ["Find a section", "Where can I find the persistent Zsh setup for ARK_API_KEY on macOS?", "macOS \u7528 Zsh\uff0cARK_API_KEY \u6c38\u4e45\u914d\u7f6e\u5728\u54ea\u4e00\u8282\uff1f"],
+  ["Parameter", "How do I set temperature in the Chat API?", "Chat API \u7684 temperature \u53c2\u6570\u600e\u4e48\u8bbe\uff1f"],
+  ["Missing field", "How should I set this parameter?", "\u8fd9\u4e2a\u53c2\u6570\u600e\u4e48\u8bbe\uff1f"],
+  ["Multiple matches", "How do I set strict?", "strict \u53c2\u6570\u600e\u4e48\u8bbe\uff1f"],
+  ["General question", "What does IPM measure?", "\u9650\u6d41\u6307\u6807 IPM \u7edf\u8ba1\u7684\u662f\u4ec0\u4e48\uff1f"],
+  ["Outside the docs", "How do I set frequency_penalty_decay in the Chat API?", "Chat API \u7684 frequency_penalty_decay \u53c2\u6570\u600e\u4e48\u8bbe\uff1f"]
 ];
 let continuation = "";
 let topic = "";
@@ -33,19 +35,18 @@ async function updateRuntime() {
   try {
     const response = await fetch("/health");
     const state = await response.json();
-    byId("engine-state").textContent = state.loaded ? "模型已加载" : "首次提问时加载";
+    byId("engine-state").textContent = state.loaded ? "Model loaded" : "Loads on your first question";
     byId("process").textContent = "Python · PID " + state.pid;
     byId("corpus").textContent = state.documents
-      ? state.documents + " 篇文档 · " + state.chunks + " 个切片 · 混合检索"
-      : "未找到文档";
+      ? state.documents + " documents · " + state.chunks + " passages · hybrid search"
+      : "No documents found";
     byId("snapshot").textContent = state.snapshot || "—";
     const stats = await (await fetch("/stats")).json();
     byId("summary").textContent = stats.questions ?
-      "本机累计 · 工具成功 " + stats.success + "/" + stats.calls +
-      "  ·  已降级 " + stats.fallbacks + " 次  ·  每次会话 " + stats.questions_per_session.toFixed(2) +
-      " 问  ·  每位本机用户 " + stats.questions_per_user.toFixed(2) + " 问" : "";
+      `Local totals · ${stats.success}/${stats.calls} successful tool calls · ${stats.fallbacks} fallbacks · ` +
+      `${stats.questions_per_session.toFixed(2)} questions per session · ${stats.questions_per_user.toFixed(2)} per user` : "";
   } catch {
-    byId("engine-state").textContent = "服务未启动";
+    byId("engine-state").textContent = "Local server unavailable";
   }
 }
 
@@ -71,20 +72,20 @@ document.addEventListener("keydown", (event) => {
 function setMode(preview) {
   configuring = preview;
   continuation = "";
-  question.placeholder = "例如，Chat API 的 stream 参数怎么设？";
+  question.placeholder = inputHint;
   byId("chat").setAttribute("aria-pressed", String(!preview));
   byId("config").setAttribute("aria-pressed", String(preview));
   byId("settings").hidden = !preview;
   byId("input").hidden = byId("examples").hidden = preview;
-  byId("title").replaceChildren(preview ? "配置预览" : "方舟文档助手");
+  byId("title").replaceChildren(preview ? "Shell preview" : "Ask the docs");
   append(byId("title"), "span", ".");
   byId("subtitle").textContent = preview
-    ? "核对适用于当前终端的 ARK_API_KEY 命令。"
-    : "查配置位置、参数默认值和用法，逐行核对官方原文。";
-  byId("run-label").textContent = preview ? "预览" : "提问";
+    ? "Check the ARK_API_KEY commands for your platform and shell."
+    : "Find a setting or check a default, then follow the citation to the source.";
+  byId("run-label").textContent = preview ? "Preview" : "Ask";
   byId("hint").textContent = preview
-    ? "仅生成占位命令，不执行。"
-    : "仅在本机处理，请勿填写密钥。";
+    ? "Commands use placeholders and never run here."
+    : "Runs locally. Keep API keys out of your question.";
   output.hidden = true;
   byId("busy").textContent = "";
 }
@@ -92,8 +93,8 @@ function setMode(preview) {
 function updateOptions() {
   const windows = byId("platform").value === "Windows";
   const shells = windows ? ["PowerShell", "CMD"] : ["Zsh", "Bash", "PowerShell"];
-  const scopes = [new Option("当前会话", "session"), new Option("当前用户", "user")];
-  if (windows) scopes.push(new Option("所有用户", "machine"));
+  const scopes = [new Option("This session", "session"), new Option("Current user", "user")];
+  if (windows) scopes.push(new Option("All users", "machine"));
   byId("shell").replaceChildren(...shells.map((shell) => new Option(shell, shell)));
   byId("scope").replaceChildren(...scopes);
 }
@@ -105,7 +106,7 @@ function section(title) {
 }
 
 function showCitations(entries) {
-  section("原文依据");
+  section("Source passages");
   entries.forEach((item, index) => {
     const heading = append(output, "div", "", "cite");
     append(heading, "span", "[" + (index + 1) + "]", "ref");
@@ -123,27 +124,27 @@ function showCitations(entries) {
 }
 
 function showResult(result, title) {
-  const labels = {answer: "已回答", clarify: "请补充", refuse: "依据不足", preview: "仅预览", search:"普通检索"};
+  const labels = {answer: "Answered", clarify: "More details needed", refuse: "Insufficient evidence", preview: "Preview only", search:"Keyword search"};
   output.replaceChildren();
   const meta = append(output, "div", "", "meta");
   append(meta, "strong", labels[result.action]);
   const duration = result.ms < 1 ? "<1 ms" : result.ms < 1000
     ? Math.round(result.ms) + " ms" : (result.ms / 1000).toFixed(2) + " s";
-  const routes = {directory:"查目录", parameter:"查参数", qa:"混合检索",guard:"输入检查",bm25:"普通检索",preview:"配置预览"};
-  append(meta, "span", (routes[result.route] || result.route) + "  ·  第 " + (result.turn || 1) + " 问  ·  " + duration);
-  if (result.turn > 1 && topic) title = topic + "　·　" + title;
+  const routes = {directory:"Section lookup", parameter:"Parameter lookup", qa:"Hybrid search",guard:"Input check",bm25:"Keyword search",preview:"Shell preview"};
+  append(meta, "span", (routes[result.route] || result.route) + "  ·  Turn " + (result.turn || 1) + "  ·  " + duration);
+  if (result.turn > 1 && topic) title = topic + " · " + title;
   continuation = result.session || "";
   topic = continuation ? title : "";
   if (continuation) {
     question.value = "";
-    question.placeholder = "在这里补充条件，或选择下方匹配项";
+    question.placeholder = "Add details or select a match below.";
   } else {
-    question.placeholder = "例如，Chat API 的 stream 参数怎么设？";
+    question.placeholder = inputHint;
     if (result.turn > 1) question.value = "";
   }
-  append(output, "h2", result.reason === "credential" ? "请先移除敏感内容" : title);
+  append(output, "h2", result.reason === "credential" ? "Remove sensitive information" : title);
   if (result.message) {
-    append(output, "p", result.message).lang = "zh-CN";
+    append(output, "p", result.message).lang = /\p{Script=Han}/u.test(result.message) ? "zh-CN" : "en";
     if (result.choices) {
       const choices = append(output, "div", "", "examples");
       result.choices.forEach((v, i) => {
@@ -157,11 +158,11 @@ function showResult(result, title) {
     if (result.evidence?.length) showCitations(result.evidence);
     if (continuation) {
       const more = append(output, "div", "", "examples");
-      const fresh = append(more, "button", "另问一个问题");
+      const fresh = append(more, "button", "Start a new question");
       fresh.onclick = () => { setMode(false); question.focus(); };
     }
   } else {
-    section(result.commands ? "配置说明" : "结论");
+    section(result.commands ? "Setup notes" : "Answer");
     for (const claim of result.claims) {
       const line = append(output, "p");
       line.lang = "zh-CN";
@@ -176,20 +177,20 @@ function showResult(result, title) {
     }
     showCitations(result.evidence);
     if (result.commands) {
-      const heading = section("命令");
+      const heading = section("Commands");
       const commands = result.commands.join("\n");
-      const copy = append(heading, "button", "复制", "copy");
+      const copy = append(heading, "button", "Copy", "copy");
       copy.onclick = async () => {
         try {
           await navigator.clipboard.writeText(commands);
-          copy.textContent = "已复制";
+          copy.textContent = "Copied";
         } catch {
-          copy.textContent = "请选择命令复制";
+          copy.textContent = "Select the commands and copy manually";
         }
       };
       append(output, "pre", commands);
     }
-    section("适用范围与来源");
+    section("Scope and sources");
     const sources = new Map(result.evidence.map(e => [e.path.join(" › "), e.url]));
     for (const [path, url] of sources) {
       const link = append(append(output, "div", "", "cite"), "a", path + " ↗");
@@ -198,9 +199,9 @@ function showResult(result, title) {
       link.rel = "noopener noreferrer";
     }
     const trace = append(output, "details");
-    append(trace, "summary", result.trace ? "工具调用记录" : "检索记录");
+    append(trace, "summary", result.trace ? "Tool trace" : "Retrieval trace");
     append(trace, "pre", result.trace ? JSON.stringify(result.trace, null, 2)
-      : result.candidates.join("\n") + "\n生成次数 · " + result.attempts);
+      : result.candidates.join("\n") + "\nGeneration attempts · " + result.attempts);
   }
   output.hidden = false;
   output.focus({preventScroll: true});
@@ -212,7 +213,7 @@ async function submit(event) {
   const text = question.value.trim();
   if (!configuring && !text) {
     question.focus();
-    byId("busy").textContent = "请输入问题或选择示例。";
+    byId("busy").textContent = "Enter a question or choose an example.";
     return;
   }
   const payload = configuring ? {
@@ -226,8 +227,8 @@ async function submit(event) {
   const start = performance.now();
   const tick = () => {
     const elapsed = (performance.now() - start) / 1000;
-    const status = configuring ? "核对配置指南" :
-      elapsed > 8 ? "正在本机加载并核验原文" : "核对来源";
+    const status = configuring ? "Checking the configuration guide" :
+      elapsed > 8 ? "Loading the local model and checking sources" : "Checking sources";
     byId("busy").textContent = status + " · " + elapsed.toFixed(1) + " s";
   };
   tick();
@@ -237,12 +238,12 @@ async function submit(event) {
       method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(30000)
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "本机服务暂时不可用。");
+    if (!response.ok) throw new Error(result.error || "The local server is unavailable.");
     byId("busy").textContent = "";
     if (result.reason === "credential") question.value = "";
     showResult(result, title);
   } catch (error) {
-    byId("busy").textContent = error instanceof TypeError ? "请重新连接本地服务。" : error.message;
+    byId("busy").textContent = error instanceof TypeError ? "Reconnect to the local server." : error.message;
   } finally {
     clearInterval(timer);
     controls.forEach(control => control.disabled = false);
@@ -250,20 +251,24 @@ async function submit(event) {
   }
 }
 
-for (const [name, text] of examples) {
+for (const [name, gloss, text] of examples) {
   const button = append(byId("examples"), "button", name);
+  button.title = gloss;
+  button.setAttribute("aria-label", name + ". " + gloss);
   button.onclick = () => {
     continuation = "";
     question.value = text;
+    question.placeholder = inputHint;
     question.focus();
     output.hidden = true;
-    byId("busy").textContent = "";
+    byId("busy").textContent = gloss;
     for (const other of byId("examples").querySelectorAll("button")) {
       other.setAttribute("aria-pressed", String(other === button));
     }
   };
 }
 question.oninput = () => {
+  byId("busy").textContent = "";
   for (const option of byId("examples").querySelectorAll("button")) option.setAttribute("aria-pressed", "false");
 };
 question.onkeydown = event => {

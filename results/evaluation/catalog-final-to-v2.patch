@@ -1,32 +1,19 @@
 --- a/ark_evidence/lookup/catalog.py
 +++ b/ark_evidence/lookup/catalog.py
-@@ -127,11 +127,9 @@
+@@ -45,11 +45,9 @@
      q = normalize(question)
      if DIRECTORY.search(q):
          return "directory"
--    if re.search(r"不填|不传|省略", q) and PARAMETER.search(q) and len(field_matches(q)) == 1:
+-    if re.search(PATTERNS["omitted"], q) and PARAMETER.search(q) and len(field_matches(q)) == 1:
 -        return "parameter"
-     if ORDINARY.search(q) and "查参数" not in q:
+     if ORDINARY.search(q) and PATTERNS["explicit_parameter"] not in q:
          return None
--    if PARAMETER.search(q) or ("默认会" in q and field_matches(q)):
+-    if PARAMETER.search(q) or (PATTERNS["default_behavior"] in q and field_matches(q)):
 +    if PARAMETER.search(q):
-         if re.search(
-             r"环境变量|ark_api_key|api[_-]?key|鉴权|开通模型|安装sdk|白名单|direnv|权限", q
-         ):
-@@ -237,9 +235,9 @@
-             ("白名单|编辑权限|自定义权限|创建.*权限|iam|访问权限", "编辑权限", KEYS, (34, 38)),
-             ("安全设置|限制成员|成员权限|只能管理|仅管理", "安全设置", KEYS, (52, 56, 58)),
-             ("配额", "配额限制", KEYS, (68, 70, 72)),
--            ("禁用|启用|恢复|停用|重新开启", "禁用或启用 API Key", KEYS, (44, 46)),
--            ("删除|删掉|移除|注销|删去", "删除 API Key", KEYS, (64,)),
--            ("查看|查询|使用时间|创建人|查找", "查询 API Key", KEYS, (26,)),
-+            ("禁用|启用|恢复", "禁用或启用 API Key", KEYS, (44, 46)),
-+            ("删除", "删除 API Key", KEYS, (64,)),
-+            ("查看|查询|使用时间|创建人", "查询 API Key", KEYS, (26,)),
-             ("权限模型|项目隔离", "权限模型", KEYS, (15, 17)),
-             ("创建|获取|新建|申请", "获取 API Key", "api-key", (7, 9, 11)),
-             ("管理入口|管理页|控制台|key管理", "API Key 管理入口", KEYS, (5, 7)),
-@@ -319,27 +317,9 @@
+         if re.search(PATTERNS["configuration"], q):
+             if not re.search(PATTERNS["field_name"], q):
+                 return None
+@@ -240,27 +238,9 @@
  def targets(q, tool):
      if UNSUPPORTED.search(q) or "codingplan" in q:
          return []
@@ -42,7 +29,7 @@
          if sections:
 -            # Exact object names are not enough to prove a scheduled or automated operation.
 -            qualifiers = re.findall(
--                r"自动|定时|同步|定期|每天|每周|每月|批量|通知|审批|轮询|告警|导出|导入|自定义域名|转发|续传|重置|回滚",
+-                PATTERNS["operations"],
 -                q,
 -            )
 -            if qualifiers:
@@ -54,7 +41,7 @@
              return sections
      names = field_matches(q)
      if "responses" in q:
-@@ -362,71 +342,6 @@
+@@ -281,71 +261,6 @@
      return [field_target(name) for name in names]
  
  
@@ -65,9 +52,9 @@
 -    from .runtime import ordinary_index
 -
 -    q = normalize(question)
--    if UNSUPPORTED.search(q) or re.search(r"自动|定时|同步|告警|批量|审批|转发|导入|导出", q):
+-    if UNSUPPORTED.search(q) or re.search(PATTERNS["automation"], q):
 -        return options
--    named = re.search(r"《([^》]+)》", question)
+-    named = re.search(PATTERNS["document_title"], question)
 -    scope = None
 -    if named:
 -        docs = {m["title"]: key for key, m in index()[0].items()}
@@ -81,13 +68,13 @@
 -        cited = " ".join([" ".join(e[0]["path"]), *(r["quote"] for r in e)])
 -        if all(t in cited for t in ids):
 -            return options
--    if not (scope or ids or (len(options) > 1 and re.search(r"示例|提示词|最佳实践", q))):
+-    if not (scope or ids or (len(options) > 1 and re.search(PATTERNS["examples"], q))):
 -        return options
 -    if len(options) == 1 and not scope and not any(re.search("[a-z]", v) for v in ids):
 -        return options
 -    if scope and len(options) == 1 and options[0].doc == scope:
 -        return options
--    if len(options) > 1 and not scope and not re.search(r"示例|提示词|最佳实践", q):
+-    if len(options) > 1 and not scope and not re.search(PATTERNS["examples"], q):
 -        return options
 -    rows, bm25 = ordinary_index()
 -    order, _ = bm25.rank(question)
@@ -126,7 +113,7 @@
  def lookup(question, tool, *, choice=None):
      """A choice can select only one of the original query's matching targets."""
      if tool not in ("directory", "parameter"):
-@@ -436,8 +351,6 @@
+@@ -355,8 +270,6 @@
          return guard
      q = normalize(question)
      options = targets(q, tool)
@@ -134,4 +121,47 @@
 -        options = refine_section(question, options)
      if not options:
          if not re.sub(
-             r"请问|请|我想|查一下|查|这个|那个|此|该|它|参数|配置|字段|选项|怎么|哪里|在哪|如何|怎样|要|应该|设置|设|默认|什么|是|填|置|为|么|配|值|多少|数|呢|个|的|吗|一下|下|chatapi|chat|请求|接口|目录|文档|位置|一|能|帮我|看|有|哪些|[?？,。:! ]",
+             PATTERNS["filler"],
+--- a/ark_evidence/lookup/catalog-zh.json
++++ b/ark_evidence/lookup/catalog-zh.json
+@@ -9,10 +9,10 @@
+     "burst_queue": "\u7a81\u53d1\u6d41\u91cf|\u7a81\u53d1\u8bf7\u6c42|\u6392\u961f",
+     "client_smoothing": "\u524a\u5cf0\u586b\u8c37",
+     "conversation": "\u591a\u8f6e\u5bf9\u8bdd",
+-    "delete_key": "\u5220\u9664|\u5220\u6389|\u79fb\u9664|\u6ce8\u9500|\u5220\u53bb",
++    "delete_key": "\u5220\u9664",
+     "edit_permissions": "\u767d\u540d\u5355|\u7f16\u8f91\u6743\u9650|\u81ea\u5b9a\u4e49\u6743\u9650|\u521b\u5efa.*\u6743\u9650|iam|\u8bbf\u95ee\u6743\u9650",
+     "enable_service": "\u5f00\u901a\u6a21\u578b|\u6a21\u578b\u5f00\u901a|\u6a21\u578b\u670d\u52a1",
+-    "inspect_key": "\u67e5\u770b|\u67e5\u8be2|\u4f7f\u7528\u65f6\u95f4|\u521b\u5efa\u4eba|\u67e5\u627e",
++    "inspect_key": "\u67e5\u770b|\u67e5\u8be2|\u4f7f\u7528\u65f6\u95f4|\u521b\u5efa\u4eba",
+     "install_sdk": "\u5b89\u88c5sdk|sdk\u5b89\u88c5|\u5b89\u88c5.*sdk|^sdk",
+     "manage_keys": "\u7ba1\u7406\u5165\u53e3|\u7ba1\u7406\u9875|\u63a7\u5236\u53f0|key\u7ba1\u7406",
+     "multi_turn_tools": "\u591a\u8f6e\u51fd\u6570\u8c03\u7528|\u591a\u8f6e\u5de5\u5177\u8c03\u7528",
+@@ -26,13 +26,11 @@
+     "stop_loop": "\u5faa\u73af\u505c\u6b62|\u505c\u6b62\u5faa\u73af",
+     "streaming_tools": "\u51fd\u6570\u8c03\u7528.*\u6d41\u5f0f|\u6d41\u5f0f.*\u51fd\u6570\u8c03\u7528|\u5de5\u5177\u8c03\u7528.*\u6d41\u5f0f",
+     "timeout": "\u5ba2\u6237\u7aef\u8d85\u65f6|\u8d85\u65f6\u65f6\u95f4\u914d\u7f6e",
+-    "toggle_key": "\u7981\u7528|\u542f\u7528|\u6062\u590d|\u505c\u7528|\u91cd\u65b0\u5f00\u542f",
++    "toggle_key": "\u7981\u7528|\u542f\u7528|\u6062\u590d",
+     "tool_choice": "\u5de5\u5177\u8c03\u7528\u7b56\u7565|\u5de5\u5177\u9009\u62e9",
+     "tool_definition": "\u5de5\u5177\u5b9a\u4e49|\u51fd\u6570\u5b9a\u4e49|\u5de5\u5177\u58f0\u660e|\u58f0\u660e\u5de5\u5177",
+     "tool_response": "\u56de\u586b|\u5173\u8054\u8c03\u7528",
+-    "omitted": "\u4e0d\u586b|\u4e0d\u4f20|\u7701\u7565",
+     "explicit_parameter": "\u67e5\u53c2\u6570",
+-    "default_behavior": "\u9ed8\u8ba4\u4f1a",
+     "configuration": "\u73af\u5883\u53d8\u91cf|ark_api_key|api[_-]?key|\u9274\u6743|\u5f00\u901a\u6a21\u578b|\u5b89\u88c5sdk|\u767d\u540d\u5355|direnv|\u6743\u9650",
+     "field_name": "\u53c2\u6570|authorization|\u9ed8\u8ba4\u503c|\u5b57\u6bb5|\u9274\u6743\u5934",
+     "windows": "windows|win(?:10|11)?|\u5fae\u8f6f",
+@@ -58,12 +56,8 @@
+     "video": "\u89c6\u9891",
+     "audio": "\u97f3\u9891",
+     "file": "\u6587\u4ef6\u6d88\u606f|pdf",
+-    "operations": "\u81ea\u52a8|\u5b9a\u65f6|\u540c\u6b65|\u5b9a\u671f|\u6bcf\u5929|\u6bcf\u5468|\u6bcf\u6708|\u6279\u91cf|\u901a\u77e5|\u5ba1\u6279|\u8f6e\u8be2|\u544a\u8b66|\u5bfc\u51fa|\u5bfc\u5165|\u81ea\u5b9a\u4e49\u57df\u540d|\u8f6c\u53d1|\u7eed\u4f20|\u91cd\u7f6e|\u56de\u6eda",
+     "chat_endpoint": "\u5bf9\u8bdd\u63a5\u53e3",
+     "unsupported_endpoint": "\u7ba1\u63a7\u9762|\u7cbe\u8c03|accesskey|(?<![a-z0-9_])(?:doubao|coze|kimi|deepseek|glm|gpt)[-0-9]",
+-    "automation": "\u81ea\u52a8|\u5b9a\u65f6|\u540c\u6b65|\u544a\u8b66|\u6279\u91cf|\u5ba1\u6279|\u8f6c\u53d1|\u5bfc\u5165|\u5bfc\u51fa",
+-    "document_title": "\u300a([^\u300b]+)\u300b",
+-    "examples": "\u793a\u4f8b|\u63d0\u793a\u8bcd|\u6700\u4f73\u5b9e\u8df5",
+     "filler": "\u8bf7\u95ee|\u8bf7|\u6211\u60f3|\u67e5\u4e00\u4e0b|\u67e5|\u8fd9\u4e2a|\u90a3\u4e2a|\u6b64|\u8be5|\u5b83|\u53c2\u6570|\u914d\u7f6e|\u5b57\u6bb5|\u9009\u9879|\u600e\u4e48|\u54ea\u91cc|\u5728\u54ea|\u5982\u4f55|\u600e\u6837|\u8981|\u5e94\u8be5|\u8bbe\u7f6e|\u8bbe|\u9ed8\u8ba4|\u4ec0\u4e48|\u662f|\u586b|\u7f6e|\u4e3a|\u4e48|\u914d|\u503c|\u591a\u5c11|\u6570|\u5462|\u4e2a|\u7684|\u5417|\u4e00\u4e0b|\u4e0b|chatapi|chat|\u8bf7\u6c42|\u63a5\u53e3|\u76ee\u5f55|\u6587\u6863|\u4f4d\u7f6e|\u4e00|\u80fd|\u5e2e\u6211|\u770b|\u6709|\u54ea\u4e9b|[?\uff1f,\u3002:! ]"
+   },
+   "aliases": {

@@ -4,7 +4,7 @@
   "sources": [
     {
       "doc_id": "quick-start",
-      "title": "快速入门",
+      "title": "\u5feb\u901f\u5165\u95e8",
       "url": "https://docs.volcengine.com/docs/ark/quick-start?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/quick-start.md",
       "updated_at": "2026.12.21 11:02:34",
@@ -15,7 +15,7 @@
     },
     {
       "doc_id": "environment-variable-configuration-guide",
-      "title": "环境变量配置指南",
+      "title": "\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357",
       "url": "https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/environment-variable-configuration-guide.md",
       "updated_at": "2026.11.24 16:23:16",
@@ -26,7 +26,7 @@
     },
     {
       "doc_id": "api-key",
-      "title": "获取 API Key 并配置",
+      "title": "\u83b7\u53d6 API Key \u5e76\u914d\u7f6e",
       "url": "https://docs.volcengine.com/docs/ark/api-key?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/api-key.md",
       "updated_at": "2026.12.16 21:41:07",
@@ -37,7 +37,7 @@
     },
     {
       "doc_id": "manage-api-keys",
-      "title": "管理 API Key",
+      "title": "\u7ba1\u7406 API Key",
       "url": "https://docs.volcengine.com/docs/ark/manage-api-keys?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/manage-api-keys.md",
       "updated_at": "2026.12.21 11:07:43",
@@ -48,7 +48,7 @@
     },
     {
       "doc_id": "base-url-and-authentication",
-      "title": "Base URL 及鉴权",
+      "title": "Base URL \u53ca\u9274\u6743",
       "url": "https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/base-url-and-authentication.md",
       "updated_at": "2026.12.21 11:13:21",
@@ -59,7 +59,7 @@
     },
     {
       "doc_id": "text-generation",
-      "title": "文本生成",
+      "title": "\u6587\u672c\u751f\u6210",
       "url": "https://docs.volcengine.com/docs/ark/text-generation?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/text-generation.md",
       "updated_at": "2026.12.21 11:03:43",
@@ -70,7 +70,7 @@
     },
     {
       "doc_id": "chat-api",
-      "title": "对话(Chat) API",
+      "title": "\u5bf9\u8bdd(Chat) API",
       "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/chat-api.md",
       "updated_at": "2026.12.21 11:16:26",
@@ -81,7 +81,7 @@
     },
     {
       "doc_id": "function-calling",
-      "title": "Function Calling （函数调用）",
+      "title": "Function Calling \uff08\u51fd\u6570\u8c03\u7528\uff09",
       "url": "https://docs.volcengine.com/docs/ark/function-calling?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/function-calling.md",
       "updated_at": "2026.12.21 11:15:40",
@@ -92,7 +92,7 @@
     },
     {
       "doc_id": "error-codes",
-      "title": "错误码",
+      "title": "\u9519\u8bef\u7801",
       "url": "https://docs.volcengine.com/docs/ark/error-codes?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/error-codes.md",
       "updated_at": "2026.12.18 18:03:27",
@@ -103,7 +103,7 @@
     },
     {
       "doc_id": "traffic-burst-handling-best-practices",
-      "title": "突发流量处理最佳实践",
+      "title": "\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5",
       "url": "https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh",
       "markdown_url": "https://docs.volcengine.com/docs/zh/ark/traffic-burst-handling-best-practices.md",
       "updated_at": "2026.12.21 11:10:57",

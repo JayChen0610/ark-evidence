@@ -68,7 +68,7 @@ def main():
     while True:
         if not q:
             try:
-                q = input("请提问或选择编号，直接回车退出 > ").strip()
+                q = input("Ask a question or enter a choice number. Press Enter to exit > ").strip()
             except (EOFError, KeyboardInterrupt):
                 return
             if not q:

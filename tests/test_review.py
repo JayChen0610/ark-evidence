@@ -28,13 +28,13 @@ class ReviewTests(unittest.TestCase):
         rows = [
             {
                 "id": f"example{i}",
-                "question": "示例",
+                "question": "Example",
                 "expected": "answer",
                 "action": "answer",
                 "point": "hidden-point",
                 "judge": {"score": score, "reason": "hidden-reason"},
-                "claims": [{"text": "结论", "refs": [1]}],
-                "evidence": [{"url": "javascript:alert(1)", "quote": "<b>原文</b>"}],
+                "claims": [{"text": "Claim", "refs": [1]}],
+                "evidence": [{"url": "javascript:alert(1)", "quote": "<b>Source</b>"}],
             }
             for i, score in enumerate([1, 0, 1, None])
         ]

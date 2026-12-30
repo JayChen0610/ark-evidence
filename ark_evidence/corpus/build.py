@@ -77,7 +77,11 @@ def validate_chunk(chunk: dict, metadata: dict, lines: list[str]) -> None:
             "unexpected heading or table",
         )
         require("\n".join(block.text for block in blocks) == body, "text differs from source")
-    controls = ("复制全文", "这个页面对您有帮助吗", "问问助手")
+    controls = (
+        "\u590d\u5236\u5168\u6587",
+        "\u8fd9\u4e2a\u9875\u9762\u5bf9\u60a8\u6709\u5e2e\u52a9\u5417",
+        "\u95ee\u95ee\u52a9\u624b",
+    )
     require(not any(label in chunk["text"] for label in controls), "page control found in text")
 
 

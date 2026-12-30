@@ -6,7 +6,7 @@
     "depth": 3
   },
   "stages": {
-    "普通检索基线复跑": {
+    "D retrieval baseline": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -26,12 +26,12 @@
       "support": 0.9545454545454546,
       "intact": 22,
       "failures": {
-        "检索失败": 3,
-        "理解失败": 0,
-        "表达失败": 0
+        "retrieval": 3,
+        "interpretation": 0,
+        "expression": 0
       }
     },
-    "接入工具 A": {
+    "D prompt A": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -51,12 +51,12 @@
       "support": 0.9230769230769231,
       "intact": 26,
       "failures": {
-        "检索失败": 0,
-        "理解失败": 4,
-        "表达失败": 0
+        "retrieval": 0,
+        "interpretation": 4,
+        "expression": 0
       }
     },
-    "接入工具 B": {
+    "D prompt B": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -76,12 +76,12 @@
       "support": 0.9230769230769231,
       "intact": 26,
       "failures": {
-        "检索失败": 0,
-        "理解失败": 4,
-        "表达失败": 0
+        "retrieval": 0,
+        "interpretation": 4,
+        "expression": 0
       }
     },
-    "初选 0.50": {
+    "D threshold 0.50": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -101,12 +101,12 @@
       "support": 1.0,
       "intact": 24,
       "failures": {
-        "检索失败": 0,
-        "理解失败": 0,
-        "表达失败": 0
+        "retrieval": 0,
+        "interpretation": 0,
+        "expression": 0
       }
     },
-    "首次留出 H": {
+    "H first run": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -126,12 +126,12 @@
       "support": 0.9130434782608695,
       "intact": 23,
       "failures": {
-        "检索失败": 1,
-        "理解失败": 4,
-        "表达失败": 2
+        "retrieval": 1,
+        "interpretation": 4,
+        "expression": 2
       }
     },
-    "H 只改阈值": {
+    "H threshold only": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -151,12 +151,12 @@
       "support": 1.0,
       "intact": 21,
       "failures": {
-        "检索失败": 1,
-        "理解失败": 0,
-        "表达失败": 2
+        "retrieval": 1,
+        "interpretation": 0,
+        "expression": 2
       }
     },
-    "新题 F 首测": {
+    "F first run": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -176,12 +176,12 @@
       "support": 0.8846153846153846,
       "intact": 26,
       "failures": {
-        "检索失败": 1,
-        "理解失败": 2,
-        "表达失败": 0
+        "retrieval": 1,
+        "interpretation": 2,
+        "expression": 0
       }
     },
-    "修复后回归": {
+    "Regression after fixes": {
       "total": 144,
       "positive": 72,
       "negative": 72,
@@ -201,12 +201,12 @@
       "support": 1.0,
       "intact": 70,
       "failures": {
-        "检索失败": 0,
-        "理解失败": 0,
-        "表达失败": 2
+        "retrieval": 0,
+        "interpretation": 0,
+        "expression": 2
       }
     },
-    "独立首测 V": {
+    "V first run": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -226,12 +226,12 @@
       "support": 0.9047619047619048,
       "intact": 21,
       "failures": {
-        "检索失败": 3,
-        "理解失败": 2,
-        "表达失败": 0
+        "retrieval": 3,
+        "interpretation": 2,
+        "expression": 0
       }
     },
-    "V 同题复测": {
+    "V retest": {
       "total": 48,
       "positive": 24,
       "negative": 24,
@@ -251,9 +251,9 @@
       "support": 1.0,
       "intact": 24,
       "failures": {
-        "检索失败": 0,
-        "理解失败": 0,
-        "表达失败": 0
+        "retrieval": 0,
+        "interpretation": 0,
+        "expression": 0
       }
     }
   },

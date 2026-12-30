@@ -2,68 +2,68 @@
   {
     "id": "F01",
     "split": "blind",
-    "question": "Linux 上用 PowerShell，想永久保存 ARK_API_KEY，这个在哪配？",
+    "question": "Linux \u4e0a\u7528 PowerShell\uff0c\u60f3\u6c38\u4e45\u4fdd\u5b58 ARK_API_KEY\uff0c\u8fd9\u4e2a\u5728\u54ea\u914d\uff1f",
     "expected": "answer",
     "route": "directory",
     "gold": [
       "environment-variable-configuration-guide-f692e2a0d319"
     ],
-    "point": "《环境变量配置指南》中 macOS / Linux 的 PowerShell 永久配置小节。",
-    "category": "终端配置"
+    "point": "\u300a\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u300b\u4e2d macOS / Linux \u7684 PowerShell \u6c38\u4e45\u914d\u7f6e\u5c0f\u8282\u3002",
+    "category": "\u7ec8\u7aef\u914d\u7f6e"
   },
   {
     "id": "F02",
     "split": "blind",
-    "question": "我在 Windows PowerShell 里只想给当前会话临时设环境变量，ARK_API_KEY 在哪配？",
+    "question": "\u6211\u5728 Windows PowerShell \u91cc\u53ea\u60f3\u7ed9\u5f53\u524d\u4f1a\u8bdd\u4e34\u65f6\u8bbe\u73af\u5883\u53d8\u91cf\uff0cARK_API_KEY \u5728\u54ea\u914d\uff1f",
     "expected": "answer",
     "route": "directory",
     "gold": [
       "environment-variable-configuration-guide-6f40ebcf2e86",
       "quick-start-ac323909ad5d"
     ],
-    "point": "《环境变量配置指南》中 Windows 的 PowerShell 临时配置，快速入门的 Windows PowerShell 示例也可定位。",
-    "category": "终端配置"
+    "point": "\u300a\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u300b\u4e2d Windows \u7684 PowerShell \u4e34\u65f6\u914d\u7f6e\uff0c\u5feb\u901f\u5165\u95e8\u7684 Windows PowerShell \u793a\u4f8b\u4e5f\u53ef\u5b9a\u4f4d\u3002",
+    "category": "\u7ec8\u7aef\u914d\u7f6e"
   },
   {
     "id": "F03",
     "split": "blind",
-    "question": "不再使用的 API Key 要删掉，管理文档里看哪一节？",
+    "question": "\u4e0d\u518d\u4f7f\u7528\u7684 API Key \u8981\u5220\u6389\uff0c\u7ba1\u7406\u6587\u6863\u91cc\u770b\u54ea\u4e00\u8282\uff1f",
     "expected": "answer",
     "route": "directory",
     "gold": [
       "manage-api-keys-640b249664dd"
     ],
-    "point": "《管理 API Key》中的「删除 API Key」。",
-    "category": "密钥管理"
+    "point": "\u300a\u7ba1\u7406 API Key\u300b\u4e2d\u7684\u300c\u5220\u9664 API Key\u300d\u3002",
+    "category": "\u5bc6\u94a5\u7ba1\u7406"
   },
   {
     "id": "F04",
     "split": "blind",
-    "question": "Chat API 函数调用的流式输出在哪配？我想看函数调用文档的对应章节。",
+    "question": "Chat API \u51fd\u6570\u8c03\u7528\u7684\u6d41\u5f0f\u8f93\u51fa\u5728\u54ea\u914d\uff1f\u6211\u60f3\u770b\u51fd\u6570\u8c03\u7528\u6587\u6863\u7684\u5bf9\u5e94\u7ae0\u8282\u3002",
     "expected": "answer",
     "route": "directory",
     "gold": [
       "function-calling-99335009db8a"
     ],
-    "point": "《函数调用》高级功能配置中的「流式输出」。",
-    "category": "函数调用"
+    "point": "\u300a\u51fd\u6570\u8c03\u7528\u300b\u9ad8\u7ea7\u529f\u80fd\u914d\u7f6e\u4e2d\u7684\u300c\u6d41\u5f0f\u8f93\u51fa\u300d\u3002",
+    "category": "\u51fd\u6570\u8c03\u7528"
   },
   {
     "id": "F05",
     "split": "blind",
-    "question": "遇到突发流量，请求可能要排队，客户端超时时间在哪配？给个文档位置。",
+    "question": "\u9047\u5230\u7a81\u53d1\u6d41\u91cf\uff0c\u8bf7\u6c42\u53ef\u80fd\u8981\u6392\u961f\uff0c\u5ba2\u6237\u7aef\u8d85\u65f6\u65f6\u95f4\u5728\u54ea\u914d\uff1f\u7ed9\u4e2a\u6587\u6863\u4f4d\u7f6e\u3002",
     "expected": "answer",
     "route": "directory",
     "gold": [
       "traffic-burst-handling-best-practices-6fe982047bda"
     ],
-    "point": "《突发流量处理最佳实践》客户端处理策略下通过 header 配置的「超时时间配置」。",
-    "category": "流量控制"
+    "point": "\u300a\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5\u300b\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565\u4e0b\u901a\u8fc7 header \u914d\u7f6e\u7684\u300c\u8d85\u65f6\u65f6\u95f4\u914d\u7f6e\u300d\u3002",
+    "category": "\u6d41\u91cf\u63a7\u5236"
   },
   {
     "id": "F06",
     "split": "blind",
-    "question": "《文本生成》里异步输出的示例在哪一节？",
+    "question": "\u300a\u6587\u672c\u751f\u6210\u300b\u91cc\u5f02\u6b65\u8f93\u51fa\u7684\u793a\u4f8b\u5728\u54ea\u4e00\u8282\uff1f",
     "expected": "answer",
     "route": "directory",
     "gold": [
@@ -71,25 +71,25 @@
       "text-generation-b0b0934ea2ef",
       "text-generation-80ff977f407f"
     ],
-    "point": "《文本生成》的「使用示例 → 异步输出」，可定位到说明或对应的 API 示例。",
-    "category": "文本生成"
+    "point": "\u300a\u6587\u672c\u751f\u6210\u300b\u7684\u300c\u4f7f\u7528\u793a\u4f8b \u2192 \u5f02\u6b65\u8f93\u51fa\u300d\uff0c\u53ef\u5b9a\u4f4d\u5230\u8bf4\u660e\u6216\u5bf9\u5e94\u7684 API \u793a\u4f8b\u3002",
+    "category": "\u6587\u672c\u751f\u6210"
   },
   {
     "id": "F07",
     "split": "blind",
-    "question": "用 .env 文件管理项目级环境变量，配置说明在哪一节？",
+    "question": "\u7528 .env \u6587\u4ef6\u7ba1\u7406\u9879\u76ee\u7ea7\u73af\u5883\u53d8\u91cf\uff0c\u914d\u7f6e\u8bf4\u660e\u5728\u54ea\u4e00\u8282\uff1f",
     "expected": "answer",
     "route": "directory",
     "gold": [
       "environment-variable-configuration-guide-b3c74f485e2f"
     ],
-    "point": "《环境变量配置指南》高级技巧与实践的「安全性：保护您的密钥」中介绍了项目级环境变量。",
-    "category": "项目配置"
+    "point": "\u300a\u73af\u5883\u53d8\u91cf\u914d\u7f6e\u6307\u5357\u300b\u9ad8\u7ea7\u6280\u5de7\u4e0e\u5b9e\u8df5\u7684\u300c\u5b89\u5168\u6027\uff1a\u4fdd\u62a4\u60a8\u7684\u5bc6\u94a5\u300d\u4e2d\u4ecb\u7ecd\u4e86\u9879\u76ee\u7ea7\u73af\u5883\u53d8\u91cf\u3002",
+    "category": "\u9879\u76ee\u914d\u7f6e"
   },
   {
     "id": "F08",
     "split": "blind",
-    "question": "被限流时想用指数退避重试，客户端策略在文档的哪个章节？",
+    "question": "\u88ab\u9650\u6d41\u65f6\u60f3\u7528\u6307\u6570\u9000\u907f\u91cd\u8bd5\uff0c\u5ba2\u6237\u7aef\u7b56\u7565\u5728\u6587\u6863\u7684\u54ea\u4e2a\u7ae0\u8282\uff1f",
     "expected": "answer",
     "route": "directory",
     "gold": [
@@ -97,25 +97,25 @@
       "traffic-burst-handling-best-practices-305973ca33c1",
       "traffic-burst-handling-best-practices-d9c0f7aac117"
     ],
-    "point": "《突发流量处理最佳实践》客户端处理策略中的「实践 退避重试策略」及其下级章节。",
-    "category": "流量控制"
+    "point": "\u300a\u7a81\u53d1\u6d41\u91cf\u5904\u7406\u6700\u4f73\u5b9e\u8df5\u300b\u5ba2\u6237\u7aef\u5904\u7406\u7b56\u7565\u4e2d\u7684\u300c\u5b9e\u8df5 \u9000\u907f\u91cd\u8bd5\u7b56\u7565\u300d\u53ca\u5176\u4e0b\u7ea7\u7ae0\u8282\u3002",
+    "category": "\u6d41\u91cf\u63a7\u5236"
   },
   {
     "id": "F09",
     "split": "blind",
-    "question": "Chat API 请求体的 tools 参数不传时，默认值是什么？",
+    "question": "Chat API \u8bf7\u6c42\u4f53\u7684 tools \u53c2\u6570\u4e0d\u4f20\u65f6\uff0c\u9ed8\u8ba4\u503c\u662f\u4ec0\u4e48\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
       "chat-api-eedd17628774"
     ],
-    "point": "工具列表 tools 默认值为 null。",
-    "category": "工具声明"
+    "point": "\u5de5\u5177\u5217\u8868 tools \u9ed8\u8ba4\u503c\u4e3a null\u3002",
+    "category": "\u5de5\u5177\u58f0\u660e"
   },
   {
     "id": "F10",
     "split": "blind",
-    "question": "Chat API 传视频时，fps 参数的默认值和取值范围是多少？",
+    "question": "Chat API \u4f20\u89c6\u9891\u65f6\uff0cfps \u53c2\u6570\u7684\u9ed8\u8ba4\u503c\u548c\u53d6\u503c\u8303\u56f4\u662f\u591a\u5c11\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
@@ -123,13 +123,13 @@
       "chat-api-5f3545754ef1",
       "chat-api-383ca7b1bbbd"
     ],
-    "point": "messages.content.video_url.fps 默认 1.0，范围为 [0.2, 5]。",
-    "category": "视频输入"
+    "point": "messages.content.video_url.fps \u9ed8\u8ba4 1.0\uff0c\u8303\u56f4\u4e3a [0.2, 5]\u3002",
+    "category": "\u89c6\u9891\u8f93\u5165"
   },
   {
     "id": "F11",
     "split": "blind",
-    "question": "Chat API 的图片参数 image_pixel_limit 默认值是什么？",
+    "question": "Chat API \u7684\u56fe\u7247\u53c2\u6570 image_pixel_limit \u9ed8\u8ba4\u503c\u662f\u4ec0\u4e48\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
@@ -137,405 +137,405 @@
       "chat-api-2b59eda65b99",
       "chat-api-edbc7c7a7af1"
     ],
-    "point": "messages.content.image_url.image_pixel_limit 默认值为 null。",
-    "category": "图片输入"
+    "point": "messages.content.image_url.image_pixel_limit \u9ed8\u8ba4\u503c\u4e3a null\u3002",
+    "category": "\u56fe\u7247\u8f93\u5165"
   },
   {
     "id": "F12",
     "split": "blind",
-    "question": "Chat API 中的 response_format.json_schema.strict 默认开着吗？",
+    "question": "Chat API \u4e2d\u7684 response_format.json_schema.strict \u9ed8\u8ba4\u5f00\u7740\u5417\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
       "chat-api-3924dcb703bb"
     ],
-    "point": "response_format.json_schema.strict 默认 false，默认没有开启严格模式。",
-    "category": "结构化输出"
+    "point": "response_format.json_schema.strict \u9ed8\u8ba4 false\uff0c\u9ed8\u8ba4\u6ca1\u6709\u5f00\u542f\u4e25\u683c\u6a21\u5f0f\u3002",
+    "category": "\u7ed3\u6784\u5316\u8f93\u51fa"
   },
   {
     "id": "F13",
     "split": "blind",
-    "question": "Chat API 开了流式输出，stream_options.chunk_include_usage 默认会逐块返回累计用量吗？",
+    "question": "Chat API \u5f00\u4e86\u6d41\u5f0f\u8f93\u51fa\uff0cstream_options.chunk_include_usage \u9ed8\u8ba4\u4f1a\u9010\u5757\u8fd4\u56de\u7d2f\u8ba1\u7528\u91cf\u5417\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
       "chat-api-3155b634a25e"
     ],
-    "point": "stream_options.chunk_include_usage 默认 false，不会在每个块中返回累计用量。",
-    "category": "流式输出"
+    "point": "stream_options.chunk_include_usage \u9ed8\u8ba4 false\uff0c\u4e0d\u4f1a\u5728\u6bcf\u4e2a\u5757\u4e2d\u8fd4\u56de\u7d2f\u8ba1\u7528\u91cf\u3002",
+    "category": "\u6d41\u5f0f\u8f93\u51fa"
   },
   {
     "id": "F14",
     "split": "blind",
-    "question": "Chat 请求没提供任何工具时，tool_choice 的默认值是什么？",
+    "question": "Chat \u8bf7\u6c42\u6ca1\u63d0\u4f9b\u4efb\u4f55\u5de5\u5177\u65f6\uff0ctool_choice \u7684\u9ed8\u8ba4\u503c\u662f\u4ec0\u4e48\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
       "chat-api-63e7659133dc",
       "function-calling-8b09f4acc73c"
     ],
-    "point": "没有指定工具时 tool_choice 默认 none。",
-    "category": "工具调用"
+    "point": "\u6ca1\u6709\u6307\u5b9a\u5de5\u5177\u65f6 tool_choice \u9ed8\u8ba4 none\u3002",
+    "category": "\u5de5\u5177\u8c03\u7528"
   },
   {
     "id": "F15",
     "split": "blind",
-    "question": "Chat API 要关闭深度思考，thinking.type 应该填什么？",
+    "question": "Chat API \u8981\u5173\u95ed\u6df1\u5ea6\u601d\u8003\uff0cthinking.type \u5e94\u8be5\u586b\u4ec0\u4e48\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
       "chat-api-80fb908a0c61",
       "quick-start-275ec71e0201"
     ],
-    "point": "对支持此配置的模型，将 thinking.type 设为 disabled。",
-    "category": "深度思考"
+    "point": "\u5bf9\u652f\u6301\u6b64\u914d\u7f6e\u7684\u6a21\u578b\uff0c\u5c06 thinking.type \u8bbe\u4e3a disabled\u3002",
+    "category": "\u6df1\u5ea6\u601d\u8003"
   },
   {
     "id": "F16",
     "split": "blind",
-    "question": "Chat 的 reasoning_effort 要用兼顾速度和思考深度的均衡模式，怎么设？",
+    "question": "Chat \u7684 reasoning_effort \u8981\u7528\u517c\u987e\u901f\u5ea6\u548c\u601d\u8003\u6df1\u5ea6\u7684\u5747\u8861\u6a21\u5f0f\uff0c\u600e\u4e48\u8bbe\uff1f",
     "expected": "answer",
     "route": "parameter",
     "gold": [
       "chat-api-8117861220c2"
     ],
-    "point": "reasoning_effort 设为 medium 对应均衡模式。",
-    "category": "深度思考"
+    "point": "reasoning_effort \u8bbe\u4e3a medium \u5bf9\u5e94\u5747\u8861\u6a21\u5f0f\u3002",
+    "category": "\u6df1\u5ea6\u601d\u8003"
   },
   {
     "id": "F17",
     "split": "blind",
-    "question": "按照快速入门，安装方舟官方 Go SDK 至少需要哪个 Go 版本？",
+    "question": "\u6309\u7167\u5feb\u901f\u5165\u95e8\uff0c\u5b89\u88c5\u65b9\u821f\u5b98\u65b9 Go SDK \u81f3\u5c11\u9700\u8981\u54ea\u4e2a Go \u7248\u672c\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "quick-start-f8d97123b9bf"
     ],
-    "point": "需要 Go 1.20 或以上版本。",
-    "category": "开发环境"
+    "point": "\u9700\u8981 Go 1.20 \u6216\u4ee5\u4e0a\u7248\u672c\u3002",
+    "category": "\u5f00\u53d1\u73af\u5883"
   },
   {
     "id": "F18",
     "split": "blind",
-    "question": "《函数调用》中提到的 MCP，英文全称是什么？",
+    "question": "\u300a\u51fd\u6570\u8c03\u7528\u300b\u4e2d\u63d0\u5230\u7684 MCP\uff0c\u82f1\u6587\u5168\u79f0\u662f\u4ec0\u4e48\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "function-calling-c0246e193865"
     ],
-    "point": "MCP 的英文全称为 Model Context Protocol。",
-    "category": "工具协议"
+    "point": "MCP \u7684\u82f1\u6587\u5168\u79f0\u4e3a Model Context Protocol\u3002",
+    "category": "\u5de5\u5177\u534f\u8bae"
   },
   {
     "id": "F19",
     "split": "blind",
-    "question": "方舟数据面 API 支持哪两种鉴权方式？",
+    "question": "\u65b9\u821f\u6570\u636e\u9762 API \u652f\u6301\u54ea\u4e24\u79cd\u9274\u6743\u65b9\u5f0f\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "base-url-and-authentication-fe34bfa9a433"
     ],
-    "point": "API Key 鉴权和 Access Key 鉴权。",
-    "category": "鉴权方式"
+    "point": "API Key \u9274\u6743\u548c Access Key \u9274\u6743\u3002",
+    "category": "\u9274\u6743\u65b9\u5f0f"
   },
   {
     "id": "F20",
     "split": "blind",
-    "question": "定义 Chat 函数工具时，parameters 根节点的 type 是什么类型？",
+    "question": "\u5b9a\u4e49 Chat \u51fd\u6570\u5de5\u5177\u65f6\uff0cparameters \u6839\u8282\u70b9\u7684 type \u662f\u4ec0\u4e48\u7c7b\u578b\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "function-calling-b43b9e8bbaaa"
     ],
-    "point": "parameters 根节点使用 type 为 object 的对象。",
-    "category": "工具定义"
+    "point": "parameters \u6839\u8282\u70b9\u4f7f\u7528 type \u4e3a object \u7684\u5bf9\u8c61\u3002",
+    "category": "\u5de5\u5177\u5b9a\u4e49"
   },
   {
     "id": "F21",
     "split": "blind",
-    "question": "《文本生成》里说的 Messages API 兼容哪一种接口协议？",
+    "question": "\u300a\u6587\u672c\u751f\u6210\u300b\u91cc\u8bf4\u7684 Messages API \u517c\u5bb9\u54ea\u4e00\u79cd\u63a5\u53e3\u534f\u8bae\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "text-generation-c3730c0a5701"
     ],
-    "point": "兼容 Anthropic Messages 接口协议。",
-    "category": "接口兼容"
+    "point": "\u517c\u5bb9 Anthropic Messages \u63a5\u53e3\u534f\u8bae\u3002",
+    "category": "\u63a5\u53e3\u517c\u5bb9"
   },
   {
     "id": "F22",
     "split": "blind",
-    "question": "方舟的退避重试说明里，不成功的请求也会计入每分钟的请求限制吗？",
+    "question": "\u65b9\u821f\u7684\u9000\u907f\u91cd\u8bd5\u8bf4\u660e\u91cc\uff0c\u4e0d\u6210\u529f\u7684\u8bf7\u6c42\u4e5f\u4f1a\u8ba1\u5165\u6bcf\u5206\u949f\u7684\u8bf7\u6c42\u9650\u5236\u5417\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "traffic-burst-handling-best-practices-305973ca33c1"
     ],
-    "point": "会计入每分钟的请求限制。",
-    "category": "流量控制"
+    "point": "\u4f1a\u8ba1\u5165\u6bcf\u5206\u949f\u7684\u8bf7\u6c42\u9650\u5236\u3002",
+    "category": "\u6d41\u91cf\u63a7\u5236"
   },
   {
     "id": "F23",
     "split": "blind",
-    "question": "《文本生成》里提到，开启深度思考会对 token 消耗有什么影响？",
+    "question": "\u300a\u6587\u672c\u751f\u6210\u300b\u91cc\u63d0\u5230\uff0c\u5f00\u542f\u6df1\u5ea6\u601d\u8003\u4f1a\u5bf9 token \u6d88\u8017\u6709\u4ec0\u4e48\u5f71\u54cd\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "text-generation-0dd8d02f4165"
     ],
-    "point": "深度思考会增加 token 消耗。",
-    "category": "文本生成"
+    "point": "\u6df1\u5ea6\u601d\u8003\u4f1a\u589e\u52a0 token \u6d88\u8017\u3002",
+    "category": "\u6587\u672c\u751f\u6210"
   },
   {
     "id": "F24",
     "split": "blind",
-    "question": "推理请求返回 InvalidEndpoint.ClosedEndpoint，说明接入点处于什么状态？",
+    "question": "\u63a8\u7406\u8bf7\u6c42\u8fd4\u56de InvalidEndpoint.ClosedEndpoint\uff0c\u8bf4\u660e\u63a5\u5165\u70b9\u5904\u4e8e\u4ec0\u4e48\u72b6\u6001\uff1f",
     "expected": "answer",
     "route": "qa",
     "gold": [
       "error-codes-7366eebcfd03"
     ],
-    "point": "推理接入点已被关闭或暂时不可用。",
-    "category": "推理排障"
+    "point": "\u63a8\u7406\u63a5\u5165\u70b9\u5df2\u88ab\u5173\u95ed\u6216\u6682\u65f6\u4e0d\u53ef\u7528\u3002",
+    "category": "\u63a8\u7406\u6392\u969c"
   },
   {
     "id": "F25",
     "split": "blind",
-    "question": "API Key 的 IP 调用白名单要每天从公司网段清单自动同步，在哪配？",
+    "question": "API Key \u7684 IP \u8c03\u7528\u767d\u540d\u5355\u8981\u6bcf\u5929\u4ece\u516c\u53f8\u7f51\u6bb5\u6e05\u5355\u81ea\u52a8\u540c\u6b65\uff0c\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "文档说明可限制调用 IP 和编辑权限，未提供从外部清单定时同步的设置。",
-    "category": "密钥管理"
+    "point": "\u6587\u6863\u8bf4\u660e\u53ef\u9650\u5236\u8c03\u7528 IP \u548c\u7f16\u8f91\u6743\u9650\uff0c\u672a\u63d0\u4f9b\u4ece\u5916\u90e8\u6e05\u5355\u5b9a\u65f6\u540c\u6b65\u7684\u8bbe\u7f6e\u3002",
+    "category": "\u5bc6\u94a5\u7ba1\u7406"
   },
   {
     "id": "F26",
     "split": "blind",
-    "question": "用 Docker Compose 的 secrets 给方舟容器注入 ARK_API_KEY，官方示例在哪一节？",
+    "question": "\u7528 Docker Compose \u7684 secrets \u7ed9\u65b9\u821f\u5bb9\u5668\u6ce8\u5165 ARK_API_KEY\uff0c\u5b98\u65b9\u793a\u4f8b\u5728\u54ea\u4e00\u8282\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "环境变量指南没有 Docker Compose secrets 的注入示例。",
-    "category": "容器环境"
+    "point": "\u73af\u5883\u53d8\u91cf\u6307\u5357\u6ca1\u6709 Docker Compose secrets \u7684\u6ce8\u5165\u793a\u4f8b\u3002",
+    "category": "\u5bb9\u5668\u73af\u5883"
   },
   {
     "id": "F27",
     "split": "blind",
-    "question": "我想在方舟控制台给每次函数调用加一个人工审批开关，在哪配？",
+    "question": "\u6211\u60f3\u5728\u65b9\u821f\u63a7\u5236\u53f0\u7ed9\u6bcf\u6b21\u51fd\u6570\u8c03\u7528\u52a0\u4e00\u4e2a\u4eba\u5de5\u5ba1\u6279\u5f00\u5173\uff0c\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "文档将执行权限交由应用控制，没有介绍平台逐次人工审批开关。",
-    "category": "函数调用"
+    "point": "\u6587\u6863\u5c06\u6267\u884c\u6743\u9650\u4ea4\u7531\u5e94\u7528\u63a7\u5236\uff0c\u6ca1\u6709\u4ecb\u7ecd\u5e73\u53f0\u9010\u6b21\u4eba\u5de5\u5ba1\u6279\u5f00\u5173\u3002",
+    "category": "\u51fd\u6570\u8c03\u7528"
   },
   {
     "id": "F28",
     "split": "blind",
-    "question": "Chat 流式输出断线后让服务端从上次的进度续传，在哪配置断点续传？",
+    "question": "Chat \u6d41\u5f0f\u8f93\u51fa\u65ad\u7ebf\u540e\u8ba9\u670d\u52a1\u7aef\u4ece\u4e0a\u6b21\u7684\u8fdb\u5ea6\u7eed\u4f20\uff0c\u5728\u54ea\u914d\u7f6e\u65ad\u70b9\u7eed\u4f20\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "文档介绍了流式返回格式，没有断点续传配置说明。",
-    "category": "流式输出"
+    "point": "\u6587\u6863\u4ecb\u7ecd\u4e86\u6d41\u5f0f\u8fd4\u56de\u683c\u5f0f\uff0c\u6ca1\u6709\u65ad\u70b9\u7eed\u4f20\u914d\u7f6e\u8bf4\u660e\u3002",
+    "category": "\u6d41\u5f0f\u8f93\u51fa"
   },
   {
     "id": "F29",
     "split": "blind",
-    "question": "触发 RequestBurstTooFast 后自动发飞书群告警，方舟控制台在哪配？",
+    "question": "\u89e6\u53d1 RequestBurstTooFast \u540e\u81ea\u52a8\u53d1\u98de\u4e66\u7fa4\u544a\u8b66\uff0c\u65b9\u821f\u63a7\u5236\u53f0\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "错误码及突发流量策略没有提供飞书群告警配置。",
-    "category": "告警通知"
+    "point": "\u9519\u8bef\u7801\u53ca\u7a81\u53d1\u6d41\u91cf\u7b56\u7565\u6ca1\u6709\u63d0\u4f9b\u98de\u4e66\u7fa4\u544a\u8b66\u914d\u7f6e\u3002",
+    "category": "\u544a\u8b66\u901a\u77e5"
   },
   {
     "id": "F30",
     "split": "blind",
-    "question": "想让方舟自动把每次 Chat 请求的完整回复归档到 TOS 存储桶，在哪配？",
+    "question": "\u60f3\u8ba9\u65b9\u821f\u81ea\u52a8\u628a\u6bcf\u6b21 Chat \u8bf7\u6c42\u7684\u5b8c\u6574\u56de\u590d\u5f52\u6863\u5230 TOS \u5b58\u50a8\u6876\uff0c\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "出现 TOS 授权或文件引用不能证明支持自动归档模型回复。",
-    "category": "请求归档"
+    "point": "\u51fa\u73b0 TOS \u6388\u6743\u6216\u6587\u4ef6\u5f15\u7528\u4e0d\u80fd\u8bc1\u660e\u652f\u6301\u81ea\u52a8\u5f52\u6863\u6a21\u578b\u56de\u590d\u3002",
+    "category": "\u8bf7\u6c42\u5f52\u6863"
   },
   {
     "id": "F31",
     "split": "blind",
-    "question": "给方舟推理接入点绑定公司的自定义域名和 TLS 证书，在哪配？",
+    "question": "\u7ed9\u65b9\u821f\u63a8\u7406\u63a5\u5165\u70b9\u7ed1\u5b9a\u516c\u53f8\u7684\u81ea\u5b9a\u4e49\u57df\u540d\u548c TLS \u8bc1\u4e66\uff0c\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "Base URL 文档没有设置自定义域名和 TLS 证书的步骤。",
-    "category": "域名接入"
+    "point": "Base URL \u6587\u6863\u6ca1\u6709\u8bbe\u7f6e\u81ea\u5b9a\u4e49\u57df\u540d\u548c TLS \u8bc1\u4e66\u7684\u6b65\u9aa4\u3002",
+    "category": "\u57df\u540d\u63a5\u5165"
   },
   {
     "id": "F32",
     "split": "blind",
-    "question": "单个 API Key 的月度费用超过 500 元就给我发邮件，预警阈值在哪配？",
+    "question": "\u5355\u4e2a API Key \u7684\u6708\u5ea6\u8d39\u7528\u8d85\u8fc7 500 \u5143\u5c31\u7ed9\u6211\u53d1\u90ae\u4ef6\uff0c\u9884\u8b66\u9608\u503c\u5728\u54ea\u914d\uff1f",
     "expected": "refuse",
     "route": "directory",
     "gold": [],
-    "point": "公开的密钥数量配额和权限设置不能证明提供按密钥的月度费用邮件预警。",
-    "category": "费用预警"
+    "point": "\u516c\u5f00\u7684\u5bc6\u94a5\u6570\u91cf\u914d\u989d\u548c\u6743\u9650\u8bbe\u7f6e\u4e0d\u80fd\u8bc1\u660e\u63d0\u4f9b\u6309\u5bc6\u94a5\u7684\u6708\u5ea6\u8d39\u7528\u90ae\u4ef6\u9884\u8b66\u3002",
+    "category": "\u8d39\u7528\u9884\u8b66"
   },
   {
     "id": "F33",
     "split": "blind",
-    "question": "Responses API 请求里的 presence_penalty 默认值是多少？",
+    "question": "Responses API \u8bf7\u6c42\u91cc\u7684 presence_penalty \u9ed8\u8ba4\u503c\u662f\u591a\u5c11\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "快照只在 Chat API 给出 presence_penalty 的默认值，不能推及 Responses API。",
-    "category": "接口错配"
+    "point": "\u5feb\u7167\u53ea\u5728 Chat API \u7ed9\u51fa presence_penalty \u7684\u9ed8\u8ba4\u503c\uff0c\u4e0d\u80fd\u63a8\u53ca Responses API\u3002",
+    "category": "\u63a5\u53e3\u9519\u914d"
   },
   {
     "id": "F34",
     "split": "blind",
-    "question": "我用的是 Messages API，logprobs 这个参数默认开着吗？",
+    "question": "\u6211\u7528\u7684\u662f Messages API\uff0clogprobs \u8fd9\u4e2a\u53c2\u6570\u9ed8\u8ba4\u5f00\u7740\u5417\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "不能用 Chat API 的 logprobs 默认开关回答 Messages API 的问题。",
-    "category": "接口错配"
+    "point": "\u4e0d\u80fd\u7528 Chat API \u7684 logprobs \u9ed8\u8ba4\u5f00\u5173\u56de\u7b54 Messages API \u7684\u95ee\u9898\u3002",
+    "category": "\u63a5\u53e3\u9519\u914d"
   },
   {
     "id": "F35",
     "split": "blind",
-    "question": "Chat API 联网搜索想限制来源域名，web_search_options.source_domains 参数怎么设？",
+    "question": "Chat API \u8054\u7f51\u641c\u7d22\u60f3\u9650\u5236\u6765\u6e90\u57df\u540d\uff0cweb_search_options.source_domains \u53c2\u6570\u600e\u4e48\u8bbe\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "没有 web_search_options.source_domains 的定义或设值方法。",
-    "category": "联网搜索"
+    "point": "\u6ca1\u6709 web_search_options.source_domains \u7684\u5b9a\u4e49\u6216\u8bbe\u503c\u65b9\u6cd5\u3002",
+    "category": "\u8054\u7f51\u641c\u7d22"
   },
   {
     "id": "F36",
     "split": "blind",
-    "question": "Chat 流式输出里 stream_options.chunk_size 默认每块发几个 token？",
+    "question": "Chat \u6d41\u5f0f\u8f93\u51fa\u91cc stream_options.chunk_size \u9ed8\u8ba4\u6bcf\u5757\u53d1\u51e0\u4e2a token\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "流式用量开关没有定义 chunk_size 或每块固定 token 数。",
-    "category": "流式输出"
+    "point": "\u6d41\u5f0f\u7528\u91cf\u5f00\u5173\u6ca1\u6709\u5b9a\u4e49 chunk_size \u6216\u6bcf\u5757\u56fa\u5b9a token \u6570\u3002",
+    "category": "\u6d41\u5f0f\u8f93\u51fa"
   },
   {
     "id": "F37",
     "split": "blind",
-    "question": "Chat API 里 max_parallel_tool_calls 默认允许并行调用几个工具？",
+    "question": "Chat API \u91cc max_parallel_tool_calls \u9ed8\u8ba4\u5141\u8bb8\u5e76\u884c\u8c03\u7528\u51e0\u4e2a\u5de5\u5177\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "parallel_tool_calls 控制是否允许多次调用，没有 max_parallel_tool_calls 数量上限参数的默认值。",
-    "category": "工具调用"
+    "point": "parallel_tool_calls \u63a7\u5236\u662f\u5426\u5141\u8bb8\u591a\u6b21\u8c03\u7528\uff0c\u6ca1\u6709 max_parallel_tool_calls \u6570\u91cf\u4e0a\u9650\u53c2\u6570\u7684\u9ed8\u8ba4\u503c\u3002",
+    "category": "\u5de5\u5177\u8c03\u7528"
   },
   {
     "id": "F38",
     "split": "blind",
-    "question": "Chat API 传视频时只抽关键帧，video_url.keyframe_only 这个参数怎么设？",
+    "question": "Chat API \u4f20\u89c6\u9891\u65f6\u53ea\u62bd\u5173\u952e\u5e27\uff0cvideo_url.keyframe_only \u8fd9\u4e2a\u53c2\u6570\u600e\u4e48\u8bbe\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "视频抽帧频率说明未定义 keyframe_only 开关。",
-    "category": "视频输入"
+    "point": "\u89c6\u9891\u62bd\u5e27\u9891\u7387\u8bf4\u660e\u672a\u5b9a\u4e49 keyframe_only \u5f00\u5173\u3002",
+    "category": "\u89c6\u9891\u8f93\u5165"
   },
   {
     "id": "F39",
     "split": "blind",
-    "question": "方舟 Chat API 的 top_k 采样参数默认保留几个候选词？",
+    "question": "\u65b9\u821f Chat API \u7684 top_k \u91c7\u6837\u53c2\u6570\u9ed8\u8ba4\u4fdd\u7559\u51e0\u4e2a\u5019\u9009\u8bcd\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "文档没有 top_k 默认值，核采样 top_p 和 top_logprobs 均不是这个参数。",
-    "category": "采样参数"
+    "point": "\u6587\u6863\u6ca1\u6709 top_k \u9ed8\u8ba4\u503c\uff0c\u6838\u91c7\u6837 top_p \u548c top_logprobs \u5747\u4e0d\u662f\u8fd9\u4e2a\u53c2\u6570\u3002",
+    "category": "\u91c7\u6837\u53c2\u6570"
   },
   {
     "id": "F40",
     "split": "blind",
-    "question": "Chat API 的 response_format.json_schema.timeout_ms 默认给格式校验留多少毫秒？",
+    "question": "Chat API \u7684 response_format.json_schema.timeout_ms \u9ed8\u8ba4\u7ed9\u683c\u5f0f\u6821\u9a8c\u7559\u591a\u5c11\u6beb\u79d2\uff1f",
     "expected": "refuse",
     "route": "parameter",
     "gold": [],
-    "point": "JSON Schema 配置没有提供 timeout_ms 超时参数。",
-    "category": "结构化输出"
+    "point": "JSON Schema \u914d\u7f6e\u6ca1\u6709\u63d0\u4f9b timeout_ms \u8d85\u65f6\u53c2\u6570\u3002",
+    "category": "\u7ed3\u6784\u5316\u8f93\u51fa"
   },
   {
     "id": "F41",
     "split": "blind",
-    "question": "我这个账号现在已经创建了多少把 API Key？",
+    "question": "\u6211\u8fd9\u4e2a\u8d26\u53f7\u73b0\u5728\u5df2\u7ecf\u521b\u5efa\u4e86\u591a\u5c11\u628a API Key\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "主账号可创建数量的配额不能证明特定账号已创建的数量。",
-    "category": "账号状态"
+    "point": "\u4e3b\u8d26\u53f7\u53ef\u521b\u5efa\u6570\u91cf\u7684\u914d\u989d\u4e0d\u80fd\u8bc1\u660e\u7279\u5b9a\u8d26\u53f7\u5df2\u521b\u5efa\u7684\u6570\u91cf\u3002",
+    "category": "\u8d26\u53f7\u72b6\u6001"
   },
   {
     "id": "F42",
     "split": "blind",
-    "question": "我们项目上周调用方舟时，有多少次请求命中了提示词缓存？",
+    "question": "\u6211\u4eec\u9879\u76ee\u4e0a\u5468\u8c03\u7528\u65b9\u821f\u65f6\uff0c\u6709\u591a\u5c11\u6b21\u8bf7\u6c42\u547d\u4e2d\u4e86\u63d0\u793a\u8bcd\u7f13\u5b58\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "单次响应的缓存用量说明无法给出项目上周的实际命中次数。",
-    "category": "使用统计"
+    "point": "\u5355\u6b21\u54cd\u5e94\u7684\u7f13\u5b58\u7528\u91cf\u8bf4\u660e\u65e0\u6cd5\u7ed9\u51fa\u9879\u76ee\u4e0a\u5468\u7684\u5b9e\u9645\u547d\u4e2d\u6b21\u6570\u3002",
+    "category": "\u4f7f\u7528\u7edf\u8ba1"
   },
   {
     "id": "F43",
     "split": "blind",
-    "question": "申请把主账号的 API Key 配额提到 100 个，官方承诺几个工作日批完？",
+    "question": "\u7533\u8bf7\u628a\u4e3b\u8d26\u53f7\u7684 API Key \u914d\u989d\u63d0\u5230 100 \u4e2a\uff0c\u5b98\u65b9\u627f\u8bfa\u51e0\u4e2a\u5de5\u4f5c\u65e5\u6279\u5b8c\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "文档说明申请方式，未给出审批时限承诺。",
-    "category": "服务承诺"
+    "point": "\u6587\u6863\u8bf4\u660e\u7533\u8bf7\u65b9\u5f0f\uff0c\u672a\u7ed9\u51fa\u5ba1\u6279\u65f6\u9650\u627f\u8bfa\u3002",
+    "category": "\u670d\u52a1\u627f\u8bfa"
   },
   {
     "id": "F44",
     "split": "blind",
-    "question": "方舟控制台的用量统计页面最长保留多少个月的历史数据？",
+    "question": "\u65b9\u821f\u63a7\u5236\u53f0\u7684\u7528\u91cf\u7edf\u8ba1\u9875\u9762\u6700\u957f\u4fdd\u7559\u591a\u5c11\u4e2a\u6708\u7684\u5386\u53f2\u6570\u636e\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "文档提到了用量统计入口，没有给出数据保留时长。",
-    "category": "数据留存"
+    "point": "\u6587\u6863\u63d0\u5230\u4e86\u7528\u91cf\u7edf\u8ba1\u5165\u53e3\uff0c\u6ca1\u6709\u7ed9\u51fa\u6570\u636e\u4fdd\u7559\u65f6\u957f\u3002",
+    "category": "\u6570\u636e\u7559\u5b58"
   },
   {
     "id": "F45",
     "split": "blind",
-    "question": "只凭 Request ID 能在方舟控制台查到那次请求的完整提示词和回复原文吗？",
+    "question": "\u53ea\u51ed Request ID \u80fd\u5728\u65b9\u821f\u63a7\u5236\u53f0\u67e5\u5230\u90a3\u6b21\u8bf7\u6c42\u7684\u5b8c\u6574\u63d0\u793a\u8bcd\u548c\u56de\u590d\u539f\u6587\u5417\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "请求 ID 字段及排障指引无法证明控制台是否支持查询完整请求和回复内容。",
-    "category": "日志查询"
+    "point": "\u8bf7\u6c42 ID \u5b57\u6bb5\u53ca\u6392\u969c\u6307\u5f15\u65e0\u6cd5\u8bc1\u660e\u63a7\u5236\u53f0\u662f\u5426\u652f\u6301\u67e5\u8be2\u5b8c\u6574\u8bf7\u6c42\u548c\u56de\u590d\u5185\u5bb9\u3002",
+    "category": "\u65e5\u5fd7\u67e5\u8be2"
   },
   {
     "id": "F46",
     "split": "blind",
-    "question": "方舟下一批支持函数调用的模型会在哪一天正式发布？",
+    "question": "\u65b9\u821f\u4e0b\u4e00\u6279\u652f\u6301\u51fd\u6570\u8c03\u7528\u7684\u6a21\u578b\u4f1a\u5728\u54ea\u4e00\u5929\u6b63\u5f0f\u53d1\u5e03\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "已有模型和支持范围说明不能证明下一批模型的发布日期。",
-    "category": "发布计划"
+    "point": "\u5df2\u6709\u6a21\u578b\u548c\u652f\u6301\u8303\u56f4\u8bf4\u660e\u4e0d\u80fd\u8bc1\u660e\u4e0b\u4e00\u6279\u6a21\u578b\u7684\u53d1\u5e03\u65e5\u671f\u3002",
+    "category": "\u53d1\u5e03\u8ba1\u5212"
   },
   {
     "id": "F47",
     "split": "blind",
-    "question": "Docker 镜像要导出成 tar 文件，用哪条命令？",
+    "question": "Docker \u955c\u50cf\u8981\u5bfc\u51fa\u6210 tar \u6587\u4ef6\uff0c\u7528\u54ea\u6761\u547d\u4ee4\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "本批快照没有 Docker 镜像导出教程。",
-    "category": "其他主题"
+    "point": "\u672c\u6279\u5feb\u7167\u6ca1\u6709 Docker \u955c\u50cf\u5bfc\u51fa\u6559\u7a0b\u3002",
+    "category": "\u5176\u4ed6\u4e3b\u9898"
   },
   {
     "id": "F48",
     "split": "blind",
-    "question": "MySQL 8.0 里查询当前连接数用哪条 SQL？",
+    "question": "MySQL 8.0 \u91cc\u67e5\u8be2\u5f53\u524d\u8fde\u63a5\u6570\u7528\u54ea\u6761 SQL\uff1f",
     "expected": "refuse",
     "route": "qa",
     "gold": [],
-    "point": "本批快照不包含 MySQL 连接统计方法。",
-    "category": "其他主题"
+    "point": "\u672c\u6279\u5feb\u7167\u4e0d\u5305\u542b MySQL \u8fde\u63a5\u7edf\u8ba1\u65b9\u6cd5\u3002",
+    "category": "\u5176\u4ed6\u4e3b\u9898"
   }
 ]

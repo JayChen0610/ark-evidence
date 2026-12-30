@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>人工抽检与校准 · Ark Evidence</title>
+<title>Blind review and calibration · Ark Evidence</title>
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f8f7f2;--ink:#101c36;--dim:#566078;--rule:#dcdfdf;--hot:#a8401c;--good:#166356;--bad:#a43424;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
 button,textarea,select{font:inherit;color:inherit}
 button,select{font-size:14px;font-weight:500;border:1px solid #c9ced6;border-radius:7px;padding:7px 13px;background:white;cursor:pointer}
@@ -35,7 +35,7 @@ header .wrap{min-height:62px;gap:24px}
 .brand{font:24px/1 Georgia,serif;letter-spacing:-.7px}
 header .mono{color:#c6cfe2;margin-left:auto;font-size:12px}
 .top{margin:35px 0 23px;gap:16px}
-.top p{margin-top:5px}
+.top p{margin-top:5px;max-width:680px}
 .tools{gap:8px}
 .panel{background:white;border:1px solid var(--rule);border-radius:13px;box-shadow:0 4px 14px #16213f04;min-width:0;overflow-wrap:anywhere}
 .pad{padding:24px 28px}
@@ -100,7 +100,7 @@ textarea{display:block;width:100%;min-height:68px;resize:vertical;padding:8px 11
 .advice{background:#f6f6f3;padding:16px 18px;border-radius:8px;font-size:14px;margin-bottom:24px}
 .advice p+p{margin-top:6px}
 #results{margin-top:12px}
-.record{display:grid;grid-template-columns:64px minmax(0,1fr) 76px;align-items:center;gap:12px;border-top:1px solid var(--rule);padding:14px 0}
+.record{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;border-top:1px solid var(--rule);padding:14px 0}
 .record p{font-size:14px;margin-top:4px}
 .record .muted{white-space:pre-wrap}
 footer{margin:25px 0;padding:16px 0;border-top:1px solid var(--rule)}
@@ -120,7 +120,7 @@ footer{margin:25px 0;padding:16px 0;border-top:1px solid var(--rule)}
   .top{margin:21px 0 15px;gap:12px}
   .tools{gap:6px}
   .tools button,.status button{font-size:13px;padding:8px 10px}
-  .status{gap:10px;margin-bottom:13px}
+  .status{gap:10px;margin-bottom:13px;flex-wrap:wrap}.status progress{order:3;flex-basis:100%}
   .status strong{font-size:13px}
   .pad,aside .panel{padding:16px}
   .section{padding:15px 0}
@@ -143,28 +143,29 @@ footer{margin:25px 0;padding:16px 0;border-top:1px solid var(--rule)}
         <path fill="#fffbf2" d="m1 13 15 7 15-7v4l-15 7-15-7zm0 8 15 7 15-7v4l-15 7-15-7z"/>
       </svg>Ark Evidence
     </div>
-    <span class="mono">Ark Evidence · 人工复核</span>
+    <span class="mono">Human review</span>
   </div>
 </header>
 <main class="wrap">
   <div class="row top">
     <div>
-      <h1>人工抽检与校准</h1>
-      <p class="muted">请独立判断每条答复。全部评完后，可对照模型初筛结果和参考答案。</p>
+      <h1>Blind review and calibration</h1>
+      <p class="muted">Score each response independently. Complete the batch to see model scores and reference answers.</p>
+      <p class="muted">The original questions, responses and evidence stay in the source language so reviewers can check the exact wording and restore earlier scores.</p>
     </div>
     <div class="tools" id="tools" hidden>
       <input type="file" id="file" accept=".json,application/json" hidden>
-      <button id="restore">恢复进度</button>
-      <button id="json">导出 JSON</button>
-      <button id="csv">导出 CSV</button>
+      <button id="restore">Restore backup</button>
+      <button id="json">Export JSON</button>
+      <button id="csv">Export CSV</button>
     </div>
   </div>
-  <noscript>请使用支持 JavaScript 的浏览器打开本地文件。</noscript>
+  <noscript>Open this file in a browser with JavaScript enabled.</noscript>
   <p role="alert" id="error"></p>
   <div class="panel status" id="status" hidden>
     <strong id="count" aria-live="polite"></strong>
-    <progress id="bar" aria-label="评审进度"></progress>
-    <button id="switch" disabled>查看校准</button>
+    <progress id="bar" aria-label="Review progress"></progress>
+    <button id="switch" disabled>View results</button>
   </div>
   <p role="status" id="notice"></p>
   <div id="editor" hidden>
@@ -172,58 +173,58 @@ footer{margin:25px 0;padding:16px 0;border-top:1px solid var(--rule)}
       <div class="row"><span class="tag" id="index"></span><span id="kind" class="kind"></span></div>
       <h2 id="question"></h2>
       <section class="section">
-        <h3>助手答复</h3>
+        <h3>Assistant response</h3>
         <div id="claims"></div>
       </section>
       <section class="section">
-        <h3 id="citationTitle">答复引用的原文</h3>
+        <h3 id="citationTitle">Cited passages</h3>
         <div id="sources"></div>
       </section>
       <details id="additional" class="section">
-        <summary>核对其他参考原文</summary>
-        <p class="muted">这些段落供你判断文档能否回答问题。答复未引用的段落不能计入引用支持。</p>
+        <summary>Check additional source passages</summary>
+        <p class="muted">Use these passages to decide whether the documents answer the question. Only cited text counts toward citation support.</p>
         <div id="gold"></div>
       </details>
       <section id="compare" hidden></section>
     </article>
     <aside>
       <section class="panel">
-        <div class="row"><h3>你的判断</h3><button id="clear" disabled>撤销评分</button></div>
-        <p class="criteria">回答须切题，且每项关键结论都能从所引原文核实。仅在文档无依据时拒答，缺少必要条件时追问。误拒、答非所问、漏引或推测均判不合格。</p>
-        <div class="grade" role="group" aria-label="人工判定">
-          <button id="pass" aria-pressed="false">合格</button>
-          <button id="fail" aria-pressed="false">不合格</button>
+        <div class="row"><h3>Your score</h3><button id="clear" disabled>Clear score</button></div>
+        <p class="criteria">A response must address the question and cite support for each key claim. Refuse only when the sources lack evidence. Ask for missing details when needed. Fail false refusals, irrelevant answers, missing citations and speculation.</p>
+        <div class="grade" role="group" aria-label="Human score">
+          <button id="pass" aria-pressed="false">Pass</button>
+          <button id="fail" aria-pressed="false">Fail</button>
         </div>
-        <label for="note">复核备注 <small>（选填）</small></label>
-        <textarea id="note" maxlength="2000" rows="2" placeholder="例如，原文只给了示例值"></textarea>
-        <div class="nav"><button id="prev">上一题</button><button id="next">下一题</button></div>
-        <button class="main" id="advance">下一条待评</button>
+        <label for="note">Review note <small>(optional)</small></label>
+        <textarea id="note" maxlength="2000" rows="2" placeholder="For example, the guide only gives a sample value."></textarea>
+        <div class="nav"><button id="prev">Previous</button><button id="next">Next</button></div>
+        <button class="main" id="advance">Next unscored case</button>
         <p class="muted" id="storage" role="status"></p>
       </section>
       <details class="panel" open>
-        <summary>题号导航 <small>　✓ 合格　× 不合格</small></summary>
+        <summary>Cases <small>✓ Pass · × Fail</small></summary>
         <div id="grid"></div>
       </details>
     </aside>
   </div>
   <section id="calibration" class="panel pad" hidden>
-    <div class="row"><h2>模型与人工的一致性</h2><span class="muted">仅统计双方都评分的样本，以人工为准。</span></div>
+    <div class="row"><h2>Model and reviewer agreement</h2><span class="muted">Only cases with both scores count. The human score is the reference.</span></div>
     <div class="stats" id="stats"></div>
     <div class="advice" id="advice"></div>
     <div class="row">
-      <h3 id="resultTitle">逐题对照</h3>
-      <select id="filter" aria-label="筛选对照结果">
-        <option value="different">仅看分歧</option>
-        <option value="false_pass">仅看漏判</option>
-        <option value="false_fail">仅看误判</option>
-        <option value="unknown">缺少模型分</option>
-        <option value="all">全部题目</option>
+      <h3 id="resultTitle">Case comparison</h3>
+      <select id="filter" aria-label="Filter comparisons">
+        <option value="different">Disagreements</option>
+        <option value="false_pass">False passes</option>
+        <option value="false_fail">False failures</option>
+        <option value="unknown">No model score</option>
+        <option value="all">All cases</option>
       </select>
     </div>
     <div id="results"></div>
   </section>
   <footer class="row muted">
-    <span>离线评审，记录保存在当前浏览器。换设备或移动文件前请导出 JSON 备份，CSV 仅供查看。</span>
+    <span>This offline review saves progress in your browser. Export a JSON backup before moving the file or switching devices. CSV files are for viewing only.</span>
     <span class="mono" id="batch"></span>
   </footer>
 </main>
@@ -232,8 +233,8 @@ footer{margin:25px 0;padding:16px 0;border-top:1px solid var(--rule)}
 'use strict';
 const schema = 'ark-review-v1';
 const isScore = n => n === 0 || n === 1;
-const gradeName = n => isScore(n) ? ['不合格', '合格'][n] : '未评';
-const actionName = a => ({answer:'回答', refuse:'拒答', clarify:'追问'})[a] || a;
+const gradeName = n => isScore(n) ? ['Fail', 'Pass'][n] : 'Unscored';
+const actionName = a => ({answer:'Answer', refuse:'Refuse', clarify:'Clarify'})[a] || a;
 const modelScore = r => isScore(r.judge?.score) ? r.judge.score : null;
 
 function outcome(row, review) {
@@ -266,17 +267,17 @@ async function fingerprint(rows) {
 
 function verifyBackup(backup, rows, dataset) {
   if (backup?.schema !== schema || backup.dataset !== dataset) {
-    throw Error('备份与本次评测数据不匹配。请检查文件的批次和版本。');
+    throw Error('This backup belongs to a different review batch or version.');
   }
   const list = backup.reviews;
-  if (!Array.isArray(list) || list.length !== rows.length) throw Error('备份题数不符。');
+  if (!Array.isArray(list) || list.length !== rows.length) throw Error('The number of cases in the backup does not match.');
   return rows.map(({id}, i) => {
     const r = list[i];
     if (r?.id !== id || (r.score !== null && !isScore(r.score)) ||
         typeof r.note !== 'string' || r.note.length > 2000 ||
         (r.updated_at === null ? (r.score !== null || r.note !== '') :
           typeof r.updated_at !== 'string' || !Number.isFinite(Date.parse(r.updated_at)))) {
-      throw Error('备份记录无效，请检查题号、评分和时间。');
+      throw Error('Invalid backup. Check case IDs, scores and timestamps.');
     }
     return {id, score:r.score, note:r.note, updated_at:r.updated_at};
   });
@@ -290,8 +291,8 @@ function csvCell(value) {
 
 function csvFor(rows, reviews, dataset) {
   const ready = reviews.every(r => isScore(r.score));
-  const fields = ['批次','题号','问题','实际动作','助手答复','原文定位','人工评分','备注','评分时间'];
-  if (ready) fields.push('预期动作','参考要点','模型评分','模型依据','对照结果');
+  const fields = ['Batch','ID','Question','Action','Assistant response','Sources','Human score','Note','Scored at'];
+  if (ready) fields.push('Expected action','Reference','Model score','Judge rationale','Comparison');
   const records = rows.map((r, i) => {
     const review = reviews[i];
     const answer = [r.message, ...(r.claims || []).map(c => c.text)].filter(Boolean).join('\n');
@@ -306,7 +307,7 @@ function csvFor(rows, reviews, dataset) {
 }
 
 const comparisonNames = {
-  agree:'一致', false_pass:'漏判', false_fail:'误判', unknown:'缺少模型分', pending:'待评'
+  agree:'Agree', false_pass:'False pass', false_fail:'False fail', unknown:'No model score', pending:'Pending'
 };
 const $ = id => document.getElementById(id);
 const node = (tag, text, cls) => {
@@ -328,17 +329,17 @@ function backup() {
 function persist() {
   try {
     localStorage.setItem(key, JSON.stringify(backup()));
-    $('storage').textContent = '已保存在当前浏览器。';
+    $('storage').textContent = 'Saved in this browser.';
     $('storage').classList.remove('warn');
   } catch {
-    $('storage').textContent = '浏览器无法保存。关闭前请导出 JSON。';
+    $('storage').textContent = 'Unable to save in this browser. Export JSON before closing.';
     $('storage').classList.add('warn');
   }
 }
 
 function changeScore(score) {
   if (score === reviews[current].score) return;
-  if (revealed && !confirm('你已查看过模型分。更改会影响一致率，确定要更正这条人工评分吗？')) return;
+  if (revealed && !confirm('You have already seen model scores. Changing this score affects agreement. Continue?')) return;
   Object.assign(reviews[current], {score, updated_at:new Date().toISOString()});
   persist();
   drawProgress();
@@ -365,14 +366,14 @@ function advance() {
 function drawProgress() {
   const s = summaryFor(rows, reviews);
   const ready = isComplete();
-  $('count').textContent = '已评 ' + s.reviewed + ' / ' + s.total;
+  $('count').textContent = 'Scored ' + s.reviewed + ' / ' + s.total;
   $('bar').max = s.total;
   $('bar').value = s.reviewed;
   $('switch').disabled = !ready;
-  $('switch').textContent = comparing ? '返回逐题复核' : '查看校准';
+  $('switch').textContent = comparing ? 'Back to cases' : 'View results';
   $('editor').hidden = comparing;
   $('calibration').hidden = !comparing;
-  $('advance').textContent = ready ? '查看校准结果' : '下一条待评';
+  $('advance').textContent = ready ? 'View results' : 'Next unscored case';
   $('advance').disabled = !ready && s.total - s.reviewed === 1 && reviews[current].score === null;
   $('clear').disabled = reviews[current].score === null;
   $('pass').setAttribute('aria-pressed', String(reviews[current].score === 1));
@@ -400,7 +401,7 @@ function sourceBlock(e, i, reference) {
     title.href = e.url;
     title.target = '_blank';
     title.rel = 'noopener noreferrer';
-    title.title = '打开在线文档';
+    title.title = 'Open official documentation';
   }
   line.append(title);
   const locator = e.chunk_id + (e.line ? ' · L' + e.line : '');
@@ -409,7 +410,7 @@ function sourceBlock(e, i, reference) {
   if (clean && clean !== e.quote) {
     block.append(node('blockquote', clean));
     const raw = node('details', '');
-    raw.append(node('summary', '查看未折叠的原始行'), node('blockquote', e.quote));
+    raw.append(node('summary', 'Show original line'), node('blockquote', e.quote));
     block.append(raw);
   } else block.append(node('blockquote', e.quote));
   return block;
@@ -421,15 +422,15 @@ function drawComparison() {
   section.replaceChildren();
   section.hidden = !revealed || !isComplete();
   if (section.hidden) return;
-  section.append(node('h3', '复核对照 · ' + comparisonNames[outcome(r, reviews[current])]));
-  section.append(node('p', '预期' + actionName(r.expected) + '　' + r.point));
-  section.append(node('p', '模型判定' + gradeName(modelScore(r)) + '　' + (r.judge?.reason || '')));
+  section.append(node('h3', 'Comparison · ' + comparisonNames[outcome(r, reviews[current])]));
+  section.append(node('p', 'Expected ' + actionName(r.expected) + ' · ' + r.point));
+  section.append(node('p', 'Model score ' + gradeName(modelScore(r)) + ' · ' + (r.judge?.reason || '')));
 }
 
 function drawItem() {
   const r = rows[current];
   const evidence = r.evidence || [];
-  $('index').textContent = r.id + '　·　第 ' + (current + 1) + ' 题';
+  $('index').textContent = r.id + ' · Case ' + (current + 1);
   $('question').textContent = r.question;
   $('kind').textContent = actionName(r.action);
   $('claims').replaceChildren();
@@ -440,15 +441,15 @@ function drawItem() {
       const valid = Number.isInteger(n) && n >= 1 && n <= evidence.length;
       const link = node(valid ? 'a' : 'span', '[' + n + ']', 'ref');
       if (valid) link.href = '#evidence-' + n;
-      else link.append(' 引文缺失');
+      else link.append(' Missing citation');
       p.append(link);
     }
     $('claims').append(p);
   }
-  if (!$('claims').childElementCount) $('claims').append(node('p', '未返回答复。', 'bad'));
+  if (!$('claims').childElementCount) $('claims').append(node('p', 'The assistant returned no response.', 'bad'));
   $('sources').replaceChildren();
   evidence.forEach((e, i) => $('sources').append(sourceBlock(e, i, false)));
-  if (!evidence.length) $('sources').append(node('p', '本条答复没有引用原文。', 'muted'));
+  if (!evidence.length) $('sources').append(node('p', 'This response cites no passages.', 'muted'));
   const extra = (r.gold_evidence || []).filter(e =>
     !evidence.some(x => x.chunk_id === e.chunk_id && x.quote === e.quote));
   $('additional').hidden = !extra.length;
@@ -477,10 +478,10 @@ function drawResults() {
   const s = summaryFor(rows, reviews);
   const percent = s.agreement === null ? '—' : (s.agreement * 100).toFixed(1) + '%';
   const metrics = [
-    ['人工已评', s.reviewed, '其中 ' + s.comparable + ' 条可对照'],
-    ['模型与人工一致率', percent, s.agree + ' / ' + s.comparable + ' 条一致'],
-    ['模型漏判', s.false_pass, '模型合格，人工不合格'],
-    ['模型误判', s.false_fail, '模型不合格，人工合格']
+    ['Reviewed', s.reviewed, s.comparable + ' comparable cases'],
+    ['Agreement', percent, s.agree + ' / ' + s.comparable + ' matching scores'],
+    ['False passes', s.false_pass, 'Model passed, reviewer failed'],
+    ['False failures', s.false_fail, 'Model failed, reviewer passed']
   ];
   $('stats').replaceChildren();
   for (const [label, value, detail] of metrics) {
@@ -489,14 +490,14 @@ function drawResults() {
     $('stats').append(box);
   }
   const advice = $('advice');
-  advice.replaceChildren(node('h3', '初筛校准建议'));
+  advice.replaceChildren(node('h3', 'How to improve model scoring'));
   const add = text => advice.append(node('p', text));
-  if (s.reviewed < 30) add('人工样本不足 30 条，请补充评审后再判断模型表现。');
-  if (s.comparable < s.total) add('有 ' + (s.total - s.comparable) + ' 条缺少有效模型分，已排除。请补跑初筛。');
-  if (s.false_pass) add('逐条复核漏判项，检查模型是否忽略了接口、字段或适用范围，把缺乏依据的结论判为合格。');
-  if (s.false_fail) add('逐条复核误判项，把已有充分依据的同义表述和合理拒答作为正例，校准评分提示词。');
-  if (s.agreement === 1) add('可对照样本中未发现分歧。下一轮可补抽未覆盖的场景，检查这一结果能否复现。');
-  add('这里的漏判和误判指初筛模型的判分偏差。一致率只反映本批抽检结果，不能替代问答系统的引用支持率或拒答率。');
+  if (s.reviewed < 30) add('Review at least 30 cases before assessing model performance.');
+  if (s.comparable < s.total) add('Excluded ' + (s.total - s.comparable) + ' cases without a valid model score. Rerun the model grader for those cases.');
+  if (s.false_pass) add('For each false pass, check whether the model missed an API, field or scope restriction and accepted an unsupported claim.');
+  if (s.false_fail) add('For each false failure, consider adding supported paraphrases or justified refusals as passing examples in the grading prompt.');
+  if (s.agreement === 1) add('The scores agree on every comparable case. Sample new scenarios to see whether this holds.');
+  add('False passes and failures measure grading errors on this sample. Check citation support and refusal rates separately.');
   const filter = $('filter').value;
   const results = $('results');
   results.replaceChildren();
@@ -506,19 +507,19 @@ function drawResults() {
     if (filter !== 'all' && filter !== code && !(filter === 'different' && different)) return;
     const record = node('div', '', 'record');
     const info = node('div', '');
-    const title = comparisonNames[code] + '　·　人工' + gradeName(review.score) + '　·　模型' + gradeName(modelScore(r));
+    const title = comparisonNames[code] + ' · Human ' + gradeName(review.score) + ' · Model ' + gradeName(modelScore(r));
     info.append(node('strong', r.question), node('p', title, different ? 'bad' : ''));
-    info.append(node('p', '预期' + actionName(r.expected) + '　' + r.point, 'muted'));
-    if (r.judge?.reason) info.append(node('p', '初筛依据　' + r.judge.reason, 'muted'));
-    if (review.note) info.append(node('p', '人工备注　' + review.note, 'muted'));
-    const jump = node('button', '核对');
+    info.append(node('p', 'Expected ' + actionName(r.expected) + ' · ' + r.point, 'muted'));
+    if (r.judge?.reason) info.append(node('p', 'Judge rationale · ' + r.judge.reason, 'muted'));
+    if (review.note) info.append(node('p', 'Review note · ' + review.note, 'muted'));
+    const jump = node('button', 'Inspect');
     jump.onclick = () => navigate(i);
     record.append(node('span', r.id, 'tag'), info, jump);
     results.append(record);
   });
   const n = results.childElementCount;
-  $('resultTitle').textContent = '逐题对照 · ' + n + ' 条';
-  if (!n) results.append(node('p', '当前筛选条件下没有记录。', 'muted'));
+  $('resultTitle').textContent = 'Case comparison · ' + n + ' cases';
+  if (!n) results.append(node('p', 'No cases match this filter.', 'muted'));
 }
 
 function download(format) {
@@ -527,7 +528,7 @@ function download(format) {
   const blob = new Blob([data], {type:json ? 'application/json' : 'text/csv;charset=utf-8'});
   const a = node('a', '');
   a.href = URL.createObjectURL(blob);
-  a.download = '人工抽检-' + dataset.slice(0, 8) + '-' + summaryFor(rows, reviews).reviewed + '条.' + format;
+  a.download = 'human-review-' + dataset.slice(0, 8) + '-' + summaryFor(rows, reviews).reviewed + '.' + format;
   document.body.append(a);
   a.click();
   a.remove();
@@ -537,16 +538,16 @@ function download(format) {
 async function restore(file) {
   if (!file) return;
   try {
-    if (file.size > 5 * 1024 * 1024) throw Error('请使用本页导出的 JSON 备份。');
+    if (file.size > 5 * 1024 * 1024) throw Error('Choose a JSON backup exported from this page.');
     const imported = verifyBackup(JSON.parse(await file.text()), rows, dataset);
     if (reviews.some(r => r.score !== null || r.note) &&
-        !confirm('恢复备份将替换当前浏览器中的本批评分和备注。确定继续吗？')) return;
+        !confirm('Restoring this backup will replace the scores and notes for this batch in your browser. Continue?')) return;
     reviews = imported;
     persist();
     navigate(Math.max(0, pendingIndex()));
-    $('notice').textContent = '已恢复本批备份。';
+    $('notice').textContent = 'Batch restored.';
   } catch (err) {
-    $('notice').textContent = err instanceof SyntaxError ? '无法解析备份，请选择完整的 JSON 文件。' : err.message;
+    $('notice').textContent = err instanceof SyntaxError ? 'Cannot read backup. Choose a complete JSON file.' : err.message;
   } finally {
     $('file').value = '';
   }
@@ -554,21 +555,21 @@ async function restore(file) {
 
 async function init() {
   if (!Array.isArray(rows) || !rows.length || new Set(rows.map(r => r.id)).size !== rows.length) {
-    throw Error('样本为空或题号重复，请检查评测数据。');
+    throw Error('The review sample is empty or has duplicate IDs. Check the evaluation data.');
   }
-  if (!globalThis.crypto?.subtle) throw Error('浏览器无法核验数据批次。请用新版浏览器直接打开本地 HTML 文件。');
+  if (!globalThis.crypto?.subtle) throw Error('This browser cannot verify the batch. Open the local HTML file in a current browser.');
   dataset = await fingerprint(rows);
   key = schema + ':' + dataset;
-  $('batch').textContent = '批次 ' + dataset.slice(0, 8);
+  $('batch').textContent = 'Batch ' + dataset.slice(0, 8);
   reviews = rows.map(r => ({id:r.id, score:null, note:'', updated_at:null}));
   try {
     const saved = localStorage.getItem(key);
     if (saved !== null) {
       reviews = verifyBackup(JSON.parse(saved), rows, dataset);
-      $('storage').textContent = '已恢复当前浏览器的评分和备注。';
-    } else $('storage').textContent = '评分与备注将自动保存在本机。';
+      $('storage').textContent = 'Restored scores and notes from this browser.';
+    } else $('storage').textContent = 'Scores and notes save automatically on this device.';
   } catch {
-    $('storage').textContent = '无法读取本机进度。可从 JSON 备份恢复。';
+    $('storage').textContent = 'Cannot read local progress. Restore a JSON backup.';
     $('storage').classList.add('warn');
   }
   current = Math.max(0, pendingIndex());

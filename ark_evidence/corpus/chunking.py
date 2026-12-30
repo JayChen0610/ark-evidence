@@ -13,9 +13,11 @@ from .sources import sha256_hex
 HEADING = re.compile(r"^(#{1,6})\s+(.+)$")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 PARAMETER_LABEL = re.compile(r"^\*\*([a-zA-Z_]\w*)\*\*\s+`.+?`.*\|")
-MESSAGE_ROLE = re.compile(r"^((?:系统|用户|模型|工具)消息)\s+`object`")
+MESSAGE_ROLE = re.compile(
+    r"^((?:\u7cfb\u7edf|\u7528\u6237|\u6a21\u578b|\u5de5\u5177)\u6d88\u606f)\s+`object`"
+)
 EXAMPLE_LABEL = re.compile(
-    r"^\*\*(Python|Go|Java|Curl|OpenAI SDK|Python - [^*]+|macOS|Linux|Windows_\w+|不?启用严格模式|通过 ID 管理上下文)\*\*$"
+    r"^\*\*(Python|Go|Java|Curl|OpenAI SDK|Python - [^*]+|macOS|Linux|Windows_\w+|\u4e0d?\u542f\u7528\u4e25\u683c\u6a21\u5f0f|\u901a\u8fc7 ID \u7ba1\u7406\u4e0a\u4e0b\u6587)\*\*$"
 )
 TARGET_CHARS = 650
 MAX_CODE_CHARS = 1800
@@ -72,16 +74,28 @@ def iter_blocks(lines: list[str]) -> Iterator[Block]:
 def is_supported_section(slug: str, titles: list[str]) -> bool:
     """Keep developer setup, text, tools and HTTP troubleshooting together."""
     if slug == "quick-start":
-        return bool(titles) and (len(titles) == 1 or titles[1] == "文本生成")
+        return bool(titles) and (len(titles) == 1 or titles[1] == "\u6587\u672c\u751f\u6210")
     if slug == "error-codes":
         return bool(titles) and titles[-1] in {
-            "推理错误码",
-            "Seed World 实时交互会话错误码",
-            "HTTP 阶段错误码",
+            "\u63a8\u7406\u9519\u8bef\u7801",
+            "Seed World \u5b9e\u65f6\u4ea4\u4e92\u4f1a\u8bdd\u9519\u8bef\u7801",
+            "HTTP \u9636\u6bb5\u9519\u8bef\u7801",
         }
     if slug == "function-calling":
-        return not any(t in {"完整示例代码", "完整代码", "响应示例", "支持的模型"} for t in titles)
-    if slug == "traffic-burst-handling-best-practices" and "完整项目代码" in titles:
+        return not any(
+            t
+            in {
+                "\u5b8c\u6574\u793a\u4f8b\u4ee3\u7801",
+                "\u5b8c\u6574\u4ee3\u7801",
+                "\u54cd\u5e94\u793a\u4f8b",
+                "\u652f\u6301\u7684\u6a21\u578b",
+            }
+            for t in titles
+        )
+    if (
+        slug == "traffic-burst-handling-best-practices"
+        and "\u5b8c\u6574\u9879\u76ee\u4ee3\u7801" in titles
+    ):
         return False
     return True
 
@@ -136,10 +150,13 @@ def make_chunk(metadata, headings, spans, body, kind, **fields):
 
 
 def split_table(metadata, headings, lines, block):
-    if "输出预览" in block.text or "输出画面预览" in block.text:
+    if (
+        "\u8f93\u51fa\u9884\u89c8" in block.text
+        or "\u8f93\u51fa\u753b\u9762\u9884\u89c8" in block.text
+    ):
         return
-    is_error_table = metadata["doc_id"] == "error-codes" or "错误码" in block.text
-    is_api_table = "应用回填的结果" in block.text
+    is_error_table = metadata["doc_id"] == "error-codes" or "\u9519\u8bef\u7801" in block.text
+    is_api_table = "\u5e94\u7528\u56de\u586b\u7684\u7ed3\u679c" in block.text
     groups = list(group_table_rows(lines, block))
     if not groups:
         return
@@ -151,7 +168,7 @@ def split_table(metadata, headings, lines, block):
         if is_api_table:
             # The warning below the comparison table applies to every API row.
             for n in range(block.end + 1, min(block.end + 5, len(lines) + 1)):
-                if "空 Schema" in lines[n - 1]:
+                if "\u7a7a Schema" in lines[n - 1]:
                     spans.append([n, n])
                     body += "\n" + strip_markup(lines[n - 1])
                     break
@@ -170,7 +187,7 @@ def split_section(metadata, lines, headings, items, cleaning_counts):
             return
         content = "\n".join(part.text for part in pending)
         kind = "code" if any(part.kind == "code" for part in pending) else "text"
-        if len(content) >= 30 or subheadings or "开通模型服务" in content:
+        if len(content) >= 30 or subheadings or "\u5f00\u901a\u6a21\u578b\u670d\u52a1" in content:
             spans = []
             for part in pending:
                 if spans and not any(x.strip() for x in lines[spans[-1][1] : part.start - 1]):
@@ -189,22 +206,32 @@ def split_section(metadata, lines, headings, items, cleaning_counts):
             yield from split_table(metadata, headings + subheadings, lines, block)
             continue
         if block.kind == "rule":
-            if headings and headings[-1][1] == "工作原理":
+            if headings and headings[-1][1] == "\u5de5\u4f5c\u539f\u7406":
                 break  # The rest is a series of incomplete code fragments.
             yield from emit_pending()
             continue
-        if slug == "quick-start" and block.text == "推荐模型":
+        if slug == "quick-start" and block.text == "\u63a8\u8350\u6a21\u578b":
             break  # Dynamic model cards cannot be interpreted as stable API specs.
         if (
             not block.text
             or block.text
-            in {"参数定义片段", "解释", "错误码信息", "示例代码", "参数说明", "策略选择建议"}
-            or "空 Schema" in block.text
+            in {
+                "\u53c2\u6570\u5b9a\u4e49\u7247\u6bb5",
+                "\u89e3\u91ca",
+                "\u9519\u8bef\u7801\u4fe1\u606f",
+                "\u793a\u4f8b\u4ee3\u7801",
+                "\u53c2\u6570\u8bf4\u660e",
+                "\u7b56\u7565\u9009\u62e9\u5efa\u8bae",
+            }
+            or "\u7a7a Schema" in block.text
         ):
             cleaning_counts["removed_markup"] += 1
             continue
         if slug == "function-calling" and block.text.startswith(
-            ("以下以 Python Ark SDK 查询", "该示例只展示工具参数拼接")
+            (
+                "\u4ee5\u4e0b\u4ee5 Python Ark SDK \u67e5\u8be2",
+                "\u8be5\u793a\u4f8b\u53ea\u5c55\u793a\u5de5\u5177\u53c2\u6570\u62fc\u63a5",
+            )
         ):
             continue
         if block.kind == "code" and len(block.text) > MAX_CODE_CHARS:
@@ -212,7 +239,7 @@ def split_section(metadata, lines, headings, items, cleaning_counts):
             yield from emit_pending()
             continue
         if EXAMPLE_LABEL.match(line) or line.startswith(
-            ("* Responses API 代码示例", "* Chat API 代码示例")
+            ("* Responses API \u4ee3\u7801\u793a\u4f8b", "* Chat API \u4ee3\u7801\u793a\u4f8b")
         ):
             yield from emit_pending()
             if (
@@ -238,7 +265,11 @@ def split_section(metadata, lines, headings, items, cleaning_counts):
                     yield from emit_pending()
         elif pending_chars + len(block.text) > TARGET_CHARS:
             # A short lead-in, caption or platform name belongs with its example.
-            if pending_chars > 100 and len(block.text) > 48 and not pending[-1].text.endswith("："):
+            if (
+                pending_chars > 100
+                and len(block.text) > 48
+                and not pending[-1].text.endswith("\uff1a")
+            ):
                 yield from emit_pending()
         pending.append(block)
     yield from emit_pending()
