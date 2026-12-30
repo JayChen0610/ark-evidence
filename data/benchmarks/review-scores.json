@@ -1,0 +1,159 @@
+{
+  "dataset": "2773dd84fc589550abbbcc2685248d9ed54ca00759154ff2497b743b4c414534",
+  "source_sha256": "f67df4f6261dca0e2546d08dd290ab18e3b7334deae6dde7b9e4afbd49cb4a79",
+  "reviews": [
+    {
+      "id": "V06",
+      "score": 1
+    },
+    {
+      "id": "V44",
+      "score": 1
+    },
+    {
+      "id": "V41",
+      "score": 1
+    },
+    {
+      "id": "D16",
+      "score": 1
+    },
+    {
+      "id": "V46",
+      "score": 1
+    },
+    {
+      "id": "V28",
+      "score": 1
+    },
+    {
+      "id": "V16",
+      "score": 1
+    },
+    {
+      "id": "H26",
+      "score": 0
+    },
+    {
+      "id": "V17",
+      "score": 1
+    },
+    {
+      "id": "H32",
+      "score": 0
+    },
+    {
+      "id": "V29",
+      "score": 1
+    },
+    {
+      "id": "V24",
+      "score": 1
+    },
+    {
+      "id": "V09",
+      "score": 1
+    },
+    {
+      "id": "V19",
+      "score": 1
+    },
+    {
+      "id": "V23",
+      "score": 1
+    },
+    {
+      "id": "F35",
+      "score": 0
+    },
+    {
+      "id": "V10",
+      "score": 1
+    },
+    {
+      "id": "V07",
+      "score": 1
+    },
+    {
+      "id": "F25",
+      "score": 1
+    },
+    {
+      "id": "V37",
+      "score": 1
+    },
+    {
+      "id": "V12",
+      "score": 1
+    },
+    {
+      "id": "H25",
+      "score": 1
+    },
+    {
+      "id": "V08",
+      "score": 1
+    },
+    {
+      "id": "V26",
+      "score": 1
+    },
+    {
+      "id": "V34",
+      "score": 1
+    },
+    {
+      "id": "V02",
+      "score": 1
+    },
+    {
+      "id": "H17",
+      "score": 1
+    },
+    {
+      "id": "V30",
+      "score": 1
+    },
+    {
+      "id": "V47",
+      "score": 1
+    },
+    {
+      "id": "V33",
+      "score": 1
+    },
+    {
+      "id": "D02",
+      "score": 1
+    },
+    {
+      "id": "H03",
+      "score": 1
+    },
+    {
+      "id": "H37",
+      "score": 1
+    },
+    {
+      "id": "V35",
+      "score": 1
+    },
+    {
+      "id": "F03",
+      "score": 0
+    },
+    {
+      "id": "H20",
+      "score": 1
+    }
+  ],
+  "summary": {
+    "total": 36,
+    "reviewed": 36,
+    "comparable": 36,
+    "agree": 33,
+    "false_pass": 0,
+    "false_fail": 3,
+    "agreement": 0.9166666666666666
+  }
+}
