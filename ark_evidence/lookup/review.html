@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>人工抽检与校准 · Ark Evidence</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f7f2;--ink:#101c36;--dim:#566078;--rule:#dcdfdf;--hot:#a8401c;--good:#166356;--bad:#a43424;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+button,textarea,select{font:inherit;color:inherit}
+button,select{font-size:14px;font-weight:500;border:1px solid #c9ced6;border-radius:7px;padding:7px 13px;background:white;cursor:pointer}
+button:enabled:hover,select:hover{border-color:var(--ink);box-shadow:0 1px 4px #13223b12}
+button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--ink);color:white;border-color:var(--ink)}
+button.main:enabled:hover{background:#29395d}
+:focus-visible{outline:3px solid #d76534;outline-offset:3px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:#abb3c0}
+a:hover,summary:hover{color:var(--hot)}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(24px,3.4vw,33px);line-height:1.35;letter-spacing:.02em}
+h2{font-size:clamp(20px,2vw,24px);line-height:1.55}
+h3{font-size:16px}
+small,.muted{color:var(--dim);font-size:13px}
+.mono,.tag{font:13px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.tag{color:var(--hot);font-weight:600;letter-spacing:.05em}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.row,.group,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+header{color:white;background:var(--ink)}
+header .wrap{min-height:62px;gap:24px}
+.brand{font:24px/1 Georgia,serif;letter-spacing:-.7px}
+header .mono{color:#c6cfe2;margin-left:auto;font-size:12px}
+.top{margin:35px 0 23px;gap:16px}
+.top p{margin-top:5px}
+.tools{gap:8px}
+.panel{background:white;border:1px solid var(--rule);border-radius:13px;box-shadow:0 4px 14px #16213f04;min-width:0;overflow-wrap:anywhere}
+.pad{padding:24px 28px}
+.status{margin-bottom:20px;padding:15px 22px;display:flex;gap:20px;align-items:center}
+.status strong{white-space:nowrap;font-size:15px}
+progress{flex:1;min-width:0;height:7px;border:0;border-radius:5px;overflow:hidden;background:#e7eae9;appearance:none}
+progress::-webkit-progress-bar{background:#e7eae9}
+progress::-webkit-progress-value{background:var(--good)}
+progress::-moz-progress-bar{background:var(--good)}
+.status button{flex:none}
+#notice{color:#8b3116;margin:0 0 16px;font-size:14px}
+#notice:empty,#error:empty{display:none}
+#editor{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:20px;align-items:start}
+article{scroll-margin-top:12px}
+article:focus{outline:none}
+#question{margin:12px 0 22px}
+.section{padding:19px 0;border-top:1px solid #e7e8e7}
+.section:last-child{padding-bottom:0}
+.section h3{margin-bottom:10px}
+#claims p{margin-top:8px;white-space:pre-wrap;font-size:16px}
+.kind{color:#963715;background:#fff0e5;font-size:13px;font-weight:550;border-radius:4px;padding:3px 9px}
+.ref{display:inline-block;margin-left:6px;color:var(--hot);font:13px var(--mono)}
+.source{margin:14px 0 0;scroll-margin-top:30px}
+.source .title{font-size:14px;font-weight:500}
+.source .tag{margin-right:8px}
+.source .mono{margin-top:4px;color:var(--dim);font-size:12px}
+blockquote{margin-top:7px;padding:11px 15px;border-left:2px solid #d4815d;background:#f8f7f2;white-space:pre-wrap;font-size:14px;max-height:340px;overflow:auto}
+.source:target blockquote{background:#fff0dc;border-color:var(--hot)}
+summary{font-weight:550;cursor:pointer}
+#additional .muted{margin-top:6px}
+#compare{margin-top:22px;background:#f1f5f7;border-radius:8px;padding:15px}
+#compare p{margin-top:7px;font-size:14px}
+aside{min-width:0}
+aside .panel{padding:19px 21px}
+aside .panel+.panel{margin-top:16px}
+.criteria{font-size:14px;color:#454f65;margin:8px 0 14px}
+#clear{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:3px;color:var(--dim);font-size:13px}
+.grade,.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grade button{font-size:16px;font-weight:600;padding:9px;color:var(--good);border-color:#8ab7a9}
+.grade #fail{color:var(--bad);border-color:#d1a299}
+.grade button[aria-pressed=true]{background:var(--good);color:white;border-color:var(--good)}
+.grade #fail[aria-pressed=true]{background:var(--bad);color:white;border-color:var(--bad)}
+.grade button[aria-pressed=true]::before{content:"✓ "}
+label{display:block;margin:15px 0 6px;font-size:14px;font-weight:550}
+textarea{display:block;width:100%;min-height:68px;resize:vertical;padding:8px 11px;border:1px solid #c9ced6;border-radius:7px;font-size:14px}
+.nav{margin:16px 0 8px}
+#advance{width:100%}
+#storage{margin-top:9px}
+#storage.warn,#error,.bad{color:var(--bad)}
+.good{color:var(--good)}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:6px;margin-top:15px}
+#grid button{font:12px/1.3 var(--mono);padding:8px 1px;position:relative}
+#grid .good{background:#e8f4ee;border-color:#c1d9d0}
+#grid .bad{background:#fff0e9;border-color:#e6c4bd}
+#grid [aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+#grid [aria-current=true]:focus-visible{outline-color:#d76534}
+#grid .good::after,#grid .bad::after{content:"✓";position:absolute;right:1px;bottom:-1px;font-size:10px}
+#grid .bad::after{content:"×"}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:21px 0}
+.metric{border-left:2px solid #bdc6cf;padding-left:16px}
+.metric strong{display:block;font:30px/1.5 var(--mono);margin:3px 0}
+.advice{background:#f6f6f3;padding:16px 18px;border-radius:8px;font-size:14px;margin-bottom:24px}
+.advice p+p{margin-top:6px}
+#results{margin-top:12px}
+.record{display:grid;grid-template-columns:64px minmax(0,1fr) 76px;align-items:center;gap:12px;border-top:1px solid var(--rule);padding:14px 0}
+.record p{font-size:14px;margin-top:4px}
+.record .muted{white-space:pre-wrap}
+footer{margin:25px 0;padding:16px 0;border-top:1px solid var(--rule)}
+@media(min-width:861px) and (min-height:640px){aside{position:sticky;top:12px}}
+@media(max-width:860px){
+  #editor{grid-template-columns:minmax(0,1fr);gap:14px}
+  #grid{grid-template-columns:repeat(auto-fit,minmax(46px,1fr))}
+  .status{padding:12px 16px;gap:12px}
+  .pad{padding:21px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:580px){
+  .wrap{width:calc(100% - 28px)}
+  header .wrap{gap:10px;min-height:54px}
+  .brand{font-size:21px}
+  header .mono{font-size:11px}
+  .top{margin:21px 0 15px;gap:12px}
+  .tools{gap:6px}
+  .tools button,.status button{font-size:13px;padding:8px 10px}
+  .status{gap:10px;margin-bottom:13px}
+  .status strong{font-size:13px}
+  .pad,aside .panel{padding:16px}
+  .section{padding:15px 0}
+  .nav button,#advance{padding:10px}
+  .metric{padding-left:10px}
+  .metric strong{font-size:24px}
+  .record{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .record div{grid-column:1/-1;grid-row:2}
+  #grid button{min-height:39px}
+  textarea{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap group">
+    <div class="brand group">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="#ff915e" d="M1 8 16 1l15 7-15 7z"/>
+        <path fill="#fffbf2" d="m1 13 15 7 15-7v4l-15 7-15-7zm0 8 15 7 15-7v4l-15 7-15-7z"/>
+      </svg>Ark Evidence
+    </div>
+    <span class="mono">Ark Evidence · 人工复核</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="row top">
+    <div>
+      <h1>人工抽检与校准</h1>
+      <p class="muted">请独立判断每条答复。全部评完后，可对照模型初筛结果和参考答案。</p>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="restore">恢复进度</button>
+      <button id="json">导出 JSON</button>
+      <button id="csv">导出 CSV</button>
+    </div>
+  </div>
+  <noscript>请使用支持 JavaScript 的浏览器打开本地文件。</noscript>
+  <p role="alert" id="error"></p>
+  <div class="panel status" id="status" hidden>
+    <strong id="count" aria-live="polite"></strong>
+    <progress id="bar" aria-label="评审进度"></progress>
+    <button id="switch" disabled>查看校准</button>
+  </div>
+  <p role="status" id="notice"></p>
+  <div id="editor" hidden>
+    <article class="panel pad" id="item" tabindex="-1" aria-labelledby="question">
+      <div class="row"><span class="tag" id="index"></span><span id="kind" class="kind"></span></div>
+      <h2 id="question"></h2>
+      <section class="section">
+        <h3>助手答复</h3>
+        <div id="claims"></div>
+      </section>
+      <section class="section">
+        <h3 id="citationTitle">答复引用的原文</h3>
+        <div id="sources"></div>
+      </section>
+      <details id="additional" class="section">
+        <summary>核对其他参考原文</summary>
+        <p class="muted">这些段落供你判断文档能否回答问题。答复未引用的段落不能计入引用支持。</p>
+        <div id="gold"></div>
+      </details>
+      <section id="compare" hidden></section>
+    </article>
+    <aside>
+      <section class="panel">
+        <div class="row"><h3>你的判断</h3><button id="clear" disabled>撤销评分</button></div>
+        <p class="criteria">回答须切题，且每项关键结论都能从所引原文核实。仅在文档无依据时拒答，缺少必要条件时追问。误拒、答非所问、漏引或推测均判不合格。</p>
+        <div class="grade" role="group" aria-label="人工判定">
+          <button id="pass" aria-pressed="false">合格</button>
+          <button id="fail" aria-pressed="false">不合格</button>
+        </div>
+        <label for="note">复核备注 <small>（选填）</small></label>
+        <textarea id="note" maxlength="2000" rows="2" placeholder="例如，原文只给了示例值"></textarea>
+        <div class="nav"><button id="prev">上一题</button><button id="next">下一题</button></div>
+        <button class="main" id="advance">下一条待评</button>
+        <p class="muted" id="storage" role="status"></p>
+      </section>
+      <details class="panel" open>
+        <summary>题号导航 <small>　✓ 合格　× 不合格</small></summary>
+        <div id="grid"></div>
+      </details>
+    </aside>
+  </div>
+  <section id="calibration" class="panel pad" hidden>
+    <div class="row"><h2>模型与人工的一致性</h2><span class="muted">仅统计双方都评分的样本，以人工为准。</span></div>
+    <div class="stats" id="stats"></div>
+    <div class="advice" id="advice"></div>
+    <div class="row">
+      <h3 id="resultTitle">逐题对照</h3>
+      <select id="filter" aria-label="筛选对照结果">
+        <option value="different">仅看分歧</option>
+        <option value="false_pass">仅看漏判</option>
+        <option value="false_fail">仅看误判</option>
+        <option value="unknown">缺少模型分</option>
+        <option value="all">全部题目</option>
+      </select>
+    </div>
+    <div id="results"></div>
+  </section>
+  <footer class="row muted">
+    <span>离线评审，记录保存在当前浏览器。换设备或移动文件前请导出 JSON 备份，CSV 仅供查看。</span>
+    <span class="mono" id="batch"></span>
+  </footer>
+</main>
+<script type="application/json" id="data">__REVIEW_DATA__</script>
+<script>
+'use strict';
+const schema = 'ark-review-v1';
+const isScore = n => n === 0 || n === 1;
+const gradeName = n => isScore(n) ? ['不合格', '合格'][n] : '未评';
+const actionName = a => ({answer:'回答', refuse:'拒答', clarify:'追问'})[a] || a;
+const modelScore = r => isScore(r.judge?.score) ? r.judge.score : null;
+
+function outcome(row, review) {
+  if (!isScore(review.score)) return 'pending';
+  const score = modelScore(row);
+  if (score === null) return 'unknown';
+  if (score === review.score) return 'agree';
+  return score === 1 ? 'false_pass' : 'false_fail';
+}
+
+function summaryFor(rows, reviews) {
+  const total = rows.length;
+  const reviewed = reviews.filter(r => isScore(r.score)).length;
+  const s = {total, reviewed, comparable:0, agree:0, false_pass:0, false_fail:0, agreement:null};
+  // Partial backups must not disclose the model's grade for a newly reviewed item.
+  if (reviewed !== total) return s;
+  rows.forEach((r, i) => {
+    const k = outcome(r, reviews[i]);
+    if (k !== 'unknown') { s.comparable++; s[k]++; }
+  });
+  if (s.comparable) s.agreement = s.agree / s.comparable;
+  return s;
+}
+
+async function fingerprint(rows) {
+  const encoded = new TextEncoder().encode(JSON.stringify(rows));
+  const digest = await crypto.subtle.digest('SHA-256', encoded);
+  return Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, '0')).join('');
+}
+
+function verifyBackup(backup, rows, dataset) {
+  if (backup?.schema !== schema || backup.dataset !== dataset) {
+    throw Error('备份与本次评测数据不匹配。请检查文件的批次和版本。');
+  }
+  const list = backup.reviews;
+  if (!Array.isArray(list) || list.length !== rows.length) throw Error('备份题数不符。');
+  return rows.map(({id}, i) => {
+    const r = list[i];
+    if (r?.id !== id || (r.score !== null && !isScore(r.score)) ||
+        typeof r.note !== 'string' || r.note.length > 2000 ||
+        (r.updated_at === null ? (r.score !== null || r.note !== '') :
+          typeof r.updated_at !== 'string' || !Number.isFinite(Date.parse(r.updated_at)))) {
+      throw Error('备份记录无效，请检查题号、评分和时间。');
+    }
+    return {id, score:r.score, note:r.note, updated_at:r.updated_at};
+  });
+}
+
+function csvCell(value) {
+  let s = String(value ?? '');
+  if (/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/u.test(s)) s = "'" + s;
+  return '"' + s.replaceAll('"', '""') + '"';
+}
+
+function csvFor(rows, reviews, dataset) {
+  const ready = reviews.every(r => isScore(r.score));
+  const fields = ['批次','题号','问题','实际动作','助手答复','原文定位','人工评分','备注','评分时间'];
+  if (ready) fields.push('预期动作','参考要点','模型评分','模型依据','对照结果');
+  const records = rows.map((r, i) => {
+    const review = reviews[i];
+    const answer = [r.message, ...(r.claims || []).map(c => c.text)].filter(Boolean).join('\n');
+    const refs = (r.evidence || []).map(e => e.chunk_id + ' · L' + e.line).join('\n');
+    const record = [dataset, r.id, r.question, actionName(r.action), answer, refs,
+                    review.score, review.note, review.updated_at];
+    if (ready) record.push(actionName(r.expected), r.point, modelScore(r), r.judge?.reason,
+                           comparisonNames[outcome(r, review)]);
+    return record;
+  });
+  return '\uFEFF' + [fields, ...records].map(line => line.map(csvCell).join(',')).join('\r\n');
+}
+
+const comparisonNames = {
+  agree:'一致', false_pass:'漏判', false_fail:'误判', unknown:'缺少模型分', pending:'待评'
+};
+const $ = id => document.getElementById(id);
+const node = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  el.textContent = text ?? '';
+  if (cls) el.className = cls;
+  return el;
+};
+const rows = JSON.parse($('data').textContent);
+let dataset, key, reviews, current = 0, comparing = false, revealed = false;
+const isComplete = () => reviews.every(r => isScore(r.score));
+const pendingIndex = () => reviews.findIndex(r => r.score === null);
+
+function backup() {
+  return {schema, dataset, exported_at:new Date().toISOString(), reviews,
+          summary:summaryFor(rows, reviews)};
+}
+
+function persist() {
+  try {
+    localStorage.setItem(key, JSON.stringify(backup()));
+    $('storage').textContent = '已保存在当前浏览器。';
+    $('storage').classList.remove('warn');
+  } catch {
+    $('storage').textContent = '浏览器无法保存。关闭前请导出 JSON。';
+    $('storage').classList.add('warn');
+  }
+}
+
+function changeScore(score) {
+  if (score === reviews[current].score) return;
+  if (revealed && !confirm('你已查看过模型分。更改会影响一致率，确定要更正这条人工评分吗？')) return;
+  Object.assign(reviews[current], {score, updated_at:new Date().toISOString()});
+  persist();
+  drawProgress();
+  drawComparison();
+}
+
+function navigate(i) {
+  if (i < 0 || i >= rows.length) return;
+  current = i;
+  comparing = false;
+  drawItem();
+  $('item').focus({preventScroll:true});
+  $('item').scrollIntoView({block:'start'});
+}
+
+function advance() {
+  if (isComplete()) return switchView();
+  for (let n = 1; n <= rows.length; n++) {
+    const i = (current + n) % rows.length;
+    if (reviews[i].score === null) return navigate(i);
+  }
+}
+
+function drawProgress() {
+  const s = summaryFor(rows, reviews);
+  const ready = isComplete();
+  $('count').textContent = '已评 ' + s.reviewed + ' / ' + s.total;
+  $('bar').max = s.total;
+  $('bar').value = s.reviewed;
+  $('switch').disabled = !ready;
+  $('switch').textContent = comparing ? '返回逐题复核' : '查看校准';
+  $('editor').hidden = comparing;
+  $('calibration').hidden = !comparing;
+  $('advance').textContent = ready ? '查看校准结果' : '下一条待评';
+  $('advance').disabled = !ready && s.total - s.reviewed === 1 && reviews[current].score === null;
+  $('clear').disabled = reviews[current].score === null;
+  $('pass').setAttribute('aria-pressed', String(reviews[current].score === 1));
+  $('fail').setAttribute('aria-pressed', String(reviews[current].score === 0));
+  $('grid').replaceChildren();
+  reviews.forEach((review, i) => {
+    const btn = node('button', review.id, review.score === 1 ? 'good' : review.score === 0 ? 'bad' : '');
+    btn.setAttribute('aria-current', String(i === current));
+    btn.setAttribute('aria-label', review.id + ' ' + gradeName(review.score));
+    btn.onclick = () => navigate(i);
+    $('grid').append(btn);
+  });
+}
+
+function sourceBlock(e, i, reference) {
+  const block = node('div', '', 'source');
+  const line = node('div', '', 'title');
+  if (!reference) {
+    block.id = 'evidence-' + (i + 1);
+    line.append(node('span', '[' + (i + 1) + ']', 'tag'));
+  }
+  const valid = /^https:\/\/docs\.volcengine\.com\//i.test(e.url);
+  const title = node(valid ? 'a' : 'span', (e.path || []).join(' › ') || e.chunk_id);
+  if (valid) {
+    title.href = e.url;
+    title.target = '_blank';
+    title.rel = 'noopener noreferrer';
+    title.title = '打开在线文档';
+  }
+  line.append(title);
+  const locator = e.chunk_id + (e.line ? ' · L' + e.line : '');
+  block.append(line, node('div', locator, 'mono'));
+  const clean = (e.quote || '').replace(/!\[[^\]]*\]\(https?:\/\/[^)]+\)/g,'').replace(/<br\s*\/?>/gi,'\n').trim();
+  if (clean && clean !== e.quote) {
+    block.append(node('blockquote', clean));
+    const raw = node('details', '');
+    raw.append(node('summary', '查看未折叠的原始行'), node('blockquote', e.quote));
+    block.append(raw);
+  } else block.append(node('blockquote', e.quote));
+  return block;
+}
+
+function drawComparison() {
+  const r = rows[current];
+  const section = $('compare');
+  section.replaceChildren();
+  section.hidden = !revealed || !isComplete();
+  if (section.hidden) return;
+  section.append(node('h3', '复核对照 · ' + comparisonNames[outcome(r, reviews[current])]));
+  section.append(node('p', '预期' + actionName(r.expected) + '　' + r.point));
+  section.append(node('p', '模型判定' + gradeName(modelScore(r)) + '　' + (r.judge?.reason || '')));
+}
+
+function drawItem() {
+  const r = rows[current];
+  const evidence = r.evidence || [];
+  $('index').textContent = r.id + '　·　第 ' + (current + 1) + ' 题';
+  $('question').textContent = r.question;
+  $('kind').textContent = actionName(r.action);
+  $('claims').replaceChildren();
+  if (r.message) $('claims').append(node('p', r.message));
+  for (const claim of r.claims || []) {
+    const p = node('p', claim.text);
+    for (const n of claim.refs || []) {
+      const valid = Number.isInteger(n) && n >= 1 && n <= evidence.length;
+      const link = node(valid ? 'a' : 'span', '[' + n + ']', 'ref');
+      if (valid) link.href = '#evidence-' + n;
+      else link.append(' 引文缺失');
+      p.append(link);
+    }
+    $('claims').append(p);
+  }
+  if (!$('claims').childElementCount) $('claims').append(node('p', '未返回答复。', 'bad'));
+  $('sources').replaceChildren();
+  evidence.forEach((e, i) => $('sources').append(sourceBlock(e, i, false)));
+  if (!evidence.length) $('sources').append(node('p', '本条答复没有引用原文。', 'muted'));
+  const extra = (r.gold_evidence || []).filter(e =>
+    !evidence.some(x => x.chunk_id === e.chunk_id && x.quote === e.quote));
+  $('additional').hidden = !extra.length;
+  $('additional').open = false;
+  $('gold').replaceChildren();
+  extra.forEach((e, i) => $('gold').append(sourceBlock(e, i, true)));
+  $('note').value = reviews[current].note;
+  $('prev').disabled = current === 0;
+  $('next').disabled = current === rows.length - 1;
+  drawProgress();
+  drawComparison();
+}
+
+function switchView() {
+  if (!isComplete()) return;
+  comparing = !comparing;
+  if (comparing) {
+    revealed = true;
+    drawProgress();
+    drawResults();
+    $('status').scrollIntoView({block:'start'});
+  } else navigate(current);
+}
+
+function drawResults() {
+  const s = summaryFor(rows, reviews);
+  const percent = s.agreement === null ? '—' : (s.agreement * 100).toFixed(1) + '%';
+  const metrics = [
+    ['人工已评', s.reviewed, '其中 ' + s.comparable + ' 条可对照'],
+    ['模型与人工一致率', percent, s.agree + ' / ' + s.comparable + ' 条一致'],
+    ['模型漏判', s.false_pass, '模型合格，人工不合格'],
+    ['模型误判', s.false_fail, '模型不合格，人工合格']
+  ];
+  $('stats').replaceChildren();
+  for (const [label, value, detail] of metrics) {
+    const box = node('div', '', 'metric');
+    box.append(node('div', label), node('strong', value), node('small', detail));
+    $('stats').append(box);
+  }
+  const advice = $('advice');
+  advice.replaceChildren(node('h3', '初筛校准建议'));
+  const add = text => advice.append(node('p', text));
+  if (s.reviewed < 30) add('人工样本不足 30 条，请补充评审后再判断模型表现。');
+  if (s.comparable < s.total) add('有 ' + (s.total - s.comparable) + ' 条缺少有效模型分，已排除。请补跑初筛。');
+  if (s.false_pass) add('逐条复核漏判项，检查模型是否忽略了接口、字段或适用范围，把缺乏依据的结论判为合格。');
+  if (s.false_fail) add('逐条复核误判项，把已有充分依据的同义表述和合理拒答作为正例，校准评分提示词。');
+  if (s.agreement === 1) add('可对照样本中未发现分歧。下一轮可补抽未覆盖的场景，检查这一结果能否复现。');
+  add('这里的漏判和误判指初筛模型的判分偏差。一致率只反映本批抽检结果，不能替代问答系统的引用支持率或拒答率。');
+  const filter = $('filter').value;
+  const results = $('results');
+  results.replaceChildren();
+  rows.forEach((r, i) => {
+    const review = reviews[i], code = outcome(r, review);
+    const different = code === 'false_pass' || code === 'false_fail';
+    if (filter !== 'all' && filter !== code && !(filter === 'different' && different)) return;
+    const record = node('div', '', 'record');
+    const info = node('div', '');
+    const title = comparisonNames[code] + '　·　人工' + gradeName(review.score) + '　·　模型' + gradeName(modelScore(r));
+    info.append(node('strong', r.question), node('p', title, different ? 'bad' : ''));
+    info.append(node('p', '预期' + actionName(r.expected) + '　' + r.point, 'muted'));
+    if (r.judge?.reason) info.append(node('p', '初筛依据　' + r.judge.reason, 'muted'));
+    if (review.note) info.append(node('p', '人工备注　' + review.note, 'muted'));
+    const jump = node('button', '核对');
+    jump.onclick = () => navigate(i);
+    record.append(node('span', r.id, 'tag'), info, jump);
+    results.append(record);
+  });
+  const n = results.childElementCount;
+  $('resultTitle').textContent = '逐题对照 · ' + n + ' 条';
+  if (!n) results.append(node('p', '当前筛选条件下没有记录。', 'muted'));
+}
+
+function download(format) {
+  const json = format === 'json';
+  const data = json ? JSON.stringify(backup(), null, 2) : csvFor(rows, reviews, dataset);
+  const blob = new Blob([data], {type:json ? 'application/json' : 'text/csv;charset=utf-8'});
+  const a = node('a', '');
+  a.href = URL.createObjectURL(blob);
+  a.download = '人工抽检-' + dataset.slice(0, 8) + '-' + summaryFor(rows, reviews).reviewed + '条.' + format;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+
+async function restore(file) {
+  if (!file) return;
+  try {
+    if (file.size > 5 * 1024 * 1024) throw Error('请使用本页导出的 JSON 备份。');
+    const imported = verifyBackup(JSON.parse(await file.text()), rows, dataset);
+    if (reviews.some(r => r.score !== null || r.note) &&
+        !confirm('恢复备份将替换当前浏览器中的本批评分和备注。确定继续吗？')) return;
+    reviews = imported;
+    persist();
+    navigate(Math.max(0, pendingIndex()));
+    $('notice').textContent = '已恢复本批备份。';
+  } catch (err) {
+    $('notice').textContent = err instanceof SyntaxError ? '无法解析备份，请选择完整的 JSON 文件。' : err.message;
+  } finally {
+    $('file').value = '';
+  }
+}
+
+async function init() {
+  if (!Array.isArray(rows) || !rows.length || new Set(rows.map(r => r.id)).size !== rows.length) {
+    throw Error('样本为空或题号重复，请检查评测数据。');
+  }
+  if (!globalThis.crypto?.subtle) throw Error('浏览器无法核验数据批次。请用新版浏览器直接打开本地 HTML 文件。');
+  dataset = await fingerprint(rows);
+  key = schema + ':' + dataset;
+  $('batch').textContent = '批次 ' + dataset.slice(0, 8);
+  reviews = rows.map(r => ({id:r.id, score:null, note:'', updated_at:null}));
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved !== null) {
+      reviews = verifyBackup(JSON.parse(saved), rows, dataset);
+      $('storage').textContent = '已恢复当前浏览器的评分和备注。';
+    } else $('storage').textContent = '评分与备注将自动保存在本机。';
+  } catch {
+    $('storage').textContent = '无法读取本机进度。可从 JSON 备份恢复。';
+    $('storage').classList.add('warn');
+  }
+  current = Math.max(0, pendingIndex());
+  $('note').oninput = () => {
+    Object.assign(reviews[current], {note:$('note').value, updated_at:new Date().toISOString()});
+    persist();
+  };
+  $('pass').onclick = () => changeScore(1);
+  $('fail').onclick = () => changeScore(0);
+  $('clear').onclick = () => changeScore(null);
+  $('prev').onclick = () => navigate(current - 1);
+  $('next').onclick = () => navigate(current + 1);
+  $('advance').onclick = advance;
+  $('switch').onclick = switchView;
+  $('filter').onchange = drawResults;
+  $('json').onclick = () => download('json');
+  $('csv').onclick = () => download('csv');
+  $('restore').onclick = () => $('file').click();
+  $('file').onchange = () => restore($('file').files[0]);
+  $('tools').hidden = $('status').hidden = false;
+  drawItem();
+}
+
+init().catch(err => { $('error').textContent = err.message; });
+</script>
+</body>
+</html>
