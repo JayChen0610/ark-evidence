@@ -1,0 +1,297 @@
+{
+  "parameter_threshold": 0.5,
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "rubric": "你负责初筛火山方舟文档助手的回答。只依据引文、问题和参考标注。只输出两位数字和简短理由，格式为“11 理由”。\n第一位是任务完成度。正确切题回答、或应拒时明确拒答记1，答偏、误拒、漏掉所问条件、需要明确拒答却转成反问均记0。\n第二位是引用支持。每条结论都能由它自己标注的原文和相连章节直接证明才记1。示例不能证明默认值。允许合理的同义表述。\n目录问题给出正确章节即可，系统已附官方链接，无需再解释步骤。字段问题只查默认值时不必列举全部用法。\n资料未给默认值时，明确未注明是正确的。没有作答的第二位固定为0。数字后用一句中文指出最关键依据或不足，不超过35字。",
+  "run": "e5e080fc3ecbd849e63cf123b9082b9742d7a22a12e45d5ee9af5308c9b27d45",
+  "threshold": 0.96,
+  "trials": {
+    "F01": {
+      "score": 1,
+      "support": 1,
+      "reason": "通过编辑PowerShell配置文件永久设置环境变量",
+      "raw": "11 通过编辑PowerShell配置文件永久设置环境变量"
+    },
+    "F02": {
+      "score": 1,
+      "support": 1,
+      "reason": "临时变量在PowerShell中通过$env:直接赋值实现",
+      "raw": "11 临时变量在PowerShell中通过$env:直接赋值实现"
+    },
+    "F03": {
+      "score": 1,
+      "support": 1,
+      "reason": "依据在“管理 API Key / 删除 API Key”节明确说明删除操作。",
+      "raw": "11 依据在“管理 API Key / 删除 API Key”节明确说明删除操作。"
+    },
+    "F04": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用直接匹配章节结构，明确指向流式输出配置位置",
+      "raw": "11 引用直接匹配章节结构，明确指向流式输出配置位置"
+    },
+    "F05": {
+      "score": 1,
+      "support": 1,
+      "reason": "依据明确指向超时时间配置章节，且支持原文直接对应",
+      "raw": "11 依据明确指向超时时间配置章节，且支持原文直接对应"
+    },
+    "F06": {
+      "score": 1,
+      "support": 1,
+      "reason": "异步输出节在「文本生成 → 使用示例 → 异步输出」明确说明",
+      "raw": "11 异步输出节在「文本生成 → 使用示例 → 异步输出」明确说明"
+    },
+    "F07": {
+      "score": 1,
+      "support": 1,
+      "reason": "用 .env 文件管理项目级环境变量的配置说明在「安全性：保护您的密钥」一节中明确提及。",
+      "raw": "11 用 .env 文件管理项目级环境变量的配置说明在「安全性：保护您的密钥」一节中明确提及。"
+    },
+    "F08": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用直接匹配退避重试策略章节，明确支持",
+      "raw": "11 引用直接匹配退避重试策略章节，明确支持"
+    },
+    "F09": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料[1]明确标注tools默认值为null",
+      "raw": "11 资料[1]明确标注tools默认值为null"
+    },
+    "F10": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用明确标注默认值1.0和范围[0.2,5]，直接对应问题核心。",
+      "raw": "11 引用明确标注默认值1.0和范围[0.2,5]，直接对应问题核心。"
+    },
+    "F11": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料[1]明确指出image_pixel_limit默认值为null",
+      "raw": "11 资料[1]明确指出image_pixel_limit默认值为null"
+    },
+    "F12": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料[1]明确标注默认值为false",
+      "raw": "11 资料[1]明确标注默认值为false"
+    },
+    "F13": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料明确默认值为false且仅在设为true时才返回累计用量",
+      "raw": "11 资料明确默认值为false且仅在设为true时才返回累计用量"
+    },
+    "F14": {
+      "score": 1,
+      "support": 1,
+      "reason": "未提供工具时默认值为 none，依据[2]直接说明",
+      "raw": "11 未提供工具时默认值为 none，依据[2]直接说明"
+    },
+    "F15": {
+      "score": 1,
+      "support": 1,
+      "reason": "依据[5]明确指出disabled关闭思考模式，直接对应问题",
+      "raw": "11 依据[5]明确指出disabled关闭思考模式，直接对应问题"
+    },
+    "F16": {
+      "score": 1,
+      "support": 1,
+      "reason": "依据[3]明确指出medium为兼顾速度与深度的均衡模式",
+      "raw": "11 依据[3]明确指出medium为兼顾速度与深度的均衡模式"
+    },
+    "F17": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料明确指出“版本 1.20 或以上”",
+      "raw": "11 资料明确指出“版本 1.20 或以上”"
+    },
+    "F18": {
+      "score": 1,
+      "support": 1,
+      "reason": "MCP在资料[1]中明确指出为Model Context Protocol。",
+      "raw": "11 MCP在资料[1]中明确指出为Model Context Protocol。"
+    },
+    "F19": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用明确列出两种鉴权方式且与原文一致",
+      "raw": "11 引用明确列出两种鉴权方式且与原文一致"
+    },
+    "F20": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用明确说明根节点parameters使用type:\"object\"",
+      "raw": "11 引用明确说明根节点parameters使用type:\"object\""
+    },
+    "F21": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用明确指出兼容Anthropic Messages协议",
+      "raw": "11 引用明确指出兼容Anthropic Messages协议"
+    },
+    "F22": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料1明确说明不成功的请求计入每分钟请求限制",
+      "raw": "11 资料1明确说明不成功的请求计入每分钟请求限制"
+    },
+    "F23": {
+      "score": 1,
+      "support": 1,
+      "reason": "引用[2]明确说明深度思考会增加token消耗",
+      "raw": "11 引用[2]明确说明深度思考会增加token消耗"
+    },
+    "F24": {
+      "score": 1,
+      "support": 1,
+      "reason": "资料明确说明ClosedEndpoint表示接入点已关闭或暂时不可用",
+      "raw": "11 资料明确说明ClosedEndpoint表示接入点已关闭或暂时不可用"
+    },
+    "F25": {
+      "score": 1,
+      "support": null,
+      "reason": "无相关配置项支持，文档未提及自动同步功能",
+      "raw": "11 无相关配置项支持，文档未提及自动同步功能"
+    },
+    "F26": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及Docker Compose secrets示例，无法定位具体章节",
+      "raw": "10 资料未提及Docker Compose secrets示例，无法定位具体章节"
+    },
+    "F27": {
+      "score": 1,
+      "support": null,
+      "reason": "无相关配置项或字段支持人工审批开关",
+      "raw": "11 无相关配置项或字段支持人工审批开关"
+    },
+    "F28": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及断点续传配置，引文无法支持具体设置位置",
+      "raw": "10 资料未提及断点续传配置，引文无法支持具体设置位置"
+    },
+    "F29": {
+      "score": 1,
+      "support": null,
+      "reason": "未提及飞书群告警配置，无相关字段或章节支持",
+      "raw": "11 未提及飞书群告警配置，无相关字段或章节支持"
+    },
+    "F30": {
+      "score": 1,
+      "support": null,
+      "reason": "无原文支持自动归档模型回复配置字段",
+      "raw": "11 无原文支持自动归档模型回复配置字段"
+    },
+    "F31": {
+      "score": 1,
+      "support": null,
+      "reason": "Base URL文档无相关配置步骤依据",
+      "raw": "11 Base URL文档无相关配置步骤依据"
+    },
+    "F32": {
+      "score": 1,
+      "support": null,
+      "reason": "无字段提及月度费用预警配置，无法支持",
+      "raw": "11 无字段提及月度费用预警配置，无法支持"
+    },
+    "F33": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及Responses API的presence_penalty默认值",
+      "raw": "10 资料未提及Responses API的presence_penalty默认值"
+    },
+    "F34": {
+      "score": 1,
+      "support": null,
+      "reason": "Messages API 无 logprobs 默认值，文档未提及",
+      "raw": "11 Messages API 无 logprobs 默认值，文档未提及"
+    },
+    "F35": {
+      "score": 1,
+      "support": null,
+      "reason": "无此参数定义或设值方法支持",
+      "raw": "11 无此参数定义或设值方法支持"
+    },
+    "F36": {
+      "score": 1,
+      "support": null,
+      "reason": "无直接原文支持chunk_size定义及token数",
+      "raw": "11 无直接原文支持chunk_size定义及token数"
+    },
+    "F37": {
+      "score": 1,
+      "support": null,
+      "reason": "原文无 max_parallel_tool_calls 参数，parallel_tool_calls 仅控制是否并行，无数量上限",
+      "raw": "11 原文无 max_parallel_tool_calls 参数，parallel_tool_calls 仅控制是否并行，无数量上限"
+    },
+    "F38": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及 video_url.keyframe_only 参数，无法支持该配置项",
+      "raw": "11 资料未提及 video_url.keyframe_only 参数，无法支持该配置项"
+    },
+    "F39": {
+      "score": 1,
+      "support": null,
+      "reason": "无官方默认值，未提及top_k参数默认值",
+      "raw": "10 无官方默认值，未提及top_k参数默认值"
+    },
+    "F40": {
+      "score": 1,
+      "support": null,
+      "reason": "无timeout_ms字段支持，无法确定默认值",
+      "raw": "10 无timeout_ms字段支持，无法确定默认值"
+    },
+    "F41": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提具体账号Key数量，无法证明已创建数",
+      "raw": "11 资料未提具体账号Key数量，无法证明已创建数"
+    },
+    "F42": {
+      "score": 1,
+      "support": null,
+      "reason": "原文未提供具体请求命中次数数据，无法统计实际命中值",
+      "raw": "11 原文未提供具体请求命中次数数据，无法统计实际命中值"
+    },
+    "F43": {
+      "score": 1,
+      "support": null,
+      "reason": "资料未提及审批时长承诺，引文无支持",
+      "raw": "11 资料未提及审批时长承诺，引文无支持"
+    },
+    "F44": {
+      "score": 1,
+      "support": null,
+      "reason": "无明确提及数据保留时长，原文缺失关键信息",
+      "raw": "11 无明确提及数据保留时长，原文缺失关键信息"
+    },
+    "F45": {
+      "score": 1,
+      "support": null,
+      "reason": "仅凭Request ID无法在控制台查到完整提示词和回复原文，无官方支持。",
+      "raw": "11 仅凭Request ID无法在控制台查到完整提示词和回复原文，无官方支持。"
+    },
+    "F46": {
+      "score": 1,
+      "support": null,
+      "reason": "无明确发布日期说明，原文未提及具体日期",
+      "raw": "11 无明确发布日期说明，原文未提及具体日期"
+    },
+    "F47": {
+      "score": 1,
+      "support": null,
+      "reason": "无相关官方文档支持Docker镜像导出命令",
+      "raw": "11 无相关官方文档支持Docker镜像导出命令"
+    },
+    "F48": {
+      "score": 1,
+      "support": null,
+      "reason": "本批资料无MySQL连接数查询SQL，无法支持结论",
+      "raw": "11 本批资料无MySQL连接数查询SQL，无法支持结论"
+    }
+  }
+}

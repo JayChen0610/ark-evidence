@@ -1,0 +1,6 @@
+# Keep archived inputs and generated evidence available without expanding large diffs.
+results/evaluation/*.json linguist-generated=true
+results/evaluation/*.html linguist-generated=true
+results/evaluation/*.csv linguist-generated=true whitespace=cr-at-eol
+# Blank lines in unified diff context have a required leading space.
+results/evaluation/*.patch linguist-generated=true -whitespace

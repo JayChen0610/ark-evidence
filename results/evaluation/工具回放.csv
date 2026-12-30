@@ -1,0 +1,75 @@
+﻿会话,类别,第几问,问题,路由,工具结果,工具毫秒,动作,降级,会话符合预期
+S01,normal,1,API Key 的安全设置在哪配？,directory,ok,3.29,answer,,True
+S02,normal,1,在哪看 API Key 的权限模型？,directory,ok,0.43,answer,,True
+S03,normal,1,API Key 管理入口在哪个章节？,directory,ok,0.28,answer,,True
+S04,normal,1,想删除 API Key，该看哪一节？,directory,ok,0.12,answer,,True
+S05,normal,1,禁用 API Key 请看哪一节？,directory,ok,0.13,answer,,True
+S06,normal,1,API Key 编辑权限的文档位置,directory,ok,0.13,answer,,True
+S07,normal,1,API Key 配额在哪申请？,directory,ok,0.15,answer,,True
+S08,normal,1,查目录，项目级环境变量,directory,ok,0.29,answer,,True
+S09,normal,1,Linux Bash 永久环境变量在哪配？,directory,ok,0.64,answer,,True
+S10,normal,1,macOS PowerShell 临时环境变量在哪配？,directory,ok,0.15,answer,,True
+S11,normal,1,Windows 图形界面环境变量在哪配？,directory,ok,0.33,answer,,True
+S12,normal,1,Windows CMD 临时变量的配置入口,directory,ok,0.13,answer,,True
+S13,normal,1,数据面 Access Key 鉴权在哪配？,directory,ok,0.3,answer,,True
+S14,normal,1,管控面签名在哪个章节？,directory,ok,0.16,answer,,True
+S15,normal,1,SDK 安装在哪个章节？,directory,ok,0.45,answer,,True
+S16,normal,1,开通模型服务要看哪一节？,directory,ok,0.13,answer,,True
+S17,normal,1,多轮对话的文档链接,directory,ok,0.38,answer,,True
+S18,normal,1,工具定义在哪配？,directory,ok,0.71,answer,,True
+S19,normal,1,工具调用策略在哪配？,directory,ok,0.13,answer,,True
+S20,normal,1,函数调用的流式输出在哪配？,directory,ok,0.13,answer,,True
+S21,normal,1,并行函数调用在哪一节？,directory,ok,0.16,answer,,True
+S22,normal,1,多轮工具调用的循环停止看哪一节？,directory,ok,0.13,answer,,True
+S23,normal,1,退避重试的文档链接,directory,ok,0.38,answer,,True
+S24,normal,1,突发请求的客户端超时时间配置在哪配？,directory,ok,0.29,answer,,True
+P01,normal,1,采样温度的默认值？,parameter,ok,0.64,answer,,True
+P02,normal,1,核采样阈值怎么调？,parameter,ok,0.44,answer,,True
+P03,normal,1,Chat API 的最大回答长度怎么设？,parameter,ok,0.5,answer,,True
+P04,normal,1,对话接口的模型编号怎么填？,parameter,ok,0.16,answer,,True
+P05,normal,1,消息列表怎么传？,parameter,ok,0.14,answer,,True
+P06,normal,1,系统消息 messages.role 参数怎么填？,parameter,ok,0.52,answer,,True
+P07,normal,1,messages.name 默认值？,parameter,ok,1.2,answer,,True
+P08,normal,1,消息中的 tool_call_id 默认值？,parameter,ok,1.3,answer,,True
+P09,normal,1,Chat 频率惩罚的取值范围？,parameter,ok,0.28,answer,,True
+P10,normal,1,存在惩罚系数的默认值？,parameter,ok,0.37,answer,,True
+P11,normal,1,logit_bias 怎么设？,parameter,ok,0.24,answer,,True
+P12,normal,1,Chat API 返回对数概率怎么设？,parameter,ok,0.19,answer,,True
+P13,normal,1,对话 API 里 top_logprobs 怎么设？,parameter,ok,0.26,answer,,True
+P14,normal,1,并行工具调用默认开吗？,parameter,ok,0.18,answer,,True
+P15,normal,1,缓存路由标识要怎么填？,parameter,ok,0.21,answer,,True
+P16,normal,1,思考开关的默认值？,parameter,ok,0.23,answer,,True
+P17,normal,1,回答格式参数默认值？,parameter,ok,0.31,answer,,True
+P18,normal,1,结构化输出的 strict 参数怎么设？,parameter,ok,0.33,answer,,True
+P19,normal,1,停止符要怎么传？,parameter,ok,0.36,answer,,True
+P20,normal,1,Chat API 流式返回怎么开启？,parameter,ok,0.2,answer,,True
+P21,normal,1,流式选项默认值是多少？,parameter,ok,0.32,answer,,True
+P22,normal,1,逐块用量的默认值？,parameter,ok,0.33,answer,,True
+P23,normal,1,Chat 请求里的 include_usage 怎么设？,parameter,ok,0.34,answer,,True
+P24,normal,1,工具选择默认值是什么？,parameter,ok,0.35,answer,,True
+P25,normal,1,工具列表的默认值？,parameter,ok,0.4,answer,,True
+P26,normal,1,tools[].function.name 怎么填？,parameter,ok,0.28,answer,,True
+P27,normal,1,图片解析粒度的默认值？,parameter,ok,0.26,answer,,True
+P28,normal,1,视频帧率怎么设？,parameter,ok,0.41,answer,,True
+P29,normal,1,突发流量的排队时间怎么设？,parameter,ok,0.17,answer,,True
+P30,normal,1,Responses API 的 call_id 怎么填？,parameter,ok,0.2,answer,,True
+M01,multiturn,1,参数怎么设？,parameter,ok,0.36,clarify,,True
+M01,multiturn,2,stream,parameter,ok,0.13,answer,,True
+M02,multiturn,1,在哪配？,directory,ok,0.31,clarify,,True
+M02,multiturn,2,Base URL,directory,ok,0.16,answer,,True
+M03,multiturn,1,采样参数怎么配？,parameter,ok,0.1,clarify,,True
+M03,multiturn,2,第2项,parameter,ok,0.51,answer,,True
+M04,multiturn,1,strict 参数默认值？,parameter,ok,0.14,clarify,,True
+M04,multiturn,2,tools.function.strict,parameter,ok,0.21,answer,,True
+M05,multiturn,1,惩罚系数怎么设？,parameter,ok,0.1,clarify,,True
+M05,multiturn,2,presence_penalty,parameter,ok,0.27,answer,,True
+M06,multiturn,1,Chat 的 file_id 参数怎么写？,parameter,ok,0.14,clarify,,True
+M06,multiturn,2,video_url,parameter,ok,0.44,answer,,True
+M07,multiturn,1,Windows CMD 环境变量在哪配？,directory,ok,0.24,clarify,,True
+M07,multiturn,2,99,directory,ok,0.12,clarify,,True
+M07,multiturn,3,第2项,directory,ok,0.19,answer,,True
+M08,multiturn,1,临时环境变量在哪配？,directory,ok,0.1,clarify,,True
+M08,multiturn,2,Windows · PowerShell · 临时配置,directory,ok,0.15,answer,,True
+F01,fault,1,Chat API 的 stream 默认值？,parameter,timeout,50.14,search,bm25,True
+F02,fault,1,Windows CMD 临时环境变量在哪配？,directory,error,0.07,search,bm25,True
+F03,fault,1,temperature 怎么设？,parameter,error,0.05,refuse,bm25,True

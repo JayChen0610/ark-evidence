@@ -1,0 +1,367 @@
+{
+  "policy": {
+    "prompt": "A",
+    "threshold": 0.96,
+    "parameter_threshold": 0.5,
+    "depth": 3
+  },
+  "stages": {
+    "普通检索基线复跑": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 22,
+      "accepted": 45,
+      "wrong": 1,
+      "error_rate": 0.020833333333333332,
+      "correct_refusals": 24,
+      "forced": 0,
+      "forced_rate": 0.0,
+      "uncovered_refusal": 1.0,
+      "false_rejections": 2,
+      "false_refusal": 0.08333333333333333,
+      "refused": 26,
+      "refusal": 0.5416666666666666,
+      "supported": 21,
+      "support": 0.9545454545454546,
+      "intact": 22,
+      "failures": {
+        "检索失败": 3,
+        "理解失败": 0,
+        "表达失败": 0
+      }
+    },
+    "接入工具 A": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 26,
+      "accepted": 44,
+      "wrong": 2,
+      "error_rate": 0.041666666666666664,
+      "correct_refusals": 20,
+      "forced": 2,
+      "forced_rate": 0.08333333333333333,
+      "uncovered_refusal": 0.8333333333333334,
+      "false_rejections": 0,
+      "false_refusal": 0.0,
+      "refused": 20,
+      "refusal": 0.4166666666666667,
+      "supported": 24,
+      "support": 0.9230769230769231,
+      "intact": 26,
+      "failures": {
+        "检索失败": 0,
+        "理解失败": 4,
+        "表达失败": 0
+      }
+    },
+    "接入工具 B": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 26,
+      "accepted": 44,
+      "wrong": 2,
+      "error_rate": 0.041666666666666664,
+      "correct_refusals": 20,
+      "forced": 2,
+      "forced_rate": 0.08333333333333333,
+      "uncovered_refusal": 0.8333333333333334,
+      "false_rejections": 0,
+      "false_refusal": 0.0,
+      "refused": 20,
+      "refusal": 0.4166666666666667,
+      "supported": 24,
+      "support": 0.9230769230769231,
+      "intact": 26,
+      "failures": {
+        "检索失败": 0,
+        "理解失败": 4,
+        "表达失败": 0
+      }
+    },
+    "初选 0.50": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 24,
+      "accepted": 48,
+      "wrong": 0,
+      "error_rate": 0.0,
+      "correct_refusals": 24,
+      "forced": 0,
+      "forced_rate": 0.0,
+      "uncovered_refusal": 1.0,
+      "false_rejections": 0,
+      "false_refusal": 0.0,
+      "refused": 24,
+      "refusal": 0.5,
+      "supported": 24,
+      "support": 1.0,
+      "intact": 24,
+      "failures": {
+        "检索失败": 0,
+        "理解失败": 0,
+        "表达失败": 0
+      }
+    },
+    "首次留出 H": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 23,
+      "accepted": 41,
+      "wrong": 2,
+      "error_rate": 0.041666666666666664,
+      "correct_refusals": 20,
+      "forced": 2,
+      "forced_rate": 0.08333333333333333,
+      "uncovered_refusal": 0.8333333333333334,
+      "false_rejections": 3,
+      "false_refusal": 0.125,
+      "refused": 23,
+      "refusal": 0.4791666666666667,
+      "supported": 21,
+      "support": 0.9130434782608695,
+      "intact": 23,
+      "failures": {
+        "检索失败": 1,
+        "理解失败": 4,
+        "表达失败": 2
+      }
+    },
+    "H 只改阈值": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 21,
+      "accepted": 45,
+      "wrong": 0,
+      "error_rate": 0.0,
+      "correct_refusals": 24,
+      "forced": 0,
+      "forced_rate": 0.0,
+      "uncovered_refusal": 1.0,
+      "false_rejections": 3,
+      "false_refusal": 0.125,
+      "refused": 27,
+      "refusal": 0.5625,
+      "supported": 21,
+      "support": 1.0,
+      "intact": 21,
+      "failures": {
+        "检索失败": 1,
+        "理解失败": 0,
+        "表达失败": 2
+      }
+    },
+    "新题 F 首测": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 26,
+      "accepted": 45,
+      "wrong": 3,
+      "error_rate": 0.0625,
+      "correct_refusals": 22,
+      "forced": 2,
+      "forced_rate": 0.08333333333333333,
+      "uncovered_refusal": 0.9166666666666666,
+      "false_rejections": 0,
+      "false_refusal": 0.0,
+      "refused": 22,
+      "refusal": 0.4583333333333333,
+      "supported": 23,
+      "support": 0.8846153846153846,
+      "intact": 26,
+      "failures": {
+        "检索失败": 1,
+        "理解失败": 2,
+        "表达失败": 0
+      }
+    },
+    "修复后回归": {
+      "total": 144,
+      "positive": 72,
+      "negative": 72,
+      "answered": 70,
+      "accepted": 142,
+      "wrong": 0,
+      "error_rate": 0.0,
+      "correct_refusals": 72,
+      "forced": 0,
+      "forced_rate": 0.0,
+      "uncovered_refusal": 1.0,
+      "false_rejections": 2,
+      "false_refusal": 0.027777777777777776,
+      "refused": 74,
+      "refusal": 0.5138888888888888,
+      "supported": 70,
+      "support": 1.0,
+      "intact": 70,
+      "failures": {
+        "检索失败": 0,
+        "理解失败": 0,
+        "表达失败": 2
+      }
+    },
+    "独立首测 V": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 21,
+      "accepted": 43,
+      "wrong": 2,
+      "error_rate": 0.041666666666666664,
+      "correct_refusals": 24,
+      "forced": 0,
+      "forced_rate": 0.0,
+      "uncovered_refusal": 1.0,
+      "false_rejections": 3,
+      "false_refusal": 0.125,
+      "refused": 27,
+      "refusal": 0.5625,
+      "supported": 19,
+      "support": 0.9047619047619048,
+      "intact": 21,
+      "failures": {
+        "检索失败": 3,
+        "理解失败": 2,
+        "表达失败": 0
+      }
+    },
+    "V 同题复测": {
+      "total": 48,
+      "positive": 24,
+      "negative": 24,
+      "answered": 24,
+      "accepted": 48,
+      "wrong": 0,
+      "error_rate": 0.0,
+      "correct_refusals": 24,
+      "forced": 0,
+      "forced_rate": 0.0,
+      "uncovered_refusal": 1.0,
+      "false_rejections": 0,
+      "false_refusal": 0.0,
+      "refused": 24,
+      "refusal": 0.5,
+      "supported": 24,
+      "support": 1.0,
+      "intact": 24,
+      "failures": {
+        "检索失败": 0,
+        "理解失败": 0,
+        "表达失败": 0
+      }
+    }
+  },
+  "tools": {
+    "verification": "local_model",
+    "policy": {
+      "prompt": "A",
+      "threshold": 0.96,
+      "parameter_threshold": 0.5,
+      "depth": 3
+    },
+    "fault_deadline_ms": 40.0,
+    "injected_delay_ms": 400.0,
+    "summary": {
+      "users": 65,
+      "sessions": 65,
+      "questions": 74,
+      "calls": 74,
+      "success": 71,
+      "statuses": {
+        "ok": 71,
+        "timeout": 1,
+        "error": 2
+      },
+      "fallbacks": 3,
+      "success_rate": 0.9594594594594594,
+      "questions_per_user": 1.1384615384615384,
+      "questions_per_session": 1.1384615384615384,
+      "tool_p95_ms": 1.2
+    },
+    "groups": {
+      "normal": {
+        "users": 54,
+        "sessions": 54,
+        "questions": 54,
+        "calls": 54,
+        "success": 54,
+        "statuses": {
+          "ok": 54
+        },
+        "fallbacks": 0,
+        "success_rate": 1.0,
+        "questions_per_user": 1.0,
+        "questions_per_session": 1.0,
+        "tool_p95_ms": 1.2
+      },
+      "multiturn": {
+        "users": 8,
+        "sessions": 8,
+        "questions": 17,
+        "calls": 17,
+        "success": 17,
+        "statuses": {
+          "ok": 17
+        },
+        "fallbacks": 0,
+        "success_rate": 1.0,
+        "questions_per_user": 2.125,
+        "questions_per_session": 2.125,
+        "tool_p95_ms": 0.51
+      },
+      "fault": {
+        "users": 3,
+        "sessions": 3,
+        "questions": 3,
+        "calls": 3,
+        "success": 0,
+        "statuses": {
+          "timeout": 1,
+          "error": 2
+        },
+        "fallbacks": 3,
+        "success_rate": 0.0,
+        "questions_per_user": 1.0,
+        "questions_per_session": 1.0,
+        "tool_p95_ms": 50.14
+      }
+    },
+    "checks": {
+      "passed": 65,
+      "total": 65,
+      "failed_ids": []
+    }
+  },
+  "sample_size": 36,
+  "calibration": {
+    "total": 36,
+    "reviewed": 36,
+    "comparable": 36,
+    "agree": 33,
+    "false_pass": 0,
+    "false_fail": 3,
+    "agreement": 0.9166666666666666,
+    "dataset": "2773dd84fc589550abbbcc2685248d9ed54ca00759154ff2497b743b4c414534",
+    "source_sha256": "f67df4f6261dca0e2546d08dd290ab18e3b7334deae6dde7b9e4afbd49cb4a79",
+    "both_pass": 29,
+    "both_fail": 4,
+    "disagreements": [
+      "F25",
+      "H25",
+      "H37"
+    ],
+    "action_conflicts": [
+      "D02",
+      "D16",
+      "H03",
+      "H17",
+      "H20"
+    ]
+  }
+}

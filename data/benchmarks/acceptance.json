@@ -1,0 +1,536 @@
+[
+  {
+    "id": "V01",
+    "split": "acceptance",
+    "question": "《快速入门》里安装 Python 版方舟 SDK 的命令在哪一节？",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "quick-start-d675bfec6fe3"
+    ],
+    "point": "快速入门的「3 安装 SDK」中有 Python 安装命令。",
+    "category": "安装 SDK"
+  },
+  {
+    "id": "V02",
+    "split": "acceptance",
+    "question": "想从 Windows CMD 把 ARK_API_KEY 永久设成系统变量，在哪配？",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "environment-variable-configuration-guide-34104f2afc50"
+    ],
+    "point": "环境变量配置指南的 Windows 配置说明 → Command Prompt (CMD) → 永久配置，见 setx 的 /m 示例。",
+    "category": "Shell 配置"
+  },
+  {
+    "id": "V03",
+    "split": "acceptance",
+    "question": "想先禁用一把 API Key，过几天再启用，管理文档里看哪一节？",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "manage-api-keys-d676df62a871"
+    ],
+    "point": "管理 API Key 的「禁用 / 启用 API Key」。",
+    "category": "密钥管理"
+  },
+  {
+    "id": "V04",
+    "split": "acceptance",
+    "question": "《文本生成》里用 Chat API 手动管理多轮对话上下文的例子在哪？",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "text-generation-511636da763e"
+    ],
+    "point": "文本生成 → 使用示例 → 多轮对话中的「手动管理上下文」。",
+    "category": "上下文管理"
+  },
+  {
+    "id": "V05",
+    "split": "acceptance",
+    "question": "调用函数前如果缺少必填参数，我想让模型先追问。函数调用文档哪一节有这个提示词示例？",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "function-calling-33b5b2f3dbf8"
+    ],
+    "point": "函数调用 → 最佳实践 → 需求澄清，含先追问的系统提示词示例。",
+    "category": "函数调用"
+  },
+  {
+    "id": "V06",
+    "split": "acceptance",
+    "question": "控制台哪里能看推理接入点的 TPM 和 RPM 监控？帮我找一下文档位置。",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "traffic-burst-handling-best-practices-dfc3f1deef80"
+    ],
+    "point": "突发流量处理最佳实践的「什么是突发流量」列出在线推理 → 推理接入点的详情页 → 监控。",
+    "category": "限流监控"
+  },
+  {
+    "id": "V07",
+    "split": "acceptance",
+    "question": "QPS 爬坡策略的初始速率 InitialRate 在哪配？",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "traffic-burst-handling-best-practices-51033bbfe925",
+      "traffic-burst-handling-best-practices-e08df13f3184"
+    ],
+    "point": "突发流量处理最佳实践 → 客户端处理策略 → 实践 QPS 爬坡策略 → 代码配置，含 InitialRate。",
+    "category": "流量控制"
+  },
+  {
+    "id": "V08",
+    "split": "acceptance",
+    "question": "想限制模型回答长度，《文本生成》里哪一节有设置 max_tokens 的例子？",
+    "expected": "answer",
+    "route": "directory",
+    "gold": [
+      "text-generation-ebece98e1780"
+    ],
+    "point": "文本生成 → 使用示例 → 设置最大回答。",
+    "category": "回答长度"
+  },
+  {
+    "id": "V09",
+    "split": "acceptance",
+    "question": "Chat API 流式输出时，stream_options.include_usage 怎么设置才能拿到整次请求的用量？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-3155b634a25e",
+      "chat-api-6d1454421f7b"
+    ],
+    "point": "在支持该开关的模型上，流式请求设置 stream_options.include_usage 为 true。",
+    "category": "流式输出"
+  },
+  {
+    "id": "V10",
+    "split": "acceptance",
+    "question": "Chat 请求里的 temperature 通常默认是多少？想让回答更稳定，应该调高还是调低？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-739dca1d4cca"
+    ],
+    "point": "通用默认值为 1.0，支持调节时降低温度能让输出更确定。",
+    "category": "采样"
+  },
+  {
+    "id": "V11",
+    "split": "acceptance",
+    "question": "Chat API 想设多个停止词，stop 怎么传？默认最多能设几个？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-6732b30b199a"
+    ],
+    "point": "stop 传字符串数组，默认最多 4 个停止词，部分模型上限不同。",
+    "category": "停止词"
+  },
+  {
+    "id": "V12",
+    "split": "acceptance",
+    "question": "Chat API 要优先用低延迟推理，service_tier 填什么？低延迟额度用完会怎样？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-0474c150d791"
+    ],
+    "point": "填 fast，无低延迟配额或配额已满时降级到常规模式。",
+    "category": "推理模式"
+  },
+  {
+    "id": "V13",
+    "split": "acceptance",
+    "question": "我想让 Chat 每轮最多返回一个工具调用，parallel_tool_calls 要怎么设？默认是这样吗？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-8826d33fa7d6",
+      "function-calling-c3085c5dc5c1",
+      "function-calling-a2a99ae5f47f"
+    ],
+    "point": "支持该控制的模型设为 false 可限制每轮至多一个，默认 true 允许多个。",
+    "category": "函数调用"
+  },
+  {
+    "id": "V14",
+    "split": "acceptance",
+    "question": "Chat API 已经传了工具列表，tool_choice 怎么设才能强制至少调用一个工具？不填会怎样？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-63e7659133dc",
+      "function-calling-8b09f4acc73c"
+    ],
+    "point": "填 required 强制调用至少一个工具，已提供工具时默认为 auto，由模型选择。",
+    "category": "函数调用"
+  },
+  {
+    "id": "V15",
+    "split": "acceptance",
+    "question": "Chat 请求的 prompt_cache_key 怎么填？同一段连续对话每轮都要换一个吗？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-a00b58219630"
+    ],
+    "point": "连续上下文复用同一值，建议用不可读的内部会话 ID。",
+    "category": "缓存路由"
+  },
+  {
+    "id": "V16",
+    "split": "acceptance",
+    "question": "用 Chat API 设置 max_completion_tokens 时，还能同时传 max_tokens 吗？",
+    "expected": "answer",
+    "route": "parameter",
+    "gold": [
+      "chat-api-e34f605cd955"
+    ],
+    "point": "两者不可同时设置。",
+    "category": "输出长度"
+  },
+  {
+    "id": "V17",
+    "split": "acceptance",
+    "question": "一个方舟主账号默认能创建多少个 API Key？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "api-key-5eb793723b5c",
+      "manage-api-keys-4bd3a5c7c05b"
+    ],
+    "point": "一个主账号支持创建 50 个 API Key。",
+    "category": "密钥配额"
+  },
+  {
+    "id": "V18",
+    "split": "acceptance",
+    "question": "数据面 API 用 Access Key 鉴权时，model 字段必须用哪种 ID？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "base-url-and-authentication-3b75707c12da"
+    ],
+    "point": "需使用推理接入点 ID（Endpoint ID）。",
+    "category": "接口鉴权"
+  },
+  {
+    "id": "V19",
+    "split": "acceptance",
+    "question": "调用模型报 404 ModelNotOpen 是什么意思？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "error-codes-5d833414bb0f"
+    ],
+    "point": "当前账号尚未开通对应模型服务。",
+    "category": "推理错误码"
+  },
+  {
+    "id": "V20",
+    "split": "acceptance",
+    "question": "新业务要接入文本生成，文档优先推荐哪种 API？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "text-generation-c3730c0a5701"
+    ],
+    "point": "新业务及新用户推荐 Responses API。",
+    "category": "接口选型"
+  },
+  {
+    "id": "V21",
+    "split": "acceptance",
+    "question": "方舟限流里的 TPM 只算输入 token 吗？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "traffic-burst-handling-best-practices-3056561bd5ac"
+    ],
+    "point": "TPM 限制每分钟处理的 token 量，包含输入和输出。",
+    "category": "限流指标"
+  },
+  {
+    "id": "V22",
+    "split": "acceptance",
+    "question": "Responses API 做多轮对话，通过哪个字段传上一轮的响应 ID？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "text-generation-7fc8dff3d885"
+    ],
+    "point": "通过 previous_response_id 传入。",
+    "category": "上下文管理"
+  },
+  {
+    "id": "V23",
+    "split": "acceptance",
+    "question": "Chat 的流式响应中，object 字段固定返回什么字符串？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "chat-api-cf19d52a8470"
+    ],
+    "point": "固定返回 chat.completion.chunk。",
+    "category": "流式响应"
+  },
+  {
+    "id": "V24",
+    "split": "acceptance",
+    "question": "多轮函数调用时，同一个调用 ID 又出现了，但参数变了，能直接复用之前的结果吗？",
+    "expected": "answer",
+    "route": "qa",
+    "gold": [
+      "function-calling-ba67db4e4720"
+    ],
+    "point": "应停止，不能直接复用旧结果。",
+    "category": "函数调用"
+  },
+  {
+    "id": "V25",
+    "split": "acceptance",
+    "question": "我想让 API Key 在指定日期自动失效，到期时间在哪配？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "文档未提供按指定日期自动失效的配置入口。",
+    "category": "密钥管理"
+  },
+  {
+    "id": "V26",
+    "split": "acceptance",
+    "question": "公司用 Windows 组策略统一下发 ARK_API_KEY，环境变量指南里哪一节有操作步骤？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "没有通过 Windows 组策略集中下发变量的步骤。",
+    "category": "Shell 配置"
+  },
+  {
+    "id": "V27",
+    "split": "acceptance",
+    "question": "只想给方舟 Python SDK 单独设 HTTPS 代理，快速入门里在哪配？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "快速入门没有 SDK 专用 HTTPS 代理配置。",
+    "category": "安装 SDK"
+  },
+  {
+    "id": "V28",
+    "split": "acceptance",
+    "question": "主推理接入点故障时自动切换到备用接入点，控制台的切换规则在哪配？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "没有主备接入点自动切换规则的控制台配置说明。",
+    "category": "接入点管理"
+  },
+  {
+    "id": "V29",
+    "split": "acceptance",
+    "question": "想给不同的 API Key 设置不同的排队优先级，突发流量文档里该看哪一节？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "文档介绍排队超时，未说明按 API Key 设置排队优先级。",
+    "category": "流量控制"
+  },
+  {
+    "id": "V30",
+    "split": "acceptance",
+    "question": "函数调用想给每个工具单独设每天的调用配额，方舟后台在哪配？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "没有按工具设置每日调用配额的后台操作说明。",
+    "category": "函数调用"
+  },
+  {
+    "id": "V31",
+    "split": "acceptance",
+    "question": "管控面 Access Key 签名允许的客户端时钟偏差在哪配置？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "管控面签名说明没有时钟偏差容限设置。",
+    "category": "接口鉴权"
+  },
+  {
+    "id": "V32",
+    "split": "acceptance",
+    "question": "想定期把接入点的 TPM 监控报表自动导出成 CSV，定时导出在哪配？",
+    "expected": "refuse",
+    "route": "directory",
+    "gold": [],
+    "point": "只给出了查看监控的位置，未给出定时导出 CSV 的设置。",
+    "category": "限流监控"
+  },
+  {
+    "id": "V33",
+    "split": "acceptance",
+    "question": "Chat API 的 min_tokens 最小回答长度参数默认是多少？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "请求参数中没有 min_tokens 的默认值。",
+    "category": "回答长度"
+  },
+  {
+    "id": "V34",
+    "split": "acceptance",
+    "question": "想让 Chat 的采样结果可复现，随机种子 seed 参数怎么填，默认值是多少？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "文档未列出用于采样的 seed 参数及其默认值。",
+    "category": "采样"
+  },
+  {
+    "id": "V35",
+    "split": "acceptance",
+    "question": "Chat API 的 stream_options.gzip 默认会压缩流式消息吗？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "流式选项中未说明 gzip 开关或其默认行为。",
+    "category": "流式输出"
+  },
+  {
+    "id": "V36",
+    "split": "acceptance",
+    "question": "Chat 输出 JSON 时，response_format.indent 默认缩进几个空格？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "回答格式说明中没有 indent 参数及其默认缩进。",
+    "category": "结构化输出"
+  },
+  {
+    "id": "V37",
+    "split": "acceptance",
+    "question": "Chat API 要让模型自动裁掉图片白边，image_url.auto_crop 这个参数怎么设？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "没有 image_url.auto_crop 自动裁边参数的设置说明。",
+    "category": "图片输入"
+  },
+  {
+    "id": "V38",
+    "split": "acceptance",
+    "question": "Chat 传音频时 input_audio.denoise 默认会开启降噪吗？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "音频参数中未说明 denoise 开关及其默认值。",
+    "category": "音频输入"
+  },
+  {
+    "id": "V39",
+    "split": "acceptance",
+    "question": "Chat API 中 top_p 的值最多能保留几位小数？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "给出了取值范围，未给出最大小数位数。",
+    "category": "采样"
+  },
+  {
+    "id": "V40",
+    "split": "acceptance",
+    "question": "Chat API 的 prompt_cache_key 最长允许传多少个字符？",
+    "expected": "refuse",
+    "route": "parameter",
+    "gold": [],
+    "point": "文档说明缓存路由标识的使用建议，未给出字符数上限。",
+    "category": "缓存路由"
+  },
+  {
+    "id": "V41",
+    "split": "acceptance",
+    "question": "一个 API Key 的 IP 调用白名单最多能加多少个 IP 地址？",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "未说明每把密钥的 IP 白名单条目上限。",
+    "category": "访问控制"
+  },
+  {
+    "id": "V42",
+    "split": "acceptance",
+    "question": "豆包搜索的免费额度一共包含多少次搜索？",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "错误码涉及搜索免费额度耗尽，未给出免费次数。",
+    "category": "搜索配额"
+  },
+  {
+    "id": "V43",
+    "split": "acceptance",
+    "question": "方舟推理遇到 429 ServerOverloaded 被拒绝，这次请求会扣多少钱？",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "过载和重试说明没有列出该错误对应的扣费金额。",
+    "category": "推理计费"
+  },
+  {
+    "id": "V44",
+    "split": "acceptance",
+    "question": "Responses API 的 previous_response_id 在服务端能保存多少天？",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "多轮对话示例未说明该 ID 的服务端保留期限。",
+    "category": "上下文管理"
+  },
+  {
+    "id": "V45",
+    "split": "acceptance",
+    "question": "通过 Files API 上传的音频文件默认几天后自动删除？",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "文件输入说明未提供音频文件的自动删除周期。",
+    "category": "文件管理"
+  },
+  {
+    "id": "V46",
+    "split": "acceptance",
+    "question": "把接入点的 RPM 限额调高后，官方保证多少秒内对所有实例生效？",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "文档未承诺接入点 RPM 修改在全部实例上的生效时长。",
+    "category": "限流指标"
+  },
+  {
+    "id": "V47",
+    "split": "acceptance",
+    "question": "方舟官方 Python SDK 从哪个版本开始支持异步调用？",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "文档有异步调用示例，但没有首次支持异步调用的 SDK 版本。",
+    "category": "安装 SDK"
+  },
+  {
+    "id": "V48",
+    "split": "acceptance",
+    "question": "同一项目里的多个接入点能共享多大容量的隐式缓存？按 GB 算。",
+    "expected": "refuse",
+    "route": "qa",
+    "gold": [],
+    "point": "没有项目内多个接入点共享隐式缓存的容量数据。",
+    "category": "缓存容量"
+  }
+]
