@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>方舟文档助手评测报告 | Ark Evidence</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation report | Ark Evidence</title>
 <style>
-*{box-sizing:border-box}body{--ink:#14223b;--warm:#ad4622;--line:#d6d9dc;--muted:#526175;--green:#116654;margin:0;background:#f7f6f1;color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{--ink:#14223b;--warm:#ad4622;--line:#d6d9dc;--muted:#526175;--green:#116654;margin:0;background:#f7f6f1;color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 main,nav{width:min(1060px,92%);margin:auto}header{background:#13213c;color:#fff}
-nav,.row,.controls{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav{min-height:62px;font-size:14px}nav strong{font:23px Georgia,serif;margin-right:auto}nav strong:before{content:"◆";color:#ff9963;font:14px sans-serif;padding-right:12px}
+nav,.row,.controls{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav{min-height:62px;padding:12px 0;font-size:14px}nav strong{font:23px Georgia,serif;margin-right:auto}nav strong:before{content:"◆";color:#ff9963;font:14px sans-serif;padding-right:12px}
 a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}a:hover{color:#cb663f}
 section{margin:42px 0;border-top:1px solid var(--line);padding-top:26px}h1,h2,h3,p{margin:0}
 h1{font-size:clamp(29px,4.1vw,46px);letter-spacing:-1.2px;line-height:1.28;margin:11px 0 14px}
 h2{font-size:24px;letter-spacing:-.5px;line-height:1.4;margin-bottom:10px}h3{font-size:17px}p{max-width:850px;line-height:1.8}small,.meta,.sub{color:var(--muted);font-size:13px}.label{color:var(--warm);font-size:13px;font-weight:650;letter-spacing:1px}
 .hero{padding-top:45px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
-.metric{padding:20px 22px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric strong{display:block;font:500 clamp(29px,3.3vw,40px)/1.4 Georgia,serif;margin:6px 0 2px;letter-spacing:-1px}.pass{color:var(--green)}.fail{color:var(--warm)}.metric b{font-size:12px;margin-left:8px}.meta{margin-top:13px}.row{justify-content:space-between}.flex{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(245px,1fr);gap:30px;align-items:center}
+.metric{padding:20px 22px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric strong{display:block;font:500 clamp(29px,3.3vw,40px)/1.4 Georgia,serif;margin:6px 0 2px;letter-spacing:-1px}.pass{color:var(--green)}.fail{color:var(--warm)}.metric b{font-size:12px;margin-left:8px}.meta{margin-top:13px}.row{justify-content:space-between}.flex{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(315px,1fr);gap:30px;align-items:center}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 25px;margin:20px 0}.side{border-left:1px solid var(--line);padding-left:27px}
 .side p,.call p,details p{font-size:14px}.call{padding:16px 0;border-bottom:1px solid var(--line)}.call:last-child{border:0}.call h3{margin:0 0 6px}
 .double{display:grid;grid-template-columns:1fr 1fr;gap:28px}.double>div{min-width:0}
-svg{display:block;width:100%;overflow:visible}#numbers{display:grid;grid-template-columns:auto 1fr;gap:8px;line-height:1.5;margin:12px 0 14px}#numbers b{text-align:right}
+svg{display:block;width:100%;overflow:visible}#numbers{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;line-height:1.5;margin:12px 0 14px}#numbers b{text-align:right}
 select,input,button{font:inherit;color:var(--ink)}input{accent-color:#b55129;width:100%;margin:16px 0 6px;cursor:pointer}
 button,select{background:#fff;border:1px solid #b9c1ca;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:14px}button:hover{color:var(--warm)}button[aria-pressed="true"],.cta{background:var(--ink);color:white}.cta{padding:10px 18px;border-radius:8px;text-decoration:none;display:inline-block}.cta:hover{color:#ffbc97}
 .table{overflow-x:auto;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px}th{font-weight:500;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:0}tbody tr:last-child{font-weight:650}tbody tr:hover{background:#fff}
@@ -27,79 +27,79 @@ footer{padding-bottom:46px;color:var(--muted);font-size:13px}
 @media print{header,button,input,select,.cta{display:none}body{background:white}section,.panel,.metrics{break-inside:avoid}#audit,#calibration{break-inside:auto}}
 </style></head>
 <body>
-<header><nav><strong>Ark Evidence</strong><a href="#curve">阈值曲线</a><a href="#changes">迭代记录</a><a href="#calibration">人工校准</a><a href="#audit">逐题评测</a><a class="review" href="review.html">复核工作台 ↗</a></nav></header>
+<header><nav><strong>Ark Evidence</strong><a href="#curve">Thresholds</a><a href="#changes">Experiments</a><a href="#calibration">Calibration</a><a href="#audit">Case explorer</a><a class="review" href="review.html">Blind review ↗</a></nav></header>
 <main>
-<div class="hero"><div class="label">Ark Evidence　/　工具调用与问答评估</div>
-<h1>方舟文档助手的回答与拒答</h1>
+<div class="hero"><div class="label">Ark Evidence / Tool use and answer quality</div>
+<h1>When should the assistant answer?</h1>
 <p id="lede"></p>
 <div class="metrics" id="metrics"></div>
-<div class="meta">问答按 V 集 48 道题的修复后复测计，工具按 65 个模拟会话计。<a id="calLink" href="#calibration">查看人工校准</a></div></div>
-<section><div class="label">01　查询流程</div><h2>先确定用户要查什么，再核对原文</h2>
-<p>检索覆盖 10 篇官方文档和 430 个切片。问题先经过敏感信息检查，再区分配置定位、参数设置和普通问答。回复中的章节、链接、行号来自 12 月 22 日的快照。</p>
+<div class="meta">Answer metrics cover the 48 questions in the V retest. Tool metrics cover 65 simulated sessions. <a id="calLink" href="#calibration">Review calibration</a></div></div>
+<section><div class="label">01 / Query routing</div><h2>Match the request to a source</h2>
+<p>The assistant searches 430 passages from 10 official guides. It checks for sensitive information before routing requests to section lookup, parameter lookup or general Q&amp;A. Citations point to sections, links and lines in the December 22, 2026 snapshot.</p>
 <div class="double">
-<div><div class="call"><h3>查目录　·　Windows CMD 临时变量在哪配？</h3>
-<p>定位到<a href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">环境变量配置指南 → Windows 配置说明 → Command Prompt (CMD) → 临时配置</a>，可核对第 130 行。</p></div>
-<div class="call"><h3>查参数　·　Chat 的 stream 怎么设？</h3><p><a href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">对话 API → 请求参数 → Body 参数 → stream</a> 第 1273、1277、1279 行。默认 false，设为 true 后按 SSE 逐块返回。共维护 70 个参数条目。</p></div></div>
-<div><div class="call"><h3>没说参数名时追问，同名字段让用户选</h3><p>“这个参数怎么设”先问字段名。只说 strict 时，列出结构化输出和函数工具的两个完整路径。选编号即可接着问，越界时保留原选项。</p></div>
-<div class="call"><h3>超时后退回普通检索</h3><p>工具默认限时 700 毫秒。超时、异常或返回格式错误都切换至 BM25，最多展示三处原文。若普通检索也不可用，明确说明无法核对，不生成结论。</p></div></div>
+<div><div class="call"><h3>Where do I set a temporary variable in Windows CMD?</h3>
+<p>Section lookup points to line 130 in <a href="https://docs.volcengine.com/docs/ark/environment-variable-configuration-guide?lang=zh">Environment variables → Windows → Command Prompt (CMD) → Temporary configuration</a>.</p></div>
+<div class="call"><h3>How do I set stream in the Chat API?</h3><p>The parameter catalog covers 70 fields. Lines 1273, 1277 and 1279 in <a href="https://docs.volcengine.com/docs/ark/chat-api?lang=zh">Chat API → Request parameters → Body → stream</a> give the default, false. Set it to true to receive chunks through server-sent events.</p></div></div>
+<div><div class="call"><h3>How does the assistant handle ambiguity?</h3><p>When the field name is missing, the assistant asks for it. For a shared name like strict, it shows both full paths for structured output and function tools. Users can select a number. An invalid number leaves the options available.</p></div>
+<div class="call"><h3>What happens if a tool times out?</h3><p>Tools have a 700 ms time limit. On timeout, exception or invalid output, BM25 search returns up to three source excerpts. If search also fails, the assistant tells the user it cannot verify the answer.</p></div></div>
 </div>
 </section>
-<section id="curve"><div class="label">02　误答与拒答的权衡</div><h2>阈值 0.96 消除了误答，升到 0.98 开始多拒有用问题</h2>
-<p>固定第一版的候选和 Prompt A，合并开发集 D、已用于分析的首次留出集 H。下图每个点对应一次阈值选择。总拒答率包含合理拒答，右侧另列误拒。</p>
-<div class="panel flex"><div><small>误答率 · 误答数 / 全部 96 题</small><svg id="plot" height="246" role="img" aria-label="总体拒答率与误答率的权衡曲线"></svg><div class="row"><small>橙色标出当前选择</small><small>总拒答率 →</small></div></div>
-<div class="side"><div class="row"><h3>阈值 <span id="th"></span></h3><button id="reset">回到 0.96</button></div>
-<input type="range" id="slider" min="0" step="1" aria-label="选择实测阈值"><div id="numbers" aria-live="polite"></div><small>滑块逐档选择实际测过的阈值。分数用于排序，不代表答对的概率。</small></div></div>
-<p>这 96 题中，阈值从 0.50 调到 0.96，误答从 2 条降至 0 条，误拒仍为 3 条。到 0.98 开始多拒 1 条。最终查目录和普通问答取 0.96，查参数保留 0.50，并单独核对完整字段名。</p>
+<section id="curve"><div class="label">02 / Errors and refusals</div><h2>At 0.96, wrong answers fell to zero on this sample</h2>
+<p>We held the original candidates and prompt A fixed, pooling the development set D with the previously analyzed holdout H. Each point represents a tested threshold. Overall refusals include appropriate ones. False refusals appear separately.</p>
+<div class="panel flex"><div><small>Wrong answers as a share of all 96 questions</small><svg id="plot" height="246" role="img" aria-label="Wrong answer rate versus overall refusal rate"></svg><div class="row"><small>Orange marks the selection</small><small>Overall refusal rate →</small></div></div>
+<div class="side"><div class="row"><h3>Threshold <span id="th"></span></h3><button id="reset">Reset to 0.96</button></div>
+<input type="range" id="slider" min="0" step="1" aria-label="Select a tested threshold"><div id="numbers" aria-live="polite"></div><small>Each step selects a measured threshold. Scores rank evidence strength and do not estimate the probability of a correct answer.</small></div></div>
+<p>Raising the threshold from 0.50 to 0.96 eliminated both wrong answers and left three false refusals. At 0.98, the assistant refused one more answerable question. The final policy uses 0.96 for section lookup and general Q&amp;A. Parameter lookup uses 0.50 and checks the full field path separately.</p>
 </section>
-<section id="changes"><div class="label">03　评估迭代</div><h2>先看失败原因，再量出单项改动的作用</h2>
-<div class="table"><table><thead><tr><th>实验与数据批次</th><th>通过 / 全部</th><th>支持 / 作答</th><th>未覆盖拒答</th><th>有用误拒</th><th>误答</th></tr></thead><tbody id="history"></tbody></table></div>
-<div class="meta">前四行都用开发集 D。H 和 F 在查错后纳入回归集。最后两行对照 V 集独立首测和修复后同题复测。每组各有 24 道有答案题、24 道无答案题，同组单题占各类比例的 4.17 个百分点。</div>
-<div class="double"><div class="call"><h3>首次留出有 7 条失败，4 条属于理解偏差</h3><p>H 集另有 1 次检索失败、2 次表达失败。先只改证据阈值，消除了 4 条理解失败，仍未解决另外 3 条。此后才调整目录入口和报错类问句的路由。</p></div>
-<div class="call"><h3>参数和目录需要不同的证据检查</h3><p>统一高阈值拦下部分有效的同名选项和无默认值字段。工具场景从 58/65 通过，到分开提示后 60/65，再把参数阈值调至 0.50 后为 65/65。F 集首测还暴露了近似章节和未知子字段误命中。</p></div></div>
-<div class="meta">后续补充删除操作同义词，检查自动化操作是否有原文依据，禁止用父字段回答未知子字段。回归仍误拒 H17 的 Java 依赖名、H20 的流量调整建议，两次均因字段或数值校验未通过。</div>
-<details><summary>查看 H、F 首测的 10 条错例和判断依据</summary><div id="issues"></div></details>
+<section id="changes"><div class="label">03 / Experiments</div><h2>Which changes fixed which errors?</h2>
+<div class="table"><table><thead><tr><th>Experiment</th><th>Passed / total</th><th>Supported / answered</th><th>Correct refusals</th><th>False refusals</th><th>Wrong answers</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="meta">The first four rows use D. H and F joined the regression set after error analysis. The last two rows compare the independent first run on V with a retest on those same questions. Each split has 24 answerable and 24 uncovered questions. Each case accounts for 4.17 percentage points within its group.</div>
+<div class="double"><div class="call"><h3>Four of seven failures on H were interpretation errors</h3><p>Changing only the evidence threshold fixed all four. One retrieval error and two expression errors remained. We then adjusted how the assistant finds sections and routes troubleshooting questions.</p></div>
+<div class="call"><h3>Parameter lookup needed its own evidence check</h3><p>A uniform high threshold excluded valid choices with identical names and fields without defaults. Separate prompts increased successful sessions from 58 to 60 out of 65. The 0.50 parameter threshold brought the total to 65. Testing on F also revealed false matches for similar sections and unknown subfields.</p></div></div>
+<div class="meta">Later changes added synonyms for deletion, required explicit support for automation and prevented parent fields from standing in for unknown subfields. Two false refusals persisted after field or numeric checks failed, for a Java dependency name in H17 and traffic management advice in H20.</div>
+<details><summary>Inspect the 10 failures from the first runs on H and F</summary><div id="issues"></div></details>
 </section>
-<section><div class="label">04　工具可靠性</div><h2>74 次调用中，3 次故障均进入降级流程</h2>
-<div class="double"><div><p>54 个单轮任务，8 个多轮任务共 17 问，另加 3 个故障任务。每位模拟用户只有一个任务，平均询问 <b>1.14 次</b>，多轮任务平均 2.13 次。这个数字尚不能代表真实用户行为。</p></div><div><p>注入 400 毫秒延迟时，用 40 毫秒测试预算触发降级。另测工具抛错、工具与普通检索同时失效。前两项展示检索原文，最后一项安全拒答。3 次均计入调用失败。</p></div></div>
-<div class="meta">技术成功指按时返回格式正确的业务结果，包括追问和拒答。业务走向、预期字段、章节、出处和降级方式另行核对。模型回放中的 65 个会话均符合预期。</div></section>
-<section id="calibration"><div class="label">05　人工校准</div>
-<div class="row"><h2 id="calTitle">模型初筛与人工评分</h2><a class="review" href="review.html">打开独立复核工作台 ↗</a></div>
-<p>人工抽检覆盖 V 复测的 12 道有答案题、12 道无答案题，以及 12 条历史难例。生成和初筛共用本机 Qwen3-4B-Instruct。这里衡量两种评分的一致程度，问答质量另按题库和引文评测。</p>
+<section><div class="label">04 / Tool reliability</div><h2>All three failures triggered a fallback in 74 calls</h2>
+<div class="double"><div><p>We simulated 54 single-turn sessions, eight multi-turn sessions with 17 questions and three fault scenarios. Each simulated user had one task. Users asked <b>1.14 questions</b> on average, or 2.13 in multi-turn sessions. Real usage may differ.</p></div><div><p>We injected a 400 ms delay with a 40 ms test limit, a tool exception and a simultaneous tool and search failure. The first two returned source excerpts. The last produced a safe refusal. All three count as failed calls.</p></div></div>
+<div class="meta">A successful call returns valid output within the time limit, including a clarification or refusal. Separate checks verified the action, field, section, source and fallback. All 65 model replay sessions followed the expected path.</div></section>
+<section id="calibration"><div class="label">05 / Human review</div>
+<div class="row"><h2 id="calTitle">Model and human scores</h2><a class="review" href="review.html">Open blind review ↗</a></div>
+<p>A reviewer scored 12 answerable questions and 12 uncovered questions from the V retest, plus 12 challenging earlier cases. A local Qwen3-4B-Instruct model generated and screened answers. Agreement measures how closely the two sets of scores match. Benchmark labels and citations measure answer quality separately.</p>
 <div id="calBody" hidden>
 <div class="metrics" id="calStats"></div>
 <div class="meta" id="calMeta"></div>
 <div id="batchNotes" hidden>
-<div class="call"><h3>3 条分歧都来自历史样本</h3>
-<p>这批人工评分未填写备注。以下为对照原文后的分析。</p>
-<p><b>F25、H25</b>　旧版都给出了「管理 API Key → 编辑权限」。第 34、38 行说明了 IP 白名单及权限范围，未说明每天同步公司网段或限制工作日访问。评分时要分别核对章节相关性和具体条件。</p>
-<p><b>H37</b>　对话 API 第 1067 行说明了 logit_bias 的键值结构。文档没有列出 token ID 数量上限，无法据此断定数量不限。最终版对这三题均明确拒答。</p></div>
-<div class="call"><h3>双方都判合格，也要检查是否答到了问题</h3>
-<p>另有 5 条旧回答在文档有答案时拒答。增加预期动作核对后，D02、D16、H03、H17、H20 单独列入复核。前三条在最终版通过。H17 的 Java 依赖名和 H20 的流量调整建议已检索到对应片段，但两轮字段或数值校验均未通过，最终仍被误拒。</p></div>
+<div class="call"><h3>All three disagreements involved earlier cases</h3>
+<p>The reviewer left no notes. The following observations come from a separate check of the sources.</p>
+<p><b>F25 and H25</b> both pointed to the section on editing API key permissions. Lines 34 and 38 cover IP allowlists and permission scope. Neither line describes daily network synchronization or weekday access restrictions. Reviewers should check the requested condition even when the section is relevant.</p>
+<p><b>H37</b> cited line 1067 of the Chat API guide for the key-value structure of logit_bias. The guide gives no maximum count of token IDs. That omission cannot establish an unlimited count. The final version declined to answer all three questions.</p></div>
+<div class="call"><h3>Five shared passes still missed the expected action</h3>
+<p>Both reviewers passed five refusals on answerable questions. Checking the expected action flagged D02, D16, H03, H17 and H20. The first three passed the final benchmark. For H17 and H20 the assistant retrieved the right passages, but field or numeric validation failed twice and led to false refusals.</p></div>
 </div>
-<div class="row"><div class="controls"><select id="calFilter" aria-label="筛选人工抽检结果"><option value="dif">评分分歧</option><option value="conflict">双方合格但动作不符</option><option value="failed">双方均判不合格</option><option value="all">全部抽检</option></select><span id="calNum" class="sub"></span></div><a id="calCsv" href="人工抽检对照.csv" download="人工抽检对照.csv">下载逐题对照 CSV ↓</a></div>
+<div class="row"><div class="controls"><select id="calFilter" aria-label="Filter human review"><option value="dif">Disagreements</option><option value="conflict">Both passed, wrong action</option><option value="failed">Both failed</option><option value="all">All reviews</option></select><span id="calNum" class="sub"></span></div><a id="calCsv" href="review-comparison.csv" download="review-comparison.csv">Download review CSV ↓</a></div>
 <div id="calRows"></div>
 </div></section>
-<section id="audit"><div class="label">06　逐题评测</div><h2>逐条核对最后 48 道验证题</h2>
-<p>V 首测发现 4 道目录定位问题和 1 道参数连问误拒。修复版按文档名和标识符在章节正文中补查，并将同一字段的设置与省略问题共同处理。</p>
-<div class="controls" style="margin:19px 0"><select id="phase" aria-label="评测批次"><option value="cases">V 同题复测</option><option value="original">V 独立首测</option></select><select id="filter" aria-label="筛选验证题"><option value="all">全部样本</option><option value="wrong">失败案例</option><option value="positive">文档有答案</option><option value="negative">文档未覆盖</option></select><span id="num" class="sub"></span></div>
+<section id="audit"><div class="label">06 / Case explorer</div><h2>Explore all 48 validation questions</h2>
+<p>The first run on V exposed four section lookup issues and a false refusal on a two-part parameter question. The revised assistant searches section text by document name and identifier, and handles questions about both setting and omitting the same field.</p>
+<div class="controls" style="margin:19px 0"><select id="phase" aria-label="Evaluation run"><option value="cases">V retest</option><option value="original">V first run</option></select><select id="filter" aria-label="Filter validation cases"><option value="all">All cases</option><option value="wrong">Failures</option><option value="positive">Answerable</option><option value="negative">Uncovered</option></select><span id="num" class="sub"></span></div>
 <div id="cases"></div></section>
-<footer>按整条回答统计引用支持。要求所有引用能对应原文、至少命中一个标注切片，且模型判断关键结论有依据。答错或答偏均计为误答，未覆盖问题只有明确拒答才通过，有答案题的追问按误拒计。所有测试使用同一文档快照，不能直接推断其他文档或线上流量的表现。</footer>
+<footer>English translations are for display. The model and reviewer assessed the source-language records. Citation support applies to a whole response. All citations must match the source, at least one must reference an annotated passage and the model must confirm support for the key claims. Incorrect or irrelevant answers count as errors. Only explicit refusals pass on uncovered questions. Clarifications count as false refusals on answerable questions. All runs use the same snapshot. The results may differ on other documentation or live traffic.</footer>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
 const fmt=x=>x===null?'—':(x*100).toFixed(2).replace(/\.00$/,'')+'%';
-const h=data.stages['V 同题复测'],t=data.tools.summary;
+const h=data.stages['V retest'],t=data.tools.summary;
 if(location.protocol.startsWith('http')) for(const a of document.querySelectorAll('.review'))a.href='/review';
 function add(p,tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;p.append(n);return n}
 let met=0;
 for(const [name,val,ratio,goal,pass] of [
- ['引用支持率',h.support,h.supported+'/'+h.answered,'≥ 95%',h.support>=.95],
- ['未覆盖拒答率',h.uncovered_refusal,h.correct_refusals+'/'+h.negative,'≥ 90%',h.uncovered_refusal>=.9],
- ['有用问题误拒率',h.false_refusal,h.false_rejections+'/'+h.positive,'≤ 10%',h.false_refusal<=.1],
- ['工具调用成功率',t.success_rate,t.success+'/'+t.calls,'≥ 95%',t.success_rate>=.95]]){
- const cell=add($('metrics'),'div',name,'metric');add(cell,'b',pass?'达标':'待改进',pass?'pass':'fail');add(cell,'strong',fmt(val));add(cell,'small',ratio+'　目标 '+goal);met+=Number(pass)}
-$('lede').textContent='独立首测中，21 条回答有 19 条得到引用支持，24 道有答案题误拒 3 道。修复后在同一批问题上复测，达到目标的指标有 '+met+' 项。修复效果还需更多新题验证。';
+ ['Citation support',h.support,h.supported+'/'+h.answered,'≥ 95%',h.support>=.95],
+ ['Uncovered refusals',h.uncovered_refusal,h.correct_refusals+'/'+h.negative,'≥ 90%',h.uncovered_refusal>=.9],
+ ['False refusals',h.false_refusal,h.false_rejections+'/'+h.positive,'≤ 10%',h.false_refusal<=.1],
+ ['Tool success',t.success_rate,t.success+'/'+t.calls,'≥ 95%',t.success_rate>=.95]]){
+ const cell=add($('metrics'),'div',name,'metric');add(cell,'b',pass?'Met':'Below target',pass?'pass':'fail');add(cell,'strong',fmt(val));add(cell,'small',ratio+' · Target '+goal);met+=Number(pass)}
+$('lede').textContent='In the independent first run, citations supported 19 of 21 answers. The assistant declined 3 of 24 answerable questions. After fixes, the retest and tool replay met '+met+' of 4 targets. New questions are needed to validate the changes.';
 for(const [key,r] of Object.entries(data.stages)){
  const tr=add($('history'),'tr','');
  for(const v of [key,r.accepted+'/'+r.total,r.supported+'/'+r.answered,r.correct_refusals+'/'+r.negative,r.false_rejections+'/'+r.positive,r.wrong])add(tr,'td',v)}
@@ -118,17 +118,17 @@ function draw(){
  svg('line',{x1:x(d.refusal),x2:x(d.refusal),y1:y(d.error_rate)-8,y2:19,stroke:'#b55129','stroke-dasharray':'3 4'});
  svg('circle',{cx:x(d.refusal),cy:y(d.error_rate),r:6.3,fill:'#b55129',stroke:'white','stroke-width':1.6});
  const left=d.refusal>.75;
- svg('text',{x:x(d.refusal)+(left?-8:8),y:16,'text-anchor':left?'end':'start',fill:'#a24221','font-size':13,'font-weight':600},'阈值 '+d.threshold);
+ svg('text',{x:x(d.refusal)+(left?-8:8),y:16,'text-anchor':left?'end':'start',fill:'#a24221','font-size':13,'font-weight':600},'Threshold '+d.threshold);
  $('th').textContent=d.threshold;$('numbers').replaceChildren();
- for(const [name,k,n] of [['误答率',d.wrong,d.total],['总拒答率',d.refused,d.total],['有用误拒率',d.false_rejections,d.positive],['未覆盖拒答率',d.correct_refusals,d.negative]]){
+ for(const [name,k,n] of [['Wrong answers',d.wrong,d.total],['Overall refusals',d.refused,d.total],['False refusals',d.false_rejections,d.positive],['Uncovered refusals',d.correct_refusals,d.negative]]){
  add($('numbers'),'span',name);add($('numbers'),'b',fmt(k/n)+' · '+k+'/'+n)}
 }
 slider.max=curve.length-1;slider.oninput=draw;$('reset').onclick=()=>{slider.value=curve.findIndex(x=>x.threshold===.96);draw()};$('reset').click();new ResizeObserver(draw).observe(plot);
 function item(parent,r){
- const det=add(parent,'details',''),sum=add(det,'summary','');add(sum,'i',r.编号);
- add(sum,'span',r.主因||r.实际);sum.append(r.问题);const box=add(det,'div','');
- for(const k of ['预期','实际','要点','回答','根据','模型初筛原文','校验日志'])if(r[k])add(box,'p',k+'　'+r[k]);
- if(r.首条来源){const a=add(box,'a','打开官方文档 ↗');a.href=r.首条来源;a.target='_blank';a.rel='noopener noreferrer'}
+ const det=add(parent,'details',''),sum=add(det,'summary','');add(sum,'i',r.ID);
+ add(sum,'span',r.Failure||r.Action);sum.append(r.Question);const box=add(det,'div','');
+ for(const k of ['Expected','Action','Reference','Response','Evidence','Judge output','Validation errors'])if(r[k])add(box,'p',k+' · '+r[k]);
+ if(r.Source){const a=add(box,'a','Open official documentation ↗');a.href=r.Source;a.target='_blank';a.rel='noopener noreferrer'}
 }
 data.examples.forEach(r=>item($('issues'),r));
 const cal=data.calibration;
@@ -136,36 +136,36 @@ if(cal){
  $('calBody').hidden=false;
  if(location.protocol.startsWith('http'))$('calCsv').href='/calibration.csv';
  const pct=(100*cal.agreement).toFixed(1)+'%';
- $('calLink').textContent='人工抽检 '+cal.reviewed+'/'+cal.total+'，评分一致率 '+pct+' →';
- $('calTitle').textContent=cal.comparable+' 条人工抽检中，'+cal.agree+' 条与模型判断一致';
+ $('calLink').textContent='Human review '+cal.reviewed+'/'+cal.total+' · '+pct+' agreement →';
+ $('calTitle').textContent='The model and reviewer agreed on '+cal.agree+' of '+cal.comparable+' cases';
  for(const [label,value,note] of [
-  ['评分一致率',pct,cal.agree+' / '+cal.comparable+' 条可对照'],
-  ['人工判合格',cal.both_pass+cal.false_fail,'双方合格 '+cal.both_pass+' 条，均不合格 '+cal.both_fail+' 条'],
-  ['模型漏判',cal.false_pass,'模型合格，人工不合格'],
-  ['模型误判',cal.false_fail,'模型不合格，人工合格']]){
+  ['Agreement',pct,cal.agree+' of '+cal.comparable+' comparable cases'],
+  ['Human passes',cal.both_pass+cal.false_fail,'Both passed '+cal.both_pass+' and both failed '+cal.both_fail],
+  ['False passes',cal.false_pass,'Model passed, reviewer failed'],
+  ['False failures',cal.false_fail,'Model failed, reviewer passed']]){
   const box=add($('calStats'),'div',label,'metric');
   add(box,'strong',value);add(box,'small',note);
  }
- const groupRatio=rows=>rows.filter(r=>r.对照==='一致').length+'/'+rows.length;
- const recent=data.comparisons.filter(r=>r.编号.startsWith('V')),older=data.comparisons.filter(r=>!r.编号.startsWith('V'));
- $('calMeta').textContent='批次 '+cal.dataset.slice(0,8)+'　·　V 复测样本一致 '+groupRatio(recent)+'，历史难例一致 '+groupRatio(older)+'。按导出 JSON 逐条核对，最终版结果另列。';
+ const groupRatio=rows=>rows.filter(r=>r.Comparison==='Agree').length+'/'+rows.length;
+ const recent=data.comparisons.filter(r=>r.ID.startsWith('V')),older=data.comparisons.filter(r=>!r.ID.startsWith('V'));
+ $('calMeta').textContent='Batch '+cal.dataset.slice(0,8)+' · Agreement on V retest '+groupRatio(recent)+' · Agreement on earlier cases '+groupRatio(older)+'. Scores were checked against the JSON export. Final outcomes appear separately.';
  // The commentary describes this particular review export. New votes need their own analysis.
  $('batchNotes').hidden=cal.source_sha256!=='f67df4f6261dca0e2546d08dd290ab18e3b7334deae6dde7b9e4afbd49cb4a79';
  $('calFilter').onchange=()=>{
   const kind=$('calFilter').value,rows=data.comparisons.filter(r=>kind==='all'||
-   (kind==='dif'&&r.对照!=='一致')||(kind==='conflict'&&r.双方合格但动作不符==='是')||
-   (kind==='failed'&&r.人工评分==='不合格'&&r.模型初筛==='不合格'));
-  $('calRows').replaceChildren();$('calNum').textContent=rows.length+' 条';
+   (kind==='dif'&&r.Comparison!=='Agree')||(kind==='conflict'&&r['Shared pass with wrong action']==='Yes')||
+   (kind==='failed'&&r.Human==='Fail'&&r.Model==='Fail'));
+  $('calRows').replaceChildren();$('calNum').textContent=rows.length+' cases';
   for(const r of rows){
    const det=add($('calRows'),'details',''),sum=add(det,'summary','');
-   add(sum,'i',r.编号);add(sum,'span',r.抽检版本+' · '+r.对照);sum.append(r.问题);
+   add(sum,'i',r.ID);add(sum,'span',r['Reviewed version']+' · '+r.Comparison);sum.append(r.Question);
    const box=add(det,'div','');
-   add(box,'p','人工'+r.人工评分+'　·　模型'+r.模型初筛+'　·　预期'+r.预期+'，实际'+r.抽检动作);
-   for(const k of ['抽检回答','引用','初筛理由','参考要点','最终回答'])if(r[k])add(box,'p',k+'　'+r[k]);
-   add(box,'p','最终版　'+r.最终动作+'，按题库评测'+r.最终评测,r.最终评测==='通过'?'pass':'fail');
+   add(box,'p','Human '+r.Human+' · Model '+r.Model+' · Expected '+r.Expected+' · Actual '+r['Reviewed action']);
+   for(const k of ['Reviewed response','Citations','Judge rationale','Reference','Final response'])if(r[k])add(box,'p',k+' · '+r[k]);
+   add(box,'p','Final action · '+r['Final action']+' · Benchmark verdict · '+r['Final verdict'],r['Final verdict']==='Pass'?'pass':'fail');
   }
  };
  $('calFilter').onchange();
-}else $('calTitle').textContent='等待导入完整的人工评分';
-$('filter').onchange=()=>{const k=$('filter').value,rs=data[$('phase').value].filter(r=>k==='all'||(k==='wrong'?!r.通过:r.预期===(k==='positive'?'回答':'拒答')));$('cases').replaceChildren();rs.forEach(r=>item($('cases'),r));$('num').textContent=rs.length+' 条'};$('phase').onchange=$('filter').onchange;$('filter').onchange();
+}else $('calTitle').textContent='Waiting for a complete set of human scores';
+$('filter').onchange=()=>{const k=$('filter').value,rs=data[$('phase').value].filter(r=>k==='all'||(k==='wrong'?!r.Passed:r.Expected===(k==='positive'?'Answer':'Refuse')));$('cases').replaceChildren();rs.forEach(r=>item($('cases'),r));$('num').textContent=rs.length+' cases'};$('phase').onchange=$('filter').onchange;$('filter').onchange();
 </script></body></html>

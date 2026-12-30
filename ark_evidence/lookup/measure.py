@@ -32,7 +32,7 @@ GRID = [
     0.9995,
     1,
 ]
-TYPES = ["检索失败", "理解失败", "表达失败"]
+TYPES = ["retrieval", "interpretation", "expression"]
 
 
 @lru_cache(maxsize=1)
@@ -89,17 +89,17 @@ def grade_rows(data, t, param=None):
         failure = ""
         if not ok:
             if not positive:
-                failure = "理解失败"
+                failure = "interpretation"
             elif result.get("reason") in ("threshold", "ambiguous", "missing_target"):
-                failure = "理解失败"
+                failure = "interpretation"
             elif raw.get("reason") == "validation" or (answered and not verified):
-                failure = "表达失败"
+                failure = "expression"
             elif not (set(case["gold"]) & (set(raw.get("candidates", [])) | set(refs))):
-                failure = "检索失败"
+                failure = "retrieval"
             elif not answered or j["score"] != 1:
-                failure = "理解失败"
+                failure = "interpretation"
             else:
-                failure = "表达失败"
+                failure = "expression"
         yield dict(
             case=case,
             result=result,
