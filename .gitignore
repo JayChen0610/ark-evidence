@@ -1,7 +1,7 @@
 .DS_Store
 __pycache__/
 *.py[cod]
-.venv/
+.venv
 .ruff_cache/
 .pytest_cache/
 .env
@@ -9,7 +9,7 @@ __pycache__/
 !.env.example
 
 # Runtime artifacts
-.models/
+.models
 .bench-cache/
 data/raw/
 data/processed/
@@ -21,3 +21,8 @@ results/*.csv
 results/checks.json
 results/tool-calls.json
 results/tool-examples.md
+.runtime/
+results/evaluation/human*.json
+results/evaluation/files.sha256
+*.log
+人工抽检-*.json
