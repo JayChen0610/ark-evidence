@@ -1,35 +1,53 @@
-# Ark Evidence · 查询工具与问答评测
+# Ark Evidence · Lookup and evaluation
 
-[工具与问答评测报告](results/evaluation/report.html) · [人工校准](results/evaluation/report.html#calibration) · [抽检对照](results/evaluation/人工抽检对照.csv) · [逐题记录](results/evaluation/逐题明细.csv) · [检索实验](RETRIEVAL.md)
+[Interactive report](results/evaluation/report.html) · [Calibration](results/evaluation/report.html#calibration) · [Review decisions](results/evaluation/review-comparison.csv) · [Case details](results/evaluation/case-details.csv) · [Retrieval study](RETRIEVAL.md)
 
-方舟文档助手将两种只读查询工具与混合检索结合，支持引用定位、配置预览、会话统计和超时降级。实验使用 2026 年 12 月 22 日归档的 10 篇 Markdown 文档，共 430 个切片。所有成绩限定于这份快照。报告和抽检页可以直接在浏览器打开，不依赖模型。
+Ark Evidence combines two read-only lookup tools with hybrid search. Each answer links back to its source. All reported scores refer to 430 passages from 10 Markdown documents captured on December 22, 2026. To explore the results without a model, open the downloaded HTML report or the [blind review workspace](results/evaluation/review.html) in a browser.
 
-## 运行方式
+## Try a lookup
 
-先按[项目首页](README.md#run-locally)准备环境和语料。网页与命令行共用同一套策略。模型首次加载需要时间。输入「strict 参数怎么设？」后可选编号，或先问「参数怎么设？」再补充 stream。请勿输入真实密钥。
+Follow the [setup instructions](README.md#run-locally) first. The web app and CLI share the same decision policy. The model loads on demand, so the first query may take longer. Never enter a real API key.
+
+The web examples load original Chinese queries with English descriptions. Choose **Multiple matches** to disambiguate `strict` by number. Choose **Missing field** and follow up with `stream` to supply a missing parameter.
+
+The CLI commands below read two benchmark questions from disk. D02 asks where to set a session variable in Windows CMD. D09 asks how to enable Chat API streaming and what the default is.
 
 ```sh
 python -m ark_evidence.web --open
-python -m ark_evidence "Windows CMD 临时环境变量在哪配？"
-python -m ark_evidence "Chat API 的 stream 参数怎么设？" --json
+```
+
+In another terminal with the same environment active, run the following from the project root.
+
+```sh
+example_question() {
+  python -c 'import sys; from ark_evidence.lookup.experiment import questions; print(next(q["question"] for q in questions("dev") if q["id"] == sys.argv[1]))' "$1"
+}
+python -m ark_evidence "$(example_question D02)"
+python -m ark_evidence "$(example_question D09)" --json
 python -m ark_evidence --chat
 python -m ark_evidence --stats
 ```
 
-## 工具、会话与异常
+## Request flow
 
-| 模块 | 用途 |
-|---|---|
-| [目录和参数](ark_evidence/lookup/catalog.py) | route 判断查询类别。lookup 接收问题、工具名和可选的候选编号。目录返回 section、url，参数另含 parameter、default。claims 通过从 1 开始的编号指向 evidence 中的原文。|
-| [70 个字段](ark_evidence/lookup/fields.py) | 记录字段、默认值、设置提示、适用条件和原文行号。未注明、依模型变化、示例值与真正的 null 分开处理。|
-| [路由和回退](ark_evidence/lookup/runtime.py) | 先检查敏感信息。工具限时 700 毫秒，最多 4 个在途线程，超时、异常、繁忙或无效结果切换到 BM25。无可靠证据就明确拒答。普通问题走向量和 BM25 混合检索，取前三片。|
-| [证据核验](ark_evidence/lookup/quality.py) | A 为基线提示词，B 增加适用范围与拒答要求。比较模型 Y、N 两个首 token 的 logit 差，经 sigmoid((Y−N)/4) 得到排序分数。分数不表示准确率。参数类单独核验，避免误拦“未注明默认值”。|
-| [运行策略](ark_evidence/lookup/policy.json) | 使用 A。目录和问答阈值 0.96，参数阈值 0.50。多候选检查与问题是否相关，缺字段直接反问。阈值以下拒答并移除候选结论。|
-| [网页服务](ark_evidence/web/__main__.py) | POST /ask 传 question，可附匿名 user 和上一次追问返回的 session。续问令牌 15 分钟内单次有效。GET /stats 查看本机统计。|
+| Component | Behavior |
+| --- | --- |
+| [Section and parameter lookup](ark_evidence/lookup/catalog.py) | `route` classifies the request. `lookup` takes a question, tool name and optional selection. A section result includes `section` and `url`. Parameter results add `parameter` and `default`. Each claim references entries in `evidence` by a one-based index. |
+| [Parameter catalog](ark_evidence/lookup/fields.py) | Covers 70 fields with usage notes, conditions and source lines. Distinguishes missing defaults, model-specific defaults, example values and explicit `null` values. |
+| [Routing and fallback](ark_evidence/lookup/runtime.py) | Screens sensitive inputs before lookup. Allows four concurrent tool workers with a 700 ms deadline per call. Timeouts, exceptions, saturation and invalid results trigger BM25 search. If search also fails, the assistant declines to answer. General questions use the top three passages from dense retrieval and BM25. |
+| [Evidence verification](ark_evidence/lookup/quality.py) | Prompt A provides the baseline. B adds scope and refusal instructions. The verifier scores the first-token logit gap with `sigmoid((Y - N) / 4)`. The score ranks candidates without estimating accuracy. Parameter checks allow a supported statement that the docs omit a default. |
+| [Decision policy](ark_evidence/lookup/policy.json) | Uses A with thresholds of 0.96 for sections and general questions and 0.50 for parameters. The assistant asks for missing fields and checks candidate relevance before offering choices. Below the threshold, it discards the draft and refuses. |
+| [Local server](ark_evidence/web/__main__.py) | `POST /ask` accepts `question`, an optional anonymous `user` and the `session` from a clarification. Continuation tokens expire after 15 minutes or one use. `GET /stats` returns local counters. |
 
-本机日志 .runtime/events.jsonl 只保留时间、匿名用户摘要、会话号、轮次、路由、动作、状态、降级与耗时，不保存提问正文。网页以同一浏览器本地标识计一位用户，命令行以一个进程计一位用户。平均问询数等于问询总数除以不同用户数，另列每会话轮数。统计范围为文档问答，配置预览表单独立。未发生调用时成功率为空。原始问题仅在内存中用于承接追问。模拟回放的日志与日常问答分开。
+### Local measurements and privacy
 
-## 可复验的实验
+The event log at `.runtime/events.jsonl` records timestamps, hashed user identifiers, sessions, turns, routes, actions, statuses, fallbacks and elapsed times. Question text stays in memory for follow-ups and never enters this log. A browser profile with persistent storage counts as one user. Each CLI process counts as a separate user.
+
+The dashboard divides total questions by distinct users and reports turns per session separately. Shell previews through the configuration form are excluded. When there are no tool calls, the success rate is undefined. Simulated replays use separate logs.
+
+## Reproduce the results
+
+Exact reproduction requires source files and passages matching [the snapshot](data/snapshot.json). Without them, the archived report, anonymized scores and snapshot-independent tests remain available. Use a separate checkout for reruns because these commands overwrite generated files.
 
 ```sh
 python -m ark_evidence.corpus check
@@ -38,7 +56,7 @@ python -m ark_evidence.lookup.measure
 python -m ark_evidence.lookup.report
 ```
 
-精确重建需要与 data/snapshot.json 一致的原文和切片。缺少快照时仍可查看报告、运行离线测试并核对已发布的人工评分。完整重跑会改写同名结果，建议保留原记录。下面的命令使用本机 GPU，第一条固定评分只测工具执行逻辑，第二条启用真实模型，第三条重跑冻结的问答策略。
+The first replay below uses a fixed verification score to isolate tool execution. The second enables the local model. The third command reruns the frozen policy across all four splits. Model inference uses the local GPU.
 
 ```sh
 python -m ark_evidence.lookup.replay
@@ -47,33 +65,53 @@ python -m ark_evidence.lookup.final_run dev test blind acceptance
 python -m ark_evidence.lookup.report
 ```
 
-离线实验按输入、提示和模型复用 .bench-cache/evaluation 下的同一推理输出。更改生成逻辑时应换用空缓存。缓存耗时不能作为线上延迟。在线问答和真实工具回放不读取答案缓存。真实回放另存 [replay-model.json](results/evaluation/replay-model.json)，故障注入、动作断言和每个问题都可追溯。
+Offline experiments cache identical inputs, prompts and model outputs under `.bench-cache/evaluation`. Start with an empty cache after changing generation logic. Cache timings do not estimate live latency. Interactive requests and model-enabled tool replays bypass the answer cache. The [model replay](results/evaluation/replay-model.json) records each question, injected fault and action check.
 
-## 如何读结果
+## Experiment design
 
-- [D、H 题集](data/benchmarks/lookup.json) 各 48 题。先在 D 对照普通检索基线、工具版 A 与 B。再用 19 档阈值比较两版，优先满足目标、通过数高、误答少、误拒少，其余相同选接近 0.50 的方案并保留 A。A 与 B 均有 18 条问题走生成，其余由工具或前置检查处理，不能把这些算成提示词改善。
-- H 首测有 7 条失败，理解 4、表达 2、检索 1。冻结原始候选、模型和提示，只改阈值，H 的通过数从 41 提升到 45。D 和 H 共 96 题中，0.96 和 0.97 同分，取较低的 0.96。随后才加路由修正和参数专用判据。图中使用单阈值实验，不把后续修改的收益计入这轮对照。
-- [F 题集](data/benchmarks/blind.json) 另测 48 题，首测错 3 条。修正删除动作的同义词、自动操作证据和未知字段路径后，D、H、F 共 144 条只报告回归效果。首测及后续成绩留在不同文件。历史目录逻辑见 results/evaluation/catalog-final-to-v1.patch 与 catalog-final-to-v2.patch，原始提示、逐题输出和评分提示均在对应实验 JSON 内。
-- [V 验证集](data/benchmarks/acceptance.json) 独立出题，未参与阈值选择。48 条题干均与前 144 条不同，24 道正例中 12 道与旧题共享至少一个证据切片。全部题目及参考标签由 AI 根据快照编写。每组正、负各 24 道，各含 8 道目录、8 道参数和 8 道普通问答。不能推断对全新文档或线上用户的泛化能力。
-- 误答率按错误实答数除以全部问题。总拒答率按明确拒答数除以全部问题。引用支持率按满足原文定位、命中标注来源、模型判引用支持的实答数除以全部实答。无答案题即使贴上相似的真引文也不算支持。无答案题只有明确拒答才通过。正例的追问和拒答均计误拒。所有指标按题计，不按引用行数计。
-- [检索失败](results/evaluation/检索失败.csv)、[理解失败](results/evaluation/理解失败.csv)、[表达失败](results/evaluation/表达失败.csv) 按批次保留主因。候选缺失、路由无结果记检索，错误处理限定条件或答非所问记理解，已有依据却发生引用格式或字段校验失败记表达。重复批次不能相加当独立样本。
-- V 集独立首测为 43/48，其中 19/21 条回答有引用支持，24/24 道无答案题拒答，3/24 道有答案题误拒。保留 acceptance-A-3-initial 文件。随后增加对指定文档、标识符及子章节的正文检索，修复同一参数的设置与缺省连问。该批同题复测为 48/48，见 acceptance-A-3-final。修复后尚无新一批独立数据，不能把复测推为线上表现。
-- 生成、核验和事后评分均使用本地 Qwen3-4B-Instruct-2507 4bit，提示词独立，但同模型会有相关偏差。评分看引文及参考要点，生成和核验看不到标签。原始评分与规则复算分开保存，模型误判不回填成正确标签。
+Each split has 48 distinct questions, evenly divided between answerable and unanswerable requests. Each half includes eight section lookups, eight parameter queries and eight general questions. AI generated the questions and reference labels from the snapshot. Results describe this corpus and cannot establish performance on new documents or live traffic.
 
-## 人工抽检与评分校准
+1. **Development (D).** Compare ordinary retrieval with both tool-enabled prompts on [the development set](data/benchmarks/lookup.json). Sweep 19 thresholds for each prompt. Prioritize at least 95% citation support, at least 90% correct refusals and at most 10% false refusals. Break ties by more passes, fewer wrong answers, fewer false refusals, proximity to 0.50 and finally prompt A. Only 18 questions per prompt reached generation. The rest went through lookup or input checks.
+2. **First holdout (H).** The first run had four interpretation errors, two expression errors and one retrieval error. Holding the candidates, model and prompt fixed, a threshold change alone raised the pass count from 41/48 to 45/48. On the combined 96 D and H questions, 0.96 and 0.97 tied. We selected 0.96. The curve shows this single-threshold comparison before later routing and field verification changes.
+3. **Blind split (F).** Three of [48 new questions](data/benchmarks/blind.json) failed on the first run. Fixes covered synonyms for deletion, evidence for automated actions and unknown field paths. Later D, H and F results count as regression tests on 144 seen questions. Archived candidate and judge files retain the original prompts and outputs. The catalog patches in `results/evaluation/` record earlier lookup logic.
+4. **Validation (V).** The [validation questions](data/benchmarks/acceptance.json) played no part in threshold selection. All 48 questions differ from the previous 144, although 12 of the 24 positive cases share an evidence passage with an earlier question. The [independent first run](results/evaluation/acceptance-A-3-initial.json) passed 43/48. Citations supported 19/21 answers, all 24 unanswerable questions received refusals, and the assistant wrongly declined 3/24 answerable questions. Changes to document, identifier and subsection search and combined usage/default requests brought the [same-question retest](results/evaluation/acceptance-A-3-final.json) to 48/48. The revised system still needs an independent test on fresh questions.
 
-批次 `2773dd84` 已评完 36 条。V 同题复测抽取正负各 12 条，另加 H 和 F 首测的 10 条错例、普通检索基线的 2 条误拒。V 样本 24/24 一致，历史难例 9/12 一致。合计 33/36 一致（91.7%）。抽检有意多选难例，仅用于核对初筛与真人判断之间的偏差。
+### Metrics and failure analysis
 
-| 初筛结果 | 人工合格 | 人工不合格 |
+| Metric | Numerator | Denominator |
+| --- | --- | --- |
+| Wrong-answer rate | Incorrect substantive answers | All questions |
+| Refusal rate | Explicit refusals | All questions |
+| Citation support | Answers with intact citations, an accepted source and a positive support judgment | Substantive answers |
+| Correct refusal rate | Explicit refusals on questions outside the snapshot | Unanswerable questions |
+| False refusal rate | Refusals or clarification requests on answerable questions | Answerable questions |
+
+Each question counts once, regardless of how many lines it cites. A genuine quotation about a related subject cannot support an answer to an uncovered question. Only an explicit refusal passes that case.
+
+Failure tables record one primary cause per case and run. [Retrieval](results/evaluation/retrieval-errors.csv) covers missing candidates or routing misses. [Interpretation](results/evaluation/interpretation-errors.csv) covers mishandled conditions and answers to a different question. [Expression](results/evaluation/expression-errors.csv) covers citation formatting or field validation failures when evidence was available. Repeated runs of one question are correlated.
+
+Generation, verification and grading used separate prompts with the same local Qwen3-4B-Instruct-2507 4-bit model, which can introduce shared biases. The judge sees citations and reference points. Generation and verification have no access to the labels. Raw scores and rule-based checks remain separate to preserve the original decisions.
+
+## Human review and calibration
+
+Batch `2773dd84` contains 36 completed reviews. The sample includes 12 answerable and 12 unanswerable cases from the V retest, all ten H and F first-run failures and two false refusals from the retrieval baseline. Agreement reached 24/24 on V and 9/12 on the older cases, or 33/36 (91.7%) overall. This deliberately difficult sample measures grading agreement only.
+
+| Model decision | Human pass | Human fail |
 | --- | ---: | ---: |
-| 模型合格 | 29 | 0 |
-| 模型不合格 | 3 | 4 |
+| Pass | 29 | 0 |
+| Fail | 3 | 4 |
 
-F25、H25、H37 均为人工合格、模型不合格。前两题要核对权限章节是否说明特定条件，后一题要区分「文档未注明」和「没有上限」。最终版均明确拒答。对双方合格的答案，增加预期动作与实际动作的交叉核对，另列出 5 条历史误拒。最终版 D02、D16、H03 已通过，H17、H20 仍被误拒。此项核对只用于离线评测，保留原始两组评分及问答阈值。
+The human passed F25, H25 and H37 while the model failed them. The first two cases test whether the permissions guide documents a specific condition. H37 distinguishes an unspecified limit from an unlimited value. The final assistant declined all three requests.
 
-运行 `python -m ark_evidence.lookup.report` 时使用[脱敏评分](data/benchmarks/review-scores.json)重建汇总和逐题对照。程序依据页面相同的紧凑 JSON 计算 SHA-256，逐项检查题号、分数与双向误判统计。批次或汇总不一致时停止，避免将旧评分套用到更改过的回答。完整重做实验请另存副本并移出旧评分，再重新抽检。
+A separate check compared expected and observed actions for shared passes. It found five earlier false refusals. D02, D16 and H03 passed after the fixes. H17 and H20 remain false refusals. This offline check leaves both sets of scores and the runtime thresholds unchanged.
 
-持有浏览器原始备份时，可在项目目录核对导出时间、逐条评分时间和数据格式，然后重算报告。若已有不同评分，导入命令会停止。公开仓库不含原始备份，评分文件中只保留批次、文件摘要、题号、分数和汇总。另附[独立复核工作台](results/evaluation/review.html)，新浏览器不会自动填入已发布的分数。
+### Verify or import review decisions
+
+The [report builder](ark_evidence/lookup/report.py) reconstructs the comparison from [anonymized scores](data/benchmarks/review-scores.json). It hashes the same compact JSON as the browser with SHA-256 and verifies case IDs, individual scores and both directions of disagreement. A batch or summary mismatch stops the build. For a new experiment, archive and remove the previous score record in a separate checkout before collecting new reviews.
+
+The [blind review workspace](results/evaluation/review.html) starts without published decisions in a new browser. It presents the original material so that the reviewer can compare answers with verbatim evidence. The published JSON retains Unicode escapes for source-language text. English summaries in the report are for readers and do not affect grading.
+
+If you have the original browser export, the importer verifies its schema and timestamps before rebuilding the report. It stops if a different score record already exists. The public record contains only the batch fingerprint, export digest, case IDs, scores and aggregate counts.
 
 ```sh
 python -m ark_evidence.lookup.calibration "/path/to/review-export.json"

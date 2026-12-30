@@ -2,9 +2,9 @@
 
 # Ark Evidence · Retrieval and citations
 
-This page documents the [original baseline at bacfd12](https://github.com/JayChen0610/ark-evidence/tree/bacfd12f419c03eaf537c843c708d9b22b1e8e87). See the [current instructions](README.md) for the updated assistant and its new port.
+This page describes the retrieval baseline. For the current assistant, see the [project overview](README.md) and [lookup evaluation](EVALUATION.md).
 
-A local retrieval and citation study on [Volcengine Ark](https://docs.volcengine.com/docs/ark?lang=zh) developer documentation. The assistant answers in Chinese, cites exact Markdown lines and previews shell configuration without running commands.
+The retrieval study uses [Volcengine Ark](https://docs.volcengine.com/docs/ark?lang=zh) developer documentation. The assistant answers in Chinese, cites exact Markdown lines and previews shell configuration without running commands.
 
 [Retrieval benchmarks](results/retrieval.html) · [Citation audit](results/citations.html) · [Evaluation protocol](data/benchmarks/protocol.json)
 
@@ -22,13 +22,13 @@ The corpus contains 430 passages from 10 documents. A separate 16-query split se
 
 Recall@3 is the mean fraction of required evidence groups covered per query. Timings measure retrieval on an Apple M5 after warm-up. Hybrid retrieval is the default. Reranking the first ten candidates recovered complete evidence for two more queries at about 1.1 s additional mean latency.
 
-**Answer quality.** The model drafted answers for 30 of 32 queries. All 76 cited lines matched the source snapshot, but only 24 drafts had evidence for every key claim. Correcting one citation and blocking five drafts left 25 answers and seven abstentions. On eight separate boundary cases, the assistant asked for clarification four times and refused four times, as expected.
+The model drafted answers for 30 of 32 queries. All 76 cited lines matched the source snapshot, but only 24 drafts had evidence for every key claim. Correcting one citation and blocking five drafts left 25 answers and seven abstentions. On eight separate boundary cases, the assistant asked for clarification four times and refused four times, as expected.
 
 ## Methods and limitations
 
-**Retrieval.** The default pipeline combines dense and BM25 rankings using reciprocal rank fusion. The optional cross-encoder reranks the top ten candidates. The assistant shows the source passages before the answer so readers can check each claim.
+The default pipeline combines dense and BM25 rankings using reciprocal rank fusion. The optional cross-encoder reranks the top ten candidates. The assistant shows the source passages before the answer so readers can check each claim.
 
-**Citation review.** Development and citation review used AI assistance. The [review records](data/benchmarks/review.json) distinguish a verbatim match from evidence that supports a claim. Independent human review is pending. The follow-up checks reused the same 32 queries, so the final answer count does not measure performance on unseen questions.
+Development and citation review used AI assistance. The [review records](data/benchmarks/review.json) distinguish a verbatim match from evidence that supports a claim. This baseline has no independent human review. The [calibration sample](EVALUATION.md#human-review-and-calibration) covers a separate experiment. The follow-up checks reused the same 32 queries, so the final answer count does not measure performance on unseen questions.
 
 ## Run locally
 
@@ -46,10 +46,11 @@ python -m ark_evidence.qa.download
 python -m ark_evidence.web --open
 ```
 
-The workspace listens on `127.0.0.1:18746`. The web UI uses local inference only. The CLI also supports retrieval on CPU with `requirements.txt` and the runtime encoder. Configuration preview needs only the corpus and Python standard library.
+The current workspace listens on `127.0.0.1:18756`. The web UI uses local inference only. The CLI also supports retrieval on CPU with `requirements.txt` and the runtime encoder. Configuration preview needs only the corpus and Python standard library. The first example loads query T10, which asks how to recognize the final server-sent event in a streaming Chat response.
 
 ```sh
-python -m ark_evidence "Chat API 的流式输出以哪条 SSE 消息结束？" --device mps
+query=$(python -c 'from ark_evidence.retrieval.metrics import load_questions; print(next(q["question"] for q in load_questions("test") if q["id"] == "T10"))')
+python -m ark_evidence "$query" --device mps
 python -m ark_evidence.retrieval.search "RequestBurstTooFast" --device cpu
 python -m ark_evidence --preview --platform macOS --shell Zsh --scope session
 ```
