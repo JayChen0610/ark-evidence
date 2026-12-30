@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Ark Evidence · Workspace</title>
+  <title>Ark Evidence · 文档问答</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/workspace.js"></script>
@@ -14,14 +14,14 @@
     <div class="wrap top-inner">
       <a class="brand" href="/"><img alt="" width="32" height="32" src="/mark.svg">Ark Evidence</a>
       <nav aria-label="Main">
-        <a aria-current="page" href="/">Workspace</a>
-        <a href="/retrieval">Retrieval</a>
-        <a href="/citations">Citations</a>
+        <a aria-current="page" href="/">文档问答</a>
+        <a href="/report">评测报告</a>
+        <a href="/review">人工抽检</a>
       </nav>
-      <button type="button" class="runtime" aria-controls="runtime-details" aria-expanded="false" id="runtime"><span></span>Local<span class="caret"></span></button>
+      <button type="button" class="runtime" aria-controls="runtime-details" aria-expanded="false" id="runtime"><span></span>本地<span class="caret"></span></button>
       <div id="runtime-details" hidden class="popover">
-        <b>Local inference</b>
-        <p id="engine-state" role="status">Connecting…</p>
+        <b>本机推理</b>
+        <p id="engine-state" role="status">连接中…</p>
         <div>Qwen3-4B-Instruct · MLX 4-bit</div>
         <div>Qwen3-Embedding-0.6B · BM25</div>
         <div id="process"></div>
@@ -31,34 +31,34 @@
   <main class="wrap">
     <section class="mast">
       <div><span class="eyebrow">Volcengine Ark</span>
-      <h1 id="title">Ask the docs<span>.</span></h1>
-      <p id="subtitle">Search the Chinese documentation and inspect the cited lines.</p></div>
+      <h1 id="title">方舟文档助手<span>.</span></h1>
+      <p id="subtitle">查配置位置、参数默认值和用法，逐行核对官方原文。</p></div>
       <img src="/folio.svg" class="folio" alt="">
     </section>
-    <section class="composer" aria-label="Workspace">
+    <section class="composer" aria-label="文档问答">
       <div class="modes" role="group" aria-label="Mode">
-        <button id="chat" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>Document Q&amp;A</button>
-        <button id="config" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Config preview</button>
+        <button id="chat" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>文档问答</button>
+        <button id="config" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>配置预览</button>
       </div>
       <form id="form">
         <div id="input">
-          <textarea spellcheck="false" id="question" lang="zh-CN" aria-label="Question in Chinese" rows="3" maxlength="1200" placeholder="Enter a question in Chinese…"></textarea>
+          <textarea spellcheck="false" id="question" lang="zh-CN" aria-label="Question in Chinese" rows="3" maxlength="1200" placeholder="例如，Chat API 的 stream 参数怎么设？"></textarea>
         </div>
         <div class="settings" id="settings" hidden>
-          <label>System<select id="platform"><option>macOS</option><option>Windows</option><option>Linux</option></select></label>
-          <label>Shell<select id="shell"></select></label>
-          <label>Scope<select id="scope"></select></label>
+          <label>系统<select id="platform"><option>macOS</option><option>Windows</option><option>Linux</option></select></label>
+          <label>终端<select id="shell"></select></label>
+          <label>生效范围<select id="scope"></select></label>
         </div>
         <div class="actions">
-          <span id="hint">Local only. Keep API keys out of your question.</span>
-          <button class="primary" id="run" type="submit"><span id="run-label">Ask</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <span id="hint">仅在本机处理，请勿填写密钥。</span>
+          <button class="primary" id="run" type="submit"><span id="run-label">提问</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
         </div>
       </form>
     </section>
-    <div class="examples" id="examples"><span>Try</span></div>
+    <div class="examples" id="examples"><span>试一试</span></div>
     <p id="busy" role="status"></p>
     <article id="out" hidden tabindex="-1" aria-live="polite"></article>
-    <footer><span id="corpus"></span><span>Snapshot <time id="snapshot"></time></span></footer>
+    <div id="summary"></div><footer><span id="corpus"></span><span>快照日期 <time id="snapshot"></time></span></footer>
   </main>
 </body>
 </html>

@@ -12,13 +12,13 @@ from time import perf_counter
 from urllib.request import urlopen
 
 from ark_evidence.corpus.build import MANIFEST
+from ark_evidence.lookup.quality import local_index, local_model
+from ark_evidence.lookup.runtime import LOG, fallback, statistics, turn
 from ark_evidence.paths import RESULTS
 from ark_evidence.qa.configuration import preview_configuration
-from ark_evidence.qa.generation import generate_draft
-from ark_evidence.qa.routing import route_request
-from ark_evidence.qa.validation import check_support
+from ark_evidence.qa.generation import screen_question
 
-HOST, PORT = "127.0.0.1", 18746
+HOST, PORT = "127.0.0.1", 18756
 URL = f"http://{HOST}:{PORT}"
 ASSETS = Path(__file__).resolve().parent
 ROUTES = {
@@ -27,6 +27,9 @@ ROUTES = {
     "/folio.svg": (ASSETS / "folio.svg", "image/svg+xml"),
     "/style.css": (ASSETS / "style.css", "text/css"),
     "/workspace.js": (ASSETS / "workspace.js", "text/javascript"),
+    "/report": (RESULTS / "evaluation" / "report.html", "text/html"),
+    "/review": (RESULTS / "evaluation" / "review.html", "text/html"),
+    "/calibration.csv": (RESULTS / "evaluation" / "人工抽检对照.csv", "text/csv"),
     "/retrieval": (RESULTS / "retrieval.html", "text/html"),
     "/citations": (RESULTS / "citations.html", "text/html"),
 }
@@ -34,19 +37,16 @@ ROUTES = {
 
 @lru_cache(maxsize=1)
 def load_pipeline():
-    from ark_evidence.qa.providers import MLXGenerator
-    from ark_evidence.retrieval.search import SearchIndex
-
-    return SearchIndex("hybrid", "mps"), MLXGenerator()
+    return local_index(), local_model()
 
 
 def runtime_status() -> dict:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.is_file() else {}
     sources = manifest.get("sources", [])
     return dict(
-        app="ark-evidence",
+        app="ark-evidence-lookup",
         pid=os.getpid(),
-        loaded=bool(load_pipeline.cache_info().currsize),
+        loaded=bool(local_model.cache_info().currsize),
         documents=len(sources),
         chunks=manifest.get("total"),
         snapshot=max((s["fetched_at"][:10] for s in sources), default=None),
@@ -64,12 +64,7 @@ def process_request(payload: dict[str, str]) -> dict:
         question = payload.get("question", "").strip()
         if not question or "tool" in payload:
             raise ValueError("Invalid request")
-        result = route_request(question)
-        if result is None:
-            result = check_support(question, generate_draft(question, *load_pipeline()))
-            label = "Hybrid · Qwen3-4B"
-        else:
-            label = "Configuration tool" if "trace" in result else "Local rule"
+        return turn(question, session=payload.get("session"), user=payload.get("user"))
     return dict(result, route=label, ms=round((perf_counter() - start) * 1000, 1))
 
 
@@ -102,6 +97,15 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             return self.respond(403, {})
         if self.path == "/health":
             return self.respond(200, runtime_status())
+        if self.path == "/stats":
+            events = []
+            if LOG.is_file():
+                for line in LOG.read_text().splitlines():
+                    try:
+                        events.append(json.loads(line))
+                    except ValueError:
+                        continue
+            return self.respond(200, statistics(events))
         if self.path not in ROUTES:
             return self.respond(404, {})
         path, mime = ROUTES[self.path]
@@ -132,14 +136,26 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 isinstance(v, str) for v in payload.values()
             ):
                 return self.respond(400, {})
-            result = self.server.worker.submit(process_request, payload).result(timeout=240)
+            job = self.server.worker.submit(process_request, payload)
+            try:
+                result = job.result(timeout=22)
+            except TimeoutError:
+                job.cancel()
+                question = payload.get("question", "")
+                data = screen_question(question) or fallback(question, "deadline")
+                result = dict(data, route="bm25", ms=22000)
         except (ValueError, FileNotFoundError):
             return self.respond(
                 400, {"error": "Check the question, local corpus and pinned model files."}
             )
         except (ImportError, RuntimeError, OSError):
-            return self.respond(
-                503, {"error": "Local inference unavailable. Check MLX, PyTorch and Metal."}
+            result = dict(
+                action="refuse",
+                message="本地检索暂时不可用，请核对文档快照。",
+                route="bm25",
+                ms=0,
+                evidence=[],
+                claims=[],
             )
         self.respond(200, result)
 
@@ -161,7 +177,7 @@ def main():
         server = LocalServer((HOST, PORT), WorkspaceHandler)
     except OSError:
         with urlopen(URL + "/health", timeout=3) as response:
-            if json.load(response).get("app") != "ark-evidence":
+            if json.load(response).get("app") != "ark-evidence-lookup":
                 parser.error("The local port is already in use.")
         if args.open:
             webbrowser.open(URL)
